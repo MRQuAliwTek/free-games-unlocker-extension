@@ -1,0 +1,205 @@
+{
+ "570": {
+  "success": true,
+  "data": {
+   "type": "game",
+   "name": "Dota 2",
+   "steam_appid": 570,
+   "is_free": true,
+   "packages": [
+    49307,
+    197846,
+    330209
+   ],
+   "package_groups": [
+    {
+     "name": "default",
+     "title": "Buy Dota 2",
+     "description": "",
+     "selection_text": "Select a purchase option",
+     "save_text": "",
+     "display_type": 0,
+     "is_recurring_subscription": "false",
+     "subs": [
+      {
+       "packageid": 197846,
+       "percent_savings_text": " ",
+       "percent_savings": 0,
+       "option_text": "Dota 2 - Commercial License - Free",
+       "option_description": "",
+       "can_get_free_license": "0",
+       "is_free_license": true,
+       "price_in_cents_with_discount": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "730": {
+  "success": true,
+  "data": {
+   "type": "game",
+   "name": "Counter-Strike 2",
+   "steam_appid": 730,
+   "is_free": true,
+   "packages": [
+    298963,
+    329385,
+    54029
+   ],
+   "package_groups": [
+    {
+     "name": "default",
+     "title": "Buy Counter-Strike 2",
+     "description": "",
+     "selection_text": "Select a purchase option",
+     "save_text": "",
+     "display_type": 0,
+     "is_recurring_subscription": "false",
+     "subs": [
+      {
+       "packageid": 298963,
+       "percent_savings_text": " ",
+       "percent_savings": 0,
+       "option_text": "Counter-Strike 2 - Free",
+       "option_description": "",
+       "can_get_free_license": "0",
+       "is_free_license": true,
+       "price_in_cents_with_discount": 0
+      },
+      {
+       "packageid": 54029,
+       "percent_savings_text": " ",
+       "percent_savings": 0,
+       "option_text": "Prime Status Upgrade - $14.99 USD",
+       "option_description": "",
+       "can_get_free_license": "0",
+       "is_free_license": false,
+       "price_in_cents_with_discount": 1499
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "222621": {
+  "success": true,
+  "data": {
+   "type": "dlc",
+   "name": "The Holiday Express",
+   "steam_appid": 222621,
+   "is_free": true,
+   "fullgame": {
+    "appid": "24010",
+    "name": "Train Simulator Classic"
+   },
+   "packages": [
+    1998885,
+    55820
+   ],
+   "package_groups": [
+    {
+     "name": "default",
+     "title": "Buy The Holiday Express",
+     "description": "",
+     "selection_text": "Select a purchase option",
+     "save_text": "",
+     "display_type": 0,
+     "is_recurring_subscription": "false",
+     "subs": [
+      {
+       "packageid": 1998885,
+       "percent_savings_text": "-100% ",
+       "percent_savings": 0,
+       "option_text": "Train Simulator: The Holiday Express Limited Free Promotional Package - Dec 2026 - <span class=\"discount_original_price\">$0.00</span> Free",
+       "option_description": "",
+       "can_get_free_license": "0",
+       "is_free_license": true,
+       "price_in_cents_with_discount": 0
+      },
+      {
+       "packageid": 55820,
+       "percent_savings_text": " ",
+       "percent_savings": 0,
+       "option_text": "Train Simulator: The Holiday Express - $3.99 USD",
+       "option_description": "",
+       "can_get_free_license": "0",
+       "is_free_license": false,
+       "price_in_cents_with_discount": 399
+      }
+     ]
+    }
+   ],
+   "price_overview": {
+    "currency": "USD",
+    "initial": 399,
+    "final": 399,
+    "discount_percent": 100,
+    "initial_formatted": "$3.99",
+    "final_formatted": "Free"
+   }
+  }
+ },
+ "844890": {
+  "success": true,
+  "data": {
+   "type": "dlc",
+   "name": "World of Warships — Starter Pack: Ishizuchi",
+   "steam_appid": 844890,
+   "is_free": true,
+   "fullgame": {
+    "appid": "552990",
+    "name": "World of Warships"
+   },
+   "packages": [
+    1919031,
+    264135
+   ],
+   "package_groups": [
+    {
+     "name": "default",
+     "title": "Buy World of Warships — Starter Pack: Ishizuchi",
+     "description": "",
+     "selection_text": "Select a purchase option",
+     "save_text": "",
+     "display_type": 0,
+     "is_recurring_subscription": "false",
+     "subs": [
+      {
+       "packageid": 1919031,
+       "percent_savings_text": "-100% ",
+       "percent_savings": 0,
+       "option_text": "World of Warships — Starter Pack: Ishizuchi Limited Free Promotional Package - Dec 2026 - <span class=\"discount_original_price\">$0.00</span> Free",
+       "option_description": "",
+       "can_get_free_license": "0",
+       "is_free_license": true,
+       "price_in_cents_with_discount": 0
+      },
+      {
+       "packageid": 264135,
+       "percent_savings_text": " ",
+       "percent_savings": 0,
+       "option_text": "World of Warships — Starter Pack: Ishizuchi - $24.20 USD",
+       "option_description": "",
+       "can_get_free_license": "0",
+       "is_free_license": false,
+       "price_in_cents_with_discount": 2420
+      }
+     ]
+    }
+   ],
+   "price_overview": {
+    "currency": "USD",
+    "initial": 2420,
+    "final": 2420,
+    "discount_percent": 100,
+    "initial_formatted": "$24.20",
+    "final_formatted": "Free"
+   }
+  }
+ },
+ "999999999": {
+  "success": false
+ }
+}

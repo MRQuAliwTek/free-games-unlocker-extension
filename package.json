@@ -1,0 +1,15 @@
+{
+  "name": "free-games-unlocker",
+  "version": "1.5.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Chromium (MV3) extension that adds free Epic Games Store, Fab and Steam content to your library.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "icons": "node tools/make-icons.mjs",
+    "screenshots": "node tools/make-screenshots.mjs",
+    "check": "node tools/check.mjs",
+    "pack": "node tools/pack.mjs"
+  }
+}

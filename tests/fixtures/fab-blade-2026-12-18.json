@@ -1,0 +1,171 @@
+{
+  "blockContentType": "listings",
+  "isLimitedFreeContent": true,
+  "size": "listings_large",
+  "tiles": [
+    {
+      "listing": {
+        "uid": "26d11592-c261-4c4f-be68-30f25f0d837d",
+        "title": "Inspection System Pro by Moonville",
+        "listingType": "tool-and-plugin",
+        "licenses": [
+          {
+            "group": "standard",
+            "isCc": false,
+            "isCc0": false,
+            "listingLicenseId": "953228f0-377a-41ec-83bd-70f1d59a4b81",
+            "name": "Kişisel",
+            "offerId": "f37cdd339e2540b7884b688517d3bac4",
+            "priceTier": {
+              "currencyCode": "TRY",
+              "discountEndDate": "2026-12-29T14:59:00Z",
+              "discountSettings": { "discountPercentage": 100 },
+              "discountStartDate": "2026-12-15T15:00:00Z",
+              "discountType": "PERCENTAGE",
+              "discountedPrice": 0,
+              "effectiveDiscountPercentage": 100,
+              "lowestPriorPrice": 1027.23,
+              "price": 2054.97,
+              "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_3999_1701881396219"
+            },
+            "slug": "personal",
+            "uid": "eec3bdd5-ba7a-45a8-b15d-67462b9630f6"
+          },
+          {
+            "group": "standard",
+            "isCc": false,
+            "isCc0": false,
+            "listingLicenseId": "1a0f4e57-f10b-4036-8b3f-23a5ef6300f8",
+            "name": "Profesyonel",
+            "offerId": "83243e152ccb4d4ebe2c6789eb483bee",
+            "priceTier": {
+              "currencyCode": "TRY",
+              "discountEndDate": "2026-12-29T14:59:00Z",
+              "discountSettings": { "discountPercentage": 100 },
+              "discountStartDate": "2026-12-15T15:00:00Z",
+              "discountType": "PERCENTAGE",
+              "discountedPrice": 0,
+              "effectiveDiscountPercentage": 100,
+              "lowestPriorPrice": 3082.72,
+              "price": 6165.95,
+              "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_11999_1701881422880"
+            },
+            "slug": "professional",
+            "uid": "eec3bdd5-ba7a-45a8-b15d-67462b9630f9"
+          }
+        ],
+        "startingPrice": {
+          "offerId": "f37cdd339e2540b7884b688517d3bac4",
+          "price": 39.99,
+          "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_3999_1701881396219"
+        }
+      }
+    },
+    {
+      "listing": {
+        "uid": "d998e898-995e-4287-a765-7f60df233438",
+        "title": "Frostscape",
+        "licenses": [
+          {
+            "group": "standard",
+            "listingLicenseId": "a7ada932-03c9-430f-82c1-f69ab77cb5a5",
+            "name": "Kişisel",
+            "offerId": "86cc7f1333974d3b8ce21c06ee9ca590",
+            "priceTier": {
+              "currencyCode": "TRY",
+              "discountEndDate": "2026-12-29T14:59:00Z",
+              "discountSettings": { "discountPercentage": 100 },
+              "discountStartDate": "2026-12-15T15:00:00Z",
+              "discountType": "PERCENTAGE",
+              "discountedPrice": 0,
+              "effectiveDiscountPercentage": 100,
+              "lowestPriorPrice": 898.76,
+              "price": 1798.04,
+              "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_3499_1701881394547"
+            },
+            "slug": "personal",
+            "uid": "eec3bdd5-ba7a-45a8-b15d-67462b9630f6"
+          },
+          {
+            "group": "standard",
+            "listingLicenseId": "b133b8bc-0c96-4e6e-9f40-80eaac95fbd2",
+            "name": "Profesyonel",
+            "offerId": "f68ab0b6d7814ebcb9e2b8661c511f74",
+            "priceTier": {
+              "currencyCode": "TRY",
+              "discountEndDate": "2026-12-29T14:59:00Z",
+              "discountSettings": { "discountPercentage": 100 },
+              "discountStartDate": "2026-12-15T15:00:00Z",
+              "discountType": "PERCENTAGE",
+              "discountedPrice": 0,
+              "effectiveDiscountPercentage": 100,
+              "lowestPriorPrice": 1798.04,
+              "price": 3596.59,
+              "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_6999_1701881409414"
+            },
+            "slug": "professional",
+            "uid": "eec3bdd5-ba7a-45a8-b15d-67462b9630f9"
+          }
+        ],
+        "startingPrice": {
+          "offerId": "86cc7f1333974d3b8ce21c06ee9ca590",
+          "price": 34.99,
+          "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_3499_1701881394547"
+        }
+      }
+    },
+    {
+      "listing": {
+        "uid": "b8f645bf-b94b-4fcb-b83f-e9a1dd0b5bbe",
+        "title": "VLGS 2D Sidescroller Framework",
+        "licenses": [
+          {
+            "group": "standard",
+            "listingLicenseId": "fb8c18d3-dc37-478e-8322-f4483a21595f",
+            "name": "Kişisel",
+            "offerId": "2b8b47a012b748bab3f401fa802543e8",
+            "priceTier": {
+              "currencyCode": "TRY",
+              "discountEndDate": "2026-12-29T14:59:00Z",
+              "discountSettings": { "discountPercentage": 100 },
+              "discountStartDate": "2026-12-15T15:00:00Z",
+              "discountType": "PERCENTAGE",
+              "discountedPrice": 0,
+              "effectiveDiscountPercentage": 100,
+              "lowestPriorPrice": 513.35,
+              "price": 1027.23,
+              "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_1999_1701881388156"
+            },
+            "slug": "personal",
+            "uid": "eec3bdd5-ba7a-45a8-b15d-67462b9630f6"
+          },
+          {
+            "group": "standard",
+            "listingLicenseId": "8cb9e433-ef89-4aa3-9503-3ddb6a29e041",
+            "name": "Profesyonel",
+            "offerId": "70d6c328e65b44ee87fc26e89f96ebe5",
+            "priceTier": {
+              "currencyCode": "TRY",
+              "discountEndDate": "2026-12-29T14:59:00Z",
+              "discountSettings": { "discountPercentage": 100 },
+              "discountStartDate": "2026-12-15T15:00:00Z",
+              "discountType": "PERCENTAGE",
+              "discountedPrice": 0,
+              "effectiveDiscountPercentage": 100,
+              "lowestPriorPrice": 641.82,
+              "price": 1284.16,
+              "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_2499_1701881390209"
+            },
+            "slug": "professional",
+            "uid": "eec3bdd5-ba7a-45a8-b15d-67462b9630f9"
+          }
+        ],
+        "startingPrice": {
+          "offerId": "2b8b47a012b748bab3f401fa802543e8",
+          "price": 19.99,
+          "priceTierId": "45da1a2f292a46c78dab0c98c5181e9a_USD_1999_1701881388156"
+        }
+      }
+    }
+  ]
+}
