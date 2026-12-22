@@ -1,0 +1,140 @@
+<p align="center"><img src="store/promo-large-1400x560.png" alt="Free Games Unlocker"></p>
+
+# Free Games Unlocker
+
+**English** · [Türkçe](docs/README.tr.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Italiano](docs/README.it.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Русский](docs/README.ru.md) · [Polski](docs/README.pl.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [简体中文](docs/README.zh-CN.md)
+
+Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab and Steam give away. No more checking three stores every week and clicking through every offer.
+
+<p align="center">
+  <img src="store/screenshots/en/1-three-stores.png" width="49%" alt="">
+  <img src="store/screenshots/en/2-automatic.png" width="49%" alt="">
+  <img src="store/screenshots/en/4-no-cost.png" width="49%" alt="">
+  <img src="store/screenshots/en/3-settings.png" width="49%" alt="">
+</p>
+
+## What it adds
+
+- **Epic Games Store**: the weekly and daily free games, permanently free titles and DLC
+- **Fab**, the asset marketplace for Unreal Engine and other engines: limited-time offers and every other asset that costs nothing
+- **Steam**: games and DLC that are free to keep during a giveaway, and free-to-play titles
+
+By default it adds everything that costs nothing, which can grow to thousands of titles over time. If you only want the limited-time giveaways, choose that in the settings.
+
+## How it works
+
+- It uses the accounts you are already signed in to in this browser. It never asks for your password and never reads it.
+- It runs when the browser opens, every few hours after that, and when a new giveaway starts. After installation, a page explains what the extension uses; the first run begins when you agree.
+- The stores are handled at the same time in background tabs. One button starts or stops everything.
+
+## Installation
+
+1. Download this repository (**Code → Download ZIP**) and unpack it into a folder you will keep. The browser loads the extension from there, so don't move or delete it afterwards.
+2. Open `chrome://extensions` (in Edge `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder that contains `manifest.json`.
+4. Sign in to the stores you use in the same browser: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/).
+5. The settings page opens by itself and explains what the extension uses. Press **Agree and start** and the first run begins.
+
+It runs in Chrome, Edge and other Chromium browsers from version 116. Button names can differ a little between browsers.
+
+To update, replace the files in the folder with the new ones and press the reload button (↻) on the extensions page.
+
+## Usage
+
+- After that it runs by itself. Click the extension's icon to see what is free right now, what was added and when the next check is.
+- **Start all** / **Stop all** controls all three stores together, **Run** / **Stop** next to a store only that one. **Pause** turns the automatic runs off.
+- In the settings, “What to claim?” lets you choose between everything that is free and only the limited-time giveaways. You can also turn stores off, change how often it checks and set limits per run.
+- The extension speaks 12 languages. It follows the language of the browser; you can pick another one in the settings.
+
+### When it needs you
+
+The extension does not solve captchas and does not enter passwords. It stops, shows **!** on its icon and sends a notification.
+
+| What happened | What to do |
+|---|---|
+| You are not signed in to a store | Sign in. The next run continues by itself. |
+| Captcha on a checkout page | Click the notification and complete it in the tab. The order continues there; the extension waits for 10 minutes. |
+| License agreement or confirmation window | Accept it in the tab, or turn on automatic acceptance in the settings (off by default). |
+| Parental control PIN | Enter it in the tab. |
+| Browser check (“Just a moment…”) | It waits for about a minute. If the page does not get through, open the store once and complete the check. |
+| Fab refuses to add items (401) | Add any free item once by hand on fab.com to accept the terms. |
+
+### Settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| What to claim? | Claim every free game | The choice applies to all three platforms; one of the two is always selected. |
+| Run when the browser opens | On | Starts all platforms together a few seconds after the browser (or its first window) opens. |
+| Check interval (hours) | 4 | It also runs by itself when a new giveaway starts. The platforms run at the same time in separate tabs. |
+| Bring work tabs to the front | Off | They open in the background by default. Turn on to watch what happens. |
+| Epic: Free DLC and add-ons | On | Those that need a base game you don't own are skipped and retried later. |
+| Epic: Most catalog items per run | 15 | The backlog of permanently free games and DLC is worked off at this pace. High values can make Epic ask for captchas. |
+| Accept agreement and confirmation windows automatically | Off | Windows on the checkout page (Epic and Fab) such as a publisher's license agreement (EULA) or the EU withdrawal waiver are accepted for you. When off, the extension stops and asks you. |
+| Fab: Channel | All (every engine / format) | Pick one if you only want free items for a specific engine / format. |
+| Steam: Most licenses per run | 20 | Steam lets an account add about 30 free licenses per 1.5 hours; the extension stays at 25 or below in that time and waits 1 hour if it hits the limit. |
+
+## Safety and privacy
+
+- It spends no money: an order is only placed when the checkout shows a total of 0 or says that the item costs nothing.
+- It unlocks no paid content and bypasses no protection. It does what the stores' own buttons do.
+- On the store pages it reads whether you are signed in, your account name, what you own, and the text of product and checkout pages. It uses this only to fill your library and to show you the result.
+- Settings, history and log stay in this browser. Nothing is sent to the developer; the extension only talks to the stores' own sites.
+
+The details are in the [privacy policy](PRIVACY.md).
+
+## Good to know
+
+- You need an account for each store you use: Epic Games (also for Fab) and Steam. Stores you don't use can be turned off.
+- It only works while the browser is open.
+- Large catalogs are added bit by bit, giveaways always first. Steam limits how many licenses an account can add in a short time.
+- DLC is skipped when you don't own the game it needs.
+
+## Development
+
+Plain JavaScript, no dependencies and no build step. The tests and tools need Node.js 22 or newer.
+
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the tests. They also make sure that nothing is ordered unless the total is 0 and that nothing runs before the user agrees. |
+| `npm run check` | Checks the manifest, the translated name and description, syntax and imports. |
+| `npm run icons` | Draws the icons in `icons/` and the store icons again. |
+| `npm run screenshots` | Makes the pictures in `store/` again. It opens the real popup and settings page with made-up data, offline, in Edge or Chrome. `node tools/make-screenshots.mjs tr` makes one language. |
+| `npm run pack` | Runs the check and builds `dist/free-games-unlocker-<version>.zip`, the file for the extension stores. |
+
+```
+manifest.json
+_locales/          name and short description, shown by the browser and the extension stores
+icons/             made by tools/make-icons.mjs
+src/
+  background.js    events, alarms, messages
+  content/         scripts for the checkout page and the Epic sign-in page
+  i18n/            texts in 12 languages (en.js is the reference)
+  lib/             one module per store, their data parsers, scheduling, storage
+ui/                popup and settings page
+tests/             unit tests with samples of real store data
+tools/             icon and picture makers, check, packer
+store/             texts, pictures, icons and privacy policy for the extension stores
+docs/              translations of this page and of the privacy policy
+```
+
+### How the stores are handled
+
+**Epic Games Store.** The candidates come from the promotion feed, the Free Games page and, if everything free is wanted, the catalog search. Each offer must cost 0 right now, and Epic is asked in one request which of them are already owned. For the rest the normal checkout page is opened. The content script reads the total and presses the order button only when it is 0. If the checkout page does not work, the “Get” button on the product page is tried once.
+
+**Fab.** Works in a fab.com tab with the requests of the site itself: the limited-time list, the free search and the ownership check. Items with a price of 0 are added with the “Add to library” request. Items that are free through a 100% discount can only be bought, so they go through the checkout with a total of 0, like the site's “Buy now” button. The scan of the whole catalog continues where the last run stopped and respects the rate limit.
+
+**Steam.** Works in a store.steampowered.com tab. Free-to-keep promotions come from the store search, licenses are added with the request of the “Add to Account” button. Steam allows about 30 free licenses per 1.5 hours; the extension stays at 25 or below and waits an hour if it hits the limit. That is why the whole list of free games takes months, with giveaways always first.
+
+The checkout script only works in tabs that the extension opened itself. It does not touch a checkout page you open.
+
+### Before a release
+
+- Raise the version in `manifest.json` and `package.json`.
+- If the extension reads, saves or sends something new, update the consent texts (`consent.*` in `src/i18n/`), `store/privacy-policy.html`, `PRIVACY.md` and `docs/PRIVACY.tr.md`, and the date in the policy.
+- If the popup or the settings page changed, run `npm run screenshots`.
+
+## License
+
+[GPL-3.0](LICENSE)
+
+This is an independent project. It is not affiliated with or endorsed by Epic Games or Valve. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.

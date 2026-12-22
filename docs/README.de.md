@@ -1,0 +1,98 @@
+<p align="center"><img src="../store/promo-large-1400x560.png" alt="Free Games Unlocker"></p>
+
+# Free Games Unlocker
+
+[English](../README.md) · [Türkçe](README.tr.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+Free Games Unlocker füllt deine Bibliothek automatisch mit dem, was Epic Games Store, Fab und Steam verschenken. Du musst nicht mehr jede Woche drei Stores durchsehen und jedes Angebot einzeln anklicken.
+
+<p align="center">
+  <img src="../store/screenshots/de/1-three-stores.png" width="49%" alt="">
+  <img src="../store/screenshots/de/2-automatic.png" width="49%" alt="">
+  <img src="../store/screenshots/de/4-no-cost.png" width="49%" alt="">
+  <img src="../store/screenshots/de/3-settings.png" width="49%" alt="">
+</p>
+
+## Was hinzugefügt wird
+
+- **Epic Games Store**: die wöchentlichen und täglichen Gratisspiele, dauerhaft kostenlose Titel und DLCs
+- **Fab**, der Asset-Marktplatz für die Unreal Engine und andere Engines: zeitlich begrenzte Angebote und alle weiteren Assets, die nichts kosten
+- **Steam**: Spiele und DLCs, die du während einer Aktion kostenlos bekommst und behalten darfst, sowie Free-to-play-Titel
+
+Standardmäßig wird alles hinzugefügt, was nichts kostet. Mit der Zeit können das Tausende Titel werden. Wenn du nur die zeitlich begrenzten Aktionen willst, wähle das in den Einstellungen.
+
+## So funktioniert es
+
+- Die Erweiterung nutzt die Konten, bei denen du in diesem Browser schon angemeldet bist. Sie fragt nie nach deinem Passwort und liest es auch nicht.
+- Sie läuft, wenn der Browser geöffnet wird, danach alle paar Stunden und wenn eine neue Aktion beginnt. Nach der Installation erklärt eine Seite, was die Erweiterung verwendet; der erste Lauf startet, wenn du zustimmst.
+- Die Stores werden gleichzeitig in Hintergrund-Tabs abgearbeitet. Eine Schaltfläche startet oder stoppt alles.
+
+## Installation
+
+1. Lade dieses Repository herunter (**Code → Download ZIP**) und entpacke es in einen Ordner, den du behältst. Der Browser lädt die Erweiterung von dort; verschiebe oder lösche den Ordner danach nicht.
+2. Öffne `chrome://extensions` (in Edge `edge://extensions`) und schalte den **Entwicklermodus** ein.
+3. Klicke auf **Entpackte Erweiterung laden** und wähle den Ordner, in dem `manifest.json` liegt.
+4. Melde dich im selben Browser bei den Stores an, die du nutzt: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/).
+5. Die Einstellungsseite öffnet sich von selbst und erklärt, was die Erweiterung verwendet. Mit **Zustimmen und starten** beginnt der erste Lauf.
+
+Die Erweiterung läuft in Chrome, Edge und anderen Chromium-Browsern ab Version 116. Die Namen der Schaltflächen können je nach Browser etwas abweichen.
+
+Zum Aktualisieren ersetzt du die Dateien im Ordner durch die neuen und klickst auf der Erweiterungsseite auf die Schaltfläche zum Neuladen (↻).
+
+## Bedienung
+
+- Danach läuft alles von selbst. Ein Klick auf das Symbol der Erweiterung zeigt, was gerade gratis ist, was hinzugefügt wurde und wann die nächste Prüfung ansteht.
+- **Alle starten** / **Alle stoppen** steuert alle drei Stores zusammen, **Starten** / **Stoppen** neben einem Store nur diesen. **Pausieren** schaltet die automatischen Läufe ab.
+- In den Einstellungen legst du unter „Was soll geholt werden?“ fest, ob alles Kostenlose oder nur die zeitlich begrenzten Aktionen geholt werden. Dort kannst du auch einzelne Stores abschalten, das Prüfintervall ändern und Grenzen pro Lauf setzen.
+- Die Erweiterung gibt es in 12 Sprachen. Sie richtet sich nach der Sprache des Browsers; in den Einstellungen kannst du eine andere wählen.
+
+### Wenn du gebraucht wirst
+
+Die Erweiterung löst keine Captchas und gibt keine Passwörter ein. Sie hält an, zeigt **!** auf ihrem Symbol und schickt eine Benachrichtigung.
+
+| Was ist passiert? | Was ist zu tun? |
+|---|---|
+| Du bist bei einem Store nicht angemeldet | Melde dich an. Der nächste Lauf macht von selbst weiter. |
+| Captcha auf einer Kassenseite | Klicke auf die Benachrichtigung und löse es im Tab. Die Bestellung läuft dort weiter; die Erweiterung wartet 10 Minuten. |
+| Lizenzvereinbarung oder Bestätigungsfenster | Stimme im Tab zu oder schalte in den Einstellungen das automatische Annehmen ein (standardmäßig aus). |
+| Jugendschutz-PIN | Gib sie im Tab ein. |
+| Browserprüfung („Nur einen Moment…“) | Die Erweiterung wartet etwa eine Minute. Kommt die Seite nicht durch, öffne den Store einmal und schließe die Prüfung ab. |
+| Fab lehnt das Hinzufügen ab (401) | Füge auf fab.com einmal einen beliebigen Gratisinhalt von Hand hinzu, um die Bedingungen zu akzeptieren. |
+
+### Einstellungen
+
+| Einstellung | Standard | Beschreibung |
+|---|---|---|
+| Was soll geholt werden? | Jedes Gratisspiel holen | Die Auswahl gilt für alle drei Plattformen; eine der beiden ist immer ausgewählt. |
+| Beim Öffnen des Browsers starten | An | Startet alle Plattformen gemeinsam einige Sekunden, nachdem der Browser (oder sein erstes Fenster) geöffnet wurde. |
+| Prüfintervall (Stunden) | 4 | Läuft außerdem von selbst, wenn eine neue Gratisaktion beginnt. Die Plattformen laufen gleichzeitig in getrennten Tabs. |
+| Arbeits-Tabs in den Vordergrund holen | Aus | Sie öffnen sich standardmäßig im Hintergrund. Einschalten, um zuzusehen. |
+| Epic: Gratis-DLC und Add-ons | An | Solche, die ein Hauptspiel brauchen, das du nicht besitzt, werden übersprungen und später erneut versucht. |
+| Epic: Höchstens so viele Katalogeinträge pro Lauf | 15 | Der Rückstand an dauerhaft kostenlosen Spielen und DLC wird in diesem Tempo abgearbeitet. Hohe Werte können Epic zu Captchas veranlassen. |
+| Vereinbarungs- und Bestätigungsfenster automatisch annehmen | Aus | Fenster an der Kasse (Epic und Fab) wie eine Lizenzvereinbarung des Publishers (EULA) oder der EU-Widerrufsverzicht werden für dich angenommen. Wenn aus, hält die Erweiterung an und fragt dich. |
+| Fab: Kanal | Alle (jede Engine / jedes Format) | Wähle einen, wenn du nur Gratisinhalte für eine bestimmte Engine bzw. ein bestimmtes Format willst. |
+| Steam: Höchstens so viele Lizenzen pro Lauf | 20 | Steam lässt ein Konto etwa 30 Gratislizenzen pro 1,5 Stunden hinzufügen; die Erweiterung bleibt in dieser Zeit bei höchstens 25 und wartet 1 Stunde, wenn sie das Limit erreicht. |
+
+## Sicherheit und Datenschutz
+
+- Die Erweiterung gibt kein Geld aus: Bestellt wird nur, wenn die Kasse eine Summe von 0 anzeigt oder angibt, dass der Artikel nichts kostet.
+- Sie schaltet keine kostenpflichtigen Inhalte frei und umgeht keinen Schutz. Sie macht dasselbe wie die Schaltflächen der Stores.
+- Auf den Store-Seiten liest sie, ob du angemeldet bist, deinen Kontonamen, was du besitzt, und den Text von Produkt- und Kassenseiten. Das nutzt sie nur, um deine Bibliothek zu füllen und dir das Ergebnis zu zeigen.
+- Einstellungen, Verlauf und Protokoll bleiben in diesem Browser. An den Entwickler wird nichts gesendet; die Erweiterung kommuniziert nur mit den Websites der Stores.
+
+Einzelheiten stehen in der [Datenschutzerklärung](../PRIVACY.md) (auf Englisch).
+
+## Gut zu wissen
+
+- Du brauchst ein Konto für jeden Store, den du nutzt: Epic Games (gilt auch für Fab) und Steam. Stores, die du nicht nutzt, lassen sich ausschalten.
+- Die Erweiterung arbeitet nur, solange der Browser geöffnet ist.
+- Große Kataloge werden nach und nach hinzugefügt, Aktionen immer zuerst. Steam begrenzt, wie viele Lizenzen ein Konto in kurzer Zeit hinzufügen kann.
+- Ein DLC wird übersprungen, wenn dir das nötige Hauptspiel fehlt.
+
+## Lizenz
+
+[GPL-3.0](../LICENSE)
+
+Dies ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Epic Games oder Valve und wird von ihnen nicht unterstützt. Die Nutzungsbedingungen der Stores erlauben automatisches Abholen möglicherweise nicht; du nutzt die Erweiterung auf eigenes Risiko.
+
+Hinweise zur Entwicklung stehen im [englischen README](../README.md#development).
