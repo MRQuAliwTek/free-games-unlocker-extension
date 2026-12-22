@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Games Unlocker</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5.2v13.6c0 .9 1 1.5 1.8 1l10.6-6.8a1.2 1.2 0 0 0 0-2L8.8 4.2A1.2 1.2 0 0 0 7 5.2z" stroke="none" /></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.5 5h1.8c.7 0 1.2.5 1.2 1.2v11.6c0 .7-.5 1.2-1.2 1.2H7.5c-.7 0-1.2-.5-1.2-1.2V6.2c0-.7.5-1.2 1.2-1.2zm7.2 0h1.8c.7 0 1.2.5 1.2 1.2v11.6c0 .7-.5 1.2-1.2 1.2h-1.8c-.7 0-1.2-.5-1.2-1.2V6.2c0-.7.5-1.2 1.2-1.2z" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.7" /><circle cx="8" cy="17" r="2.7" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 5v8.5M12 18.5v.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2.5" /></symbol>
+    </svg>
+
+    <header class="field hero">
+      <div class="top">
+        <strong>Free Games Unlocker</strong>
+        <button id="openOptions" class="icon-btn" data-i18n-title="popup.settings" data-i18n-aria="popup.settings">
+          <svg class="i"><use href="#i-settings" /></svg>
+        </button>
+      </div>
+      <div class="state">
+        <h1 id="statusText" data-i18n="popup.loading"></h1>
+        <p id="statusSub"></p>
+      </div>
+      <svg class="lockpad" id="lockpad" viewBox="12 10 104 104" aria-hidden="true">
+        <path class="shackle" d="M43 46v-5a21 21 0 0 1 42 0v29" fill="none" stroke="#15161d" stroke-width="11.5" stroke-linecap="round" />
+        <rect x="19" y="57" width="90" height="50" rx="22" fill="#15161d" />
+        <path class="pad" fill="#fff" d="M42.9 69.5h4.2a2.4 2.4 0 0 1 2.4 2.4v5.6h5.6a2.4 2.4 0 0 1 2.4 2.4v4.2a2.4 2.4 0 0 1-2.4 2.4h-5.6v5.6a2.4 2.4 0 0 1-2.4 2.4h-4.2a2.4 2.4 0 0 1-2.4-2.4v-5.6h-5.6a2.4 2.4 0 0 1-2.4-2.4v-4.2a2.4 2.4 0 0 1 2.4-2.4h5.6v-5.6a2.4 2.4 0 0 1 2.4-2.4z" />
+        <circle class="dot one" cx="91" cy="76" r="6" fill="#ff6f91" />
+        <circle class="dot two" cx="76.5" cy="88" r="6" fill="#4fbfff" />
+      </svg>
+      <div class="actions">
+        <button id="runBtn" class="btn primary">
+          <svg class="i"><use href="#i-play" /></svg>
+          <span data-i18n="popup.startAll"></span>
+        </button>
+        <button id="toggleBtn" class="btn">
+          <svg class="i"><use href="#i-pause" /></svg>
+          <span data-i18n="popup.pause"></span>
+        </button>
+      </div>
+      <p class="mode-line"><span id="modeText"></span> <a href="#" id="modeLink" data-i18n="popup.change"></a></p>
+    </header>
+
+    <section class="board">
+      <div class="stat" data-platform="epic"><b id="epicCount">0</b><span>Epic</span></div>
+      <div class="stat" data-platform="fab"><b id="fabCount">0</b><span>Fab</span></div>
+      <div class="stat" data-platform="steam"><b id="steamCount">0</b><span>Steam</span></div>
+      <div class="stat next"><b id="nextRun">—</b><span data-i18n="popup.nextCheck"></span></div>
+    </section>
+
+    <section id="attention" class="attention" hidden></section>
+
+    <section class="card" data-platform="epic">
+      <div class="card-head">
+        <span class="chip" aria-hidden="true">E</span>
+        <h2 data-title="popup.epicTitle"></h2>
+        <button class="btn small run-one" data-platform="epic"></button>
+      </div>
+      <p class="phase" hidden></p>
+      <ul id="weeklyList" class="games covers"></ul>
+      <p id="upcoming" class="foot"></p>
+    </section>
+
+    <section class="card" data-platform="fab">
+      <div class="card-head">
+        <span class="chip" aria-hidden="true">F</span>
+        <h2 data-title="popup.fabTitle"></h2>
+        <button class="btn small run-one" data-platform="fab"></button>
+      </div>
+      <p class="phase" hidden></p>
+      <ul id="fabList" class="games"></ul>
+      <p id="fabScan" class="foot"></p>
+      <details id="fabFailed" class="failed" hidden>
+        <summary></summary>
+        <ul id="fabFailedList" class="games"></ul>
+      </details>
+    </section>
+
+    <section class="card" data-platform="steam">
+      <div class="card-head">
+        <span class="chip" aria-hidden="true">S</span>
+        <h2 data-title="popup.steamTitle"></h2>
+        <button class="btn small run-one" data-platform="steam"></button>
+      </div>
+      <p class="phase" hidden></p>
+      <ul id="steamList" class="games"></ul>
+      <p id="steamFoot" class="foot"></p>
+    </section>
+
+    <section class="card activity">
+      <h2 data-i18n="popup.activity"></h2>
+      <p id="epicSummary" class="foot"></p>
+      <ul id="log" class="log"></ul>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

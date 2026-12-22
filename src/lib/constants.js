@@ -1,0 +1,131 @@
+// Shared constants. Imported by the service worker and by the extension pages.
+
+export const EPIC = {
+  STORE: 'https://store.epicgames.com',
+  FREE_GAMES_PAGE: 'https://store.epicgames.com/free-games?lang=en-US',
+  LOGIN_PAGE: 'https://store.epicgames.com/login?lang=en-US',
+  PROMO_FEED: 'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions',
+  LOCALE: 'en-US',
+};
+
+export const FAB = {
+  ORIGIN: 'https://www.fab.com',
+  HOME: 'https://www.fab.com/',
+  LIMITED_FREE_PAGE: 'https://www.fab.com/limited-time-free',
+  LIBRARY_PAGE: 'https://www.fab.com/library',
+  CSRF_COOKIE: 'fab_csrftoken',
+  // Listings discounted to 0 (the limited-time free ones) cannot be added
+  // with "Add to My Library"; fab.com sells them for 0 through Epic's checkout,
+  // served under this path. Values from the site's own config (2026-12-18);
+  // the namespace is re-read from the page when possible.
+  CHECKOUT_URL: 'https://www.fab.com/payment/web/purchase',
+  OFFER_NAMESPACE: '89efe5924d3d467c839449ab6ab52e7f',
+  MERCHANT_GROUP: 'UE_MKT',
+  MAX_CHECKOUTS_PER_RUN: 10,
+};
+
+export const STEAM = {
+  STORE: 'https://store.steampowered.com',
+  HOME: 'https://store.steampowered.com/',
+  LOGIN_PAGE: 'https://store.steampowered.com/login/',
+  // Steam lets an account add about 30 free licenses per 1.5 hours; the
+  // extension keeps below that so manual activations still work.
+  ACTIVATION_LIMIT: 25,
+  ACTIVATION_WINDOW_MS: 90 * 60e3,
+  RATE_COOLDOWN_MS: 60 * 60e3, // "You got rate limited, try again in an hour."
+  MAX_DETAILS_PER_RUN: 80, // /api/appdetails allows ~200 requests per 5 minutes
+  SEARCH_PAGE_SIZE: 100,
+};
+
+export const PLATFORMS = ['epic', 'fab', 'steam'];
+export const PLATFORM_NAMES = { epic: 'Epic Games', fab: 'Fab', steam: 'Steam' };
+
+// Where the popup's cover pictures may come from: the domain each store keeps
+// its own pictures on. The manifest's content security policy allows no other.
+export const PICTURE_DOMAINS = { epic: 'epicgames.com', fab: 'fab.com', steam: 'steamstatic.com' };
+
+// What to claim: only what is free through a time-limited 100% discount
+// (giveaways), or every free item (giveaways included).
+export const CLAIM_MODES = ['discounted', 'all'];
+
+// Outcome of a single claim attempt.
+export const ST = {
+  CLAIMED: 'claimed',          // added to the library by this extension
+  OWNED: 'owned',              // already in the library
+  UNAVAILABLE: 'unavailable',  // region locked / not purchasable right now
+  REQUIRES_BASE: 'requires_base',
+  NOT_FREE: 'not_free',        // checkout total was not zero -> never ordered
+  FAILED: 'failed',
+  NEEDS_USER: 'needs_user',    // captcha / EULA / PIN was not completed in time
+};
+
+// How long to wait before trying an item again, per status (ms). null = never.
+export const RETRY_AFTER = {
+  [ST.CLAIMED]: null,
+  [ST.OWNED]: null,
+  [ST.UNAVAILABLE]: 14 * 24 * 3600e3,
+  [ST.REQUIRES_BASE]: 7 * 24 * 3600e3,
+  [ST.NOT_FREE]: 3 * 24 * 3600e3,
+  [ST.FAILED]: 6 * 3600e3,
+  [ST.NEEDS_USER]: 0,
+};
+
+export const FAILED_BACKOFF_AFTER = 4;                 // attempts before the long back-off
+export const FAILED_LONG_BACKOFF = 7 * 24 * 3600e3;
+
+export const DEFAULT_SETTINGS = {
+  enabled: true,
+  intervalHours: 4,
+  showWorkerTabs: false,
+  notifyOnClaim: true,
+  notifyOnAttention: true,
+  runOnStartup: true,       // start all platforms when the browser (or its first window) opens
+  language: 'auto',         // 'auto' = browser language, else a code from i18n.js LANGUAGES
+  claimMode: 'all',         // 'discounted' = only giveaways, 'all' = every free item
+  epic: {
+    enabled: true,
+    freeAddons: true,       // 'all' mode: free DLC / add-ons too
+    demos: false,           // 'all' mode: demos too
+    maxClaimsPerRun: 15,    // cap for the catalog items (giveaways are never capped)
+    minDelaySec: 8,
+    maxDelaySec: 20,
+    autoAcceptAgreements: false,
+    country: '',            // '' = detect from the browser language
+    catalogCacheHours: 24,
+  },
+  fab: {
+    enabled: true,
+    channel: '',            // '' = every channel, otherwise e.g. 'unreal-engine'
+    preferProfessional: true,
+    maxClaimsPerRun: 150,
+    maxPagesPerRun: 60,
+    delayMs: 1500,
+    rescanDays: 14,
+  },
+  steam: {
+    enabled: true,
+    maxClaimsPerRun: 20,    // free licenses per run (Steam allows ~30 per 1.5 h)
+    maxPagesPerRun: 10,     // 'all' mode: search pages (100 games each) per run
+    rescanDays: 14,
+  },
+};
+
+// Settings that the claim mode replaced (removed when settings are saved).
+export const LEGACY_SETTING_KEYS = { epic: ['weekly', 'freeGames'], fab: ['limitedTime', 'allFree'] };
+
+export const FAB_CHANNELS = [
+  { value: '', labelKey: 'opt.fabChannelAll' },
+  { value: 'unreal-engine', label: 'Unreal Engine' },
+  { value: 'uefn', label: 'UEFN (Fortnite)' },
+  { value: 'unity', label: 'Unity' },
+  { value: 'blender', label: 'Blender' },
+];
+
+export const ALARMS = {
+  PERIODIC: 'periodic',
+  KICKOFF: 'kickoff',
+  PROMO: 'promo',
+};
+
+export const RUN_STALE_MS = 15 * 60e3;
+export const LOG_LIMIT = 300;

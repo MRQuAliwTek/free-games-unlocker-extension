@@ -1,0 +1,516 @@
+body {
+  width: 380px;
+  min-height: 300px;
+  padding-bottom: 18px;
+}
+
+/* ------------------------------- top field ------------------------------ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 20px 50px;
+  border-radius: 0 0 28px 28px;
+}
+
+.hero .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -8px;
+}
+
+.hero .state {
+  position: relative;
+  z-index: 1;
+  width: 214px;
+  min-height: 98px;
+  padding: 8px 0 12px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.hero h1.long {
+  font-size: 24px;
+  line-height: 1.12;
+}
+
+.hero .state p {
+  margin: 5px 0 0;
+  text-wrap: balance;
+}
+
+.lockpad {
+  position: absolute;
+  right: 6px;
+  top: 10px;
+  width: 132px;
+  height: 132px;
+  transform: rotate(-8deg);
+}
+
+.hero.running .dot {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.hero.running .dot.two {
+  animation-delay: -0.55s;
+}
+
+@keyframes blink {
+  50% {
+    fill: #ffffff;
+  }
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.actions .btn {
+  height: 44px;
+  font-size: 14px;
+  padding: 0 18px;
+}
+
+.actions .primary {
+  flex: 1;
+}
+
+.mode-line {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.mode-line a {
+  font-weight: 600;
+}
+
+/* -------------------------------- counters ------------------------------- */
+
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, auto) minmax(0, 1fr);
+  margin: -36px 20px 0;
+  padding: 12px 8px;
+  border-radius: 20px;
+  background: var(--board);
+  color: #ffffff;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 9px;
+  min-width: 56px;
+}
+
+.stat b {
+  color: var(--store);
+  font: 700 25px/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.stat span {
+  font-size: 11.5px;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.stat.next {
+  border-left: 1px solid rgb(255 255 255 / 0.16);
+}
+
+/* A time in words ("in 45 minutes"). */
+.stat.next b {
+  color: #ffffff;
+  font-size: 13.5px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* ------------------------------- needs you ------------------------------- */
+
+.attention {
+  margin: 12px 20px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.alert-box {
+  --focus: var(--ink);
+  background: var(--pink);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 14px 16px;
+}
+
+.alert-box.ask {
+  background: var(--blue);
+}
+
+.alert-box p {
+  margin: 0 0 10px;
+}
+
+.alert-box .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.alert-box .btn {
+  background: rgb(21 22 29 / 0.12);
+  color: var(--ink);
+}
+
+.alert-box .btn.primary {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* --------------------------------- stores -------------------------------- */
+
+.card {
+  padding: 22px 20px 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+
+.card h2 small {
+  display: block;
+  color: var(--muted);
+  font: 400 12px/1.35 var(--font);
+  letter-spacing: 0;
+}
+
+.run-one {
+  flex: none;
+}
+
+.run-one svg.i {
+  margin-left: -3px;
+}
+
+.card.off .games,
+.card.off .foot,
+.card.off .chip {
+  opacity: 0.45;
+}
+
+.phase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 0 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--well);
+  font-size: 12px;
+}
+
+.phase::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--store);
+  animation: pulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+}
+
+.phase span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.game.plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The store's own picture; its colour and a pattern until it is there. */
+.cover {
+  position: relative;
+  aspect-ratio: 92 / 52;
+}
+
+.cover a,
+.cover .art {
+  display: block;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--store) url("cover.svg") center / 108px;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+
+.game:hover .cover img {
+  transform: scale(1.05);
+}
+
+.name > a,
+.name > span {
+  display: block;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name > a:hover {
+  text-decoration: underline;
+}
+
+.name small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.name small.reason {
+  margin-top: 2px;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Status: a round mark on small pictures, mark and words on large ones. */
+.mark {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.mark svg.i {
+  stroke-width: 3.6;
+}
+
+.mark.warn,
+.mark.err {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.mark.wait {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.covers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.covers .game {
+  display: block;
+}
+
+.covers .cover {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 7px;
+}
+
+.covers .cover a,
+.covers .cover .art {
+  border-radius: 16px;
+}
+
+/* An odd one at the end takes the whole width. */
+.covers .game:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.covers .game:last-child:nth-child(odd) .cover {
+  aspect-ratio: 21 / 9;
+}
+
+.covers .mark {
+  right: auto;
+  left: 8px;
+  bottom: 8px;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 16px);
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px 4px 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.covers .mark.ok {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.covers .mark svg.i {
+  stroke-width: 3;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--well);
+  color: var(--muted);
+}
+
+.foot {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.foot:empty {
+  display: none;
+}
+
+.failed {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.failed summary {
+  cursor: pointer;
+  color: var(--danger);
+}
+
+.failed .games {
+  margin-top: 10px;
+}
+
+/* --------------------------------- log ----------------------------------- */
+
+.activity .foot {
+  margin-top: 2px;
+}
+
+.log {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: grid;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 9px auto minmax(0, 1fr);
+  gap: 9px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.log li:first-child {
+  border-top: 0;
+}
+
+.log li.muted {
+  display: block;
+}
+
+.log .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--store, var(--muted));
+}
+
+.log time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.log .msg {
+  overflow-wrap: anywhere;
+}
+
+.log .msg a {
+  text-decoration-color: var(--muted);
+}
+
+.log .info .msg {
+  color: var(--muted);
+}
+
+.log .warn .msg,
+.log .error .msg {
+  color: var(--danger);
+}

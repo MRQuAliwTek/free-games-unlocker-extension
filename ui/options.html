@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Games Unlocker</title>
+    <link rel="icon" href="../icons/icon32.png" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5.2v13.6c0 .9 1 1.5 1.8 1l10.6-6.8a1.2 1.2 0 0 0 0-2L8.8 4.2A1.2 1.2 0 0 0 7 5.2z" stroke="none" /></symbol>
+      <symbol id="i-percent" viewBox="0 0 24 24"><path d="M18 6 6 18" /><circle cx="7.5" cy="7.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></symbol>
+      <symbol id="i-all" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.6" /></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M8 16 17 7M9.5 7H17v7.5" /></symbol>
+    </svg>
+
+    <aside class="field side">
+      <svg class="lockpad" viewBox="12 10 104 104" aria-hidden="true">
+        <path class="shackle" d="M43 46v-5a21 21 0 0 1 42 0v29" fill="none" stroke="#15161d" stroke-width="11.5" stroke-linecap="round" />
+        <rect x="19" y="57" width="90" height="50" rx="22" fill="#15161d" />
+        <path fill="#fff" d="M42.9 69.5h4.2a2.4 2.4 0 0 1 2.4 2.4v5.6h5.6a2.4 2.4 0 0 1 2.4 2.4v4.2a2.4 2.4 0 0 1-2.4 2.4h-5.6v5.6a2.4 2.4 0 0 1-2.4 2.4h-4.2a2.4 2.4 0 0 1-2.4-2.4v-5.6h-5.6a2.4 2.4 0 0 1-2.4-2.4v-4.2a2.4 2.4 0 0 1 2.4-2.4h5.6v-5.6a2.4 2.4 0 0 1 2.4-2.4z" />
+        <circle cx="91" cy="76" r="6" fill="#ff6f91" />
+        <circle cx="76.5" cy="88" r="6" fill="#4fbfff" />
+      </svg>
+      <h1>Free Games Unlocker</h1>
+      <p data-i18n="opt.tagline"></p>
+      <nav>
+        <a href="#mode" data-i18n="opt.modeTitle"></a>
+        <a href="#general" data-i18n="opt.general"></a>
+        <a href="#epic">Epic Games Store</a>
+        <a href="#fab">Fab</a>
+        <a href="#steam">Steam</a>
+        <a href="#data" data-i18n="opt.data"></a>
+      </nav>
+      <label class="lang-pick">
+        <span data-i18n="opt.language"></span>
+        <select data-key="language" id="languageSelect"></select>
+      </label>
+    </aside>
+
+    <main>
+      <section class="consent" id="consent" hidden>
+        <h2 data-i18n="consent.title"></h2>
+        <p data-i18n="consent.lead"></p>
+        <ul>
+          <li data-i18n="consent.reads"></li>
+          <li data-i18n="consent.sends"></li>
+          <li data-i18n="consent.saves"></li>
+          <li data-i18n="consent.runs"></li>
+        </ul>
+        <div class="consent-go">
+          <button class="btn primary" id="agree"><span data-i18n="consent.agree"></span></button>
+          <p data-i18n="consent.note"></p>
+        </div>
+      </section>
+
+      <section class="notice">
+        <p><strong data-i18n="opt.noticeLead"></strong> <span data-i18n="opt.noticeSignIn"></span></p>
+        <div class="accounts">
+          <a class="btn" data-platform="epic" href="https://store.epicgames.com/login?lang=en-US" target="_blank" rel="noopener">Epic Games Store <svg class="i"><use href="#i-open" /></svg></a>
+          <a class="btn" data-platform="fab" href="https://www.fab.com/" target="_blank" rel="noopener">Fab <svg class="i"><use href="#i-open" /></svg></a>
+          <a class="btn" data-platform="steam" href="https://store.steampowered.com/login/" target="_blank" rel="noopener">Steam <svg class="i"><use href="#i-open" /></svg></a>
+        </div>
+        <p class="muted" data-i18n="opt.noticeBody"></p>
+      </section>
+
+      <section class="panel" id="mode">
+        <h2 data-i18n="opt.modeTitle"></h2>
+        <div class="modes" role="radiogroup" data-i18n-aria="opt.modeTitle">
+          <label class="mode">
+            <input type="radio" name="claimMode" value="discounted" data-key="claimMode" />
+            <span class="mode-art" aria-hidden="true"><svg class="i"><use href="#i-percent" /></svg></span>
+            <span class="mode-check" aria-hidden="true"><svg class="i"><use href="#i-check" /></svg></span>
+            <b data-i18n="opt.modeDiscounted"></b>
+            <small data-i18n="opt.modeDiscountedHint"></small>
+          </label>
+          <label class="mode">
+            <input type="radio" name="claimMode" value="all" data-key="claimMode" />
+            <span class="mode-art" aria-hidden="true"><svg class="i"><use href="#i-all" /></svg></span>
+            <span class="mode-check" aria-hidden="true"><svg class="i"><use href="#i-check" /></svg></span>
+            <b data-i18n="opt.modeAll"></b>
+            <small data-i18n="opt.modeAllHint"></small>
+          </label>
+        </div>
+        <p class="muted" data-i18n="opt.modeNote"></p>
+      </section>
+
+      <section class="panel" id="general">
+        <h2 data-i18n="opt.general"></h2>
+        <div class="rows">
+          <label class="row">
+            <span class="text"><b data-i18n="opt.autoRun"></b><small data-i18n="opt.autoRunHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="enabled" /><span></span></span>
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.runOnStartup"></b><small data-i18n="opt.runOnStartupHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="runOnStartup" /><span></span></span>
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.interval"></b><small data-i18n="opt.intervalHint"></small></span>
+            <input type="number" min="1" max="24" step="1" data-key="intervalHours" />
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.notifyClaim"></b></span>
+            <span class="switch"><input type="checkbox" data-key="notifyOnClaim" /><span></span></span>
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.notifyAttention"></b><small data-i18n="opt.notifyAttentionHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="notifyOnAttention" /><span></span></span>
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.showTabs"></b><small data-i18n="opt.showTabsHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="showWorkerTabs" /><span></span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" id="epic" data-platform="epic">
+        <label class="store-head">
+          <span class="chip" aria-hidden="true">E</span>
+          <h2>Epic Games Store</h2>
+          <span class="switch"><input type="checkbox" data-key="epic.enabled" /><span></span></span>
+          <small data-i18n="opt.epicEnabledHint"></small>
+        </label>
+        <div class="rows">
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.epicAddons"></b><small data-i18n="opt.epicAddonsHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="epic.freeAddons" /><span></span></span>
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.epicDemos"></b><small data-i18n="opt.epicDemosHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="epic.demos" /><span></span></span>
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.epicMax"></b><small data-i18n="opt.epicMaxHint"></small></span>
+            <input type="number" min="0" max="200" step="1" data-key="epic.maxClaimsPerRun" />
+          </label>
+          <div class="row">
+            <span class="text"><b data-i18n="opt.epicDelay"></b><small data-i18n="opt.epicDelayHint"></small></span>
+            <span class="pair">
+              <input type="number" min="3" max="300" step="1" data-key="epic.minDelaySec" data-i18n-aria="opt.min" />
+              <span class="muted">–</span>
+              <input type="number" min="3" max="600" step="1" data-key="epic.maxDelaySec" data-i18n-aria="opt.max" />
+            </span>
+          </div>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.country"></b><small data-i18n="opt.countryHint"></small></span>
+            <input type="text" maxlength="2" data-i18n-placeholder="opt.countryAuto" data-key="epic.country" class="short" />
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.autoAccept"></b><small data-i18n="opt.autoAcceptHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="epic.autoAcceptAgreements" /><span></span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" id="fab" data-platform="fab">
+        <label class="store-head">
+          <span class="chip" aria-hidden="true">F</span>
+          <h2>Fab (Unreal Engine)</h2>
+          <span class="switch"><input type="checkbox" data-key="fab.enabled" /><span></span></span>
+          <small data-i18n="opt.fabEnabledHint"></small>
+        </label>
+        <div class="rows">
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.fabChannel"></b><small data-i18n="opt.fabChannelHint"></small></span>
+            <select data-key="fab.channel" id="channelSelect"></select>
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.fabPro"></b><small data-i18n="opt.fabProHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="fab.preferProfessional" /><span></span></span>
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.fabMax"></b></span>
+            <input type="number" min="0" max="2000" step="10" data-key="fab.maxClaimsPerRun" />
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.pages"></b><small data-i18n="opt.fabPagesHint"></small></span>
+            <input type="number" min="1" max="500" step="1" data-key="fab.maxPagesPerRun" />
+          </label>
+          <label class="row">
+            <span class="text"><b data-i18n="opt.fabDelay"></b><small data-i18n="opt.fabDelayHint"></small></span>
+            <input type="number" min="500" max="60000" step="100" data-key="fab.delayMs" />
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.rescan"></b><small data-i18n="opt.fabRescanHint"></small></span>
+            <input type="number" min="1" max="90" step="1" data-key="fab.rescanDays" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" id="steam" data-platform="steam">
+        <label class="store-head">
+          <span class="chip" aria-hidden="true">S</span>
+          <h2>Steam</h2>
+          <span class="switch"><input type="checkbox" data-key="steam.enabled" /><span></span></span>
+          <small data-i18n="opt.steamEnabledHint"></small>
+        </label>
+        <div class="rows">
+          <label class="row">
+            <span class="text"><b data-i18n="opt.steamMax"></b><small data-i18n="opt.steamMaxHint"></small></span>
+            <input type="number" min="0" max="25" step="1" data-key="steam.maxClaimsPerRun" />
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.pages"></b><small data-i18n="opt.steamPagesHint"></small></span>
+            <input type="number" min="1" max="100" step="1" data-key="steam.maxPagesPerRun" />
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.rescan"></b><small data-i18n="opt.steamRescanHint"></small></span>
+            <input type="number" min="1" max="90" step="1" data-key="steam.rescanDays" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" id="data">
+        <h2 data-i18n="opt.data"></h2>
+        <div class="tools">
+          <button class="btn primary" id="runNow"><svg class="i"><use href="#i-play" /></svg><span data-i18n="opt.runNow"></span></button>
+          <button class="btn" id="export" data-i18n="opt.export"></button>
+          <button class="btn" id="clearLog" data-i18n="opt.clearLog"></button>
+          <button class="btn" id="resetEpic" data-i18n="opt.resetEpic"></button>
+          <button class="btn" id="resetFab" data-i18n="opt.resetFab"></button>
+          <button class="btn" id="resetSteam" data-i18n="opt.resetSteam"></button>
+        </div>
+        <p class="muted" data-i18n="opt.privacy"></p>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
