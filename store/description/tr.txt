@@ -1,0 +1,29 @@
+Free Games Unlocker; Epic Games Store, Fab ve Steam'in ücretsiz dağıttığı içerikleri otomatik olarak kütüphanene ekler. Artık her hafta üç mağazayı kontrol edip her teklifi tek tek almana gerek yok.
+
+Neleri ekler
+• Epic Games Store: haftalık ve günlük ücretsiz oyunlar, kalıcı olarak ücretsiz oyunlar ve DLC'ler
+• Fab (Unreal Engine ve diğer motorlar için varlık pazaryeri): sınırlı süreli teklifler ve fiyatı 0 olan diğer tüm varlıklar
+• Steam: kampanya sırasında ücretsiz alıp sonsuza dek sahip olduğun oyunlar ve DLC'ler, ayrıca free-to-play oyunlar
+
+Varsayılan ayarda fiyatı 0 olan her şeyi ekler; bu, zamanla binlerce içerik demek olabilir. Yalnızca sınırlı süreli kampanyaları istiyorsan ayarlardan bunu seç.
+
+Nasıl çalışır
+• Bu tarayıcıda zaten giriş yaptığın hesapları kullanır. Şifreni hiçbir zaman istemez ve okumaz.
+• Tarayıcı açılınca, sonra birkaç saatte bir ve yeni bir kampanya başladığında çalışır. Kurulumdan sonra açılan sayfa, eklentinin neleri kullandığını anlatır; ilk çalışma sen onaylayınca başlar.
+• Mağazalar arka plan sekmelerinde aynı anda işlenir. Tek düğme hepsini başlatır ya da durdurur.
+• Giriş, captcha veya lisans sözleşmesi için sana ihtiyaç duyduğunda durur ve bildirim gönderir. Captcha çözmez.
+
+Güvenlik ve gizlilik
+• Para harcamaz: yalnızca ödeme sayfasındaki toplam 0 ise ya da sayfa ürünün ücretsiz olduğunu belirtiyorsa sipariş verir.
+• Ücretli içeriklerin kilidini açmaz, hiçbir korumayı aşmaz. Mağazaların kendi düğmeleri ne yapıyorsa onu yapar.
+• Mağaza sayfalarında oturumunun açık olup olmadığını, hesap adını, nelere sahip olduğunu ve ürün ile ödeme sayfalarındaki metni okur. Bunları yalnızca kütüphaneni doldurmak ve sonucu sana göstermek için kullanır.
+• Ayarlar, geçmiş ve günlük bu tarayıcıda kalır. Geliştiriciye hiçbir şey gönderilmez; eklenti yalnızca mağazaların kendi siteleriyle konuşur.
+
+Bilmen gerekenler
+• Kullandığın her mağaza için hesap gerekir: Epic Games (Fab için de geçerlidir) ve Steam. Kullanmadığın mağazaları kapatabilirsin.
+• Yalnızca tarayıcı açıkken çalışır.
+• Büyük kataloglar azar azar eklenir, kampanyalar her zaman önce gelir. Steam, bir hesabın kısa sürede ekleyebileceği lisans sayısını sınırlar.
+• Gerekli ana oyun sende yoksa DLC atlanır.
+• 12 dilde kullanılabilir.
+
+Bu bağımsız bir projedir. Epic Games veya Valve ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Mağazaların kullanım koşulları otomatik alıma izin vermeyebilir; kullanım riski sana aittir.

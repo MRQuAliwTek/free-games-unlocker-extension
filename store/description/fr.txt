@@ -1,0 +1,29 @@
+Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’Epic Games Store, Fab et Steam offrent. Plus besoin de parcourir trois boutiques chaque semaine ni de cliquer sur chaque offre.
+
+Ce qui est ajouté
+• Epic Games Store : les jeux gratuits de la semaine et du jour, ainsi que les titres et DLC gratuits en permanence
+• Fab, la place de marché d’assets pour Unreal Engine et d’autres moteurs : les offres à durée limitée et tous les autres assets qui ne coûtent rien
+• Steam : les jeux et DLC offerts pendant une promotion et que vous gardez ensuite, ainsi que les titres free-to-play
+
+Par défaut, tout ce qui ne coûte rien est ajouté, ce qui peut représenter des milliers de titres avec le temps. Si vous ne voulez que les offres à durée limitée, choisissez cette option dans les paramètres.
+
+Fonctionnement
+• L’extension utilise les comptes auxquels vous êtes déjà connecté dans ce navigateur. Elle ne demande jamais votre mot de passe et ne le lit pas.
+• Elle s’exécute à l’ouverture du navigateur, puis à intervalles de quelques heures, et quand une nouvelle offre commence. Après l’installation, une page explique ce que l’extension utilise ; la première exécution démarre quand vous donnez votre accord.
+• Les boutiques sont traitées en même temps dans des onglets en arrière-plan. Un seul bouton lance ou arrête tout.
+• Lorsqu’elle a besoin de vous pour une connexion, un captcha ou un contrat de licence, elle s’arrête et vous prévient. Elle ne résout pas les captchas.
+
+Sécurité et confidentialité
+• L’extension ne dépense pas d’argent : une commande n’est passée que si la caisse affiche un total de 0 ou indique que l’article ne coûte rien.
+• Elle ne débloque aucun contenu payant et ne contourne aucune protection. Elle fait ce que font les boutons des boutiques elles-mêmes.
+• Sur les pages des boutiques, elle vérifie si votre session est ouverte et lit le nom de votre compte, ce que vous possédez et le texte des pages produit et des pages de paiement. Elle s’en sert uniquement pour remplir votre bibliothèque et vous montrer le résultat.
+• Les paramètres, l’historique et le journal restent dans ce navigateur. Rien n’est envoyé au développeur ; l’extension ne communique qu’avec les sites des boutiques.
+
+Bon à savoir
+• Il vous faut un compte pour chaque boutique utilisée : Epic Games (valable aussi pour Fab) et Steam. Vous pouvez désactiver les boutiques que vous n’utilisez pas.
+• L’extension ne fonctionne que lorsque le navigateur est ouvert.
+• Les grands catalogues sont ajoutés petit à petit, les offres à durée limitée toujours en premier. Steam limite le nombre de licences qu’un compte peut ajouter en peu de temps.
+• Un DLC est ignoré si vous ne possédez pas le jeu de base nécessaire.
+• Disponible en 12 langues.
+
+Ce projet est indépendant. Il n’est ni affilié à Epic Games ou à Valve, ni approuvé par ces sociétés. Les conditions d’utilisation des boutiques peuvent ne pas autoriser la récupération automatique ; vous utilisez l’extension à vos propres risques.

@@ -1,0 +1,29 @@
+Free Games Unlocker füllt deine Bibliothek automatisch mit dem, was Epic Games Store, Fab und Steam verschenken. Du musst nicht mehr jede Woche drei Stores durchsehen und jedes Angebot einzeln anklicken.
+
+Was hinzugefügt wird
+• Epic Games Store: die wöchentlichen und täglichen Gratisspiele, dauerhaft kostenlose Titel und DLCs
+• Fab, der Asset-Marktplatz für die Unreal Engine und andere Engines: zeitlich begrenzte Angebote und alle weiteren Assets, die nichts kosten
+• Steam: Spiele und DLCs, die du während einer Aktion kostenlos bekommst und behalten darfst, sowie Free-to-play-Titel
+
+Standardmäßig wird alles hinzugefügt, was nichts kostet. Mit der Zeit können das Tausende Titel werden. Wenn du nur die zeitlich begrenzten Aktionen willst, wähle das in den Einstellungen.
+
+So funktioniert es
+• Die Erweiterung nutzt die Konten, bei denen du in diesem Browser schon angemeldet bist. Sie fragt nie nach deinem Passwort und liest es auch nicht.
+• Sie läuft, wenn der Browser geöffnet wird, danach alle paar Stunden und wenn eine neue Aktion beginnt. Nach der Installation erklärt eine Seite, was die Erweiterung verwendet; der erste Lauf startet, wenn du zustimmst.
+• Die Stores werden gleichzeitig in Hintergrund-Tabs abgearbeitet. Eine Schaltfläche startet oder stoppt alles.
+• Wenn die Erweiterung dich für eine Anmeldung, ein Captcha oder eine Lizenzvereinbarung braucht, hält sie an und benachrichtigt dich. Captchas löst sie nicht.
+
+Sicherheit und Datenschutz
+• Die Erweiterung gibt kein Geld aus: Bestellt wird nur, wenn die Kasse eine Summe von 0 anzeigt oder angibt, dass der Artikel nichts kostet.
+• Sie schaltet keine kostenpflichtigen Inhalte frei und umgeht keinen Schutz. Sie macht dasselbe wie die Schaltflächen der Stores.
+• Auf den Store-Seiten liest sie, ob du angemeldet bist, deinen Kontonamen, was du besitzt, und den Text von Produkt- und Kassenseiten. Das nutzt sie nur, um deine Bibliothek zu füllen und dir das Ergebnis zu zeigen.
+• Einstellungen, Verlauf und Protokoll bleiben in diesem Browser. An den Entwickler wird nichts gesendet; die Erweiterung kommuniziert nur mit den Websites der Stores.
+
+Gut zu wissen
+• Du brauchst ein Konto für jeden Store, den du nutzt: Epic Games (gilt auch für Fab) und Steam. Stores, die du nicht nutzt, lassen sich ausschalten.
+• Die Erweiterung arbeitet nur, solange der Browser geöffnet ist.
+• Große Kataloge werden nach und nach hinzugefügt, Aktionen immer zuerst. Steam begrenzt, wie viele Lizenzen ein Konto in kurzer Zeit hinzufügen kann.
+• Ein DLC wird übersprungen, wenn dir das nötige Hauptspiel fehlt.
+• Verfügbar in 12 Sprachen.
+
+Dies ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Epic Games oder Valve und wird von ihnen nicht unterstützt. Die Nutzungsbedingungen der Stores erlauben automatisches Abholen möglicherweise nicht; du nutzt die Erweiterung auf eigenes Risiko.

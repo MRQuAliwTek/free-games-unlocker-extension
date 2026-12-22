@@ -1,0 +1,29 @@
+Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab and Steam give away. No more checking three stores every week and clicking through every offer.
+
+What it adds
+• Epic Games Store: the weekly and daily free games, permanently free titles and DLC
+• Fab, the asset marketplace for Unreal Engine and other engines: limited-time offers and every other asset that costs nothing
+• Steam: games and DLC that are free to keep during a giveaway, and free-to-play titles
+
+By default it adds everything that costs nothing, which can grow to thousands of titles over time. If you only want the limited-time giveaways, choose that in the settings.
+
+How it works
+• It uses the accounts you are already signed in to in this browser. It never asks for your password and never reads it.
+• It runs when the browser opens, every few hours after that, and when a new giveaway starts. After installation, a page explains what the extension uses; the first run begins when you agree.
+• The stores are handled at the same time in background tabs. One button starts or stops everything.
+• When it needs you for a sign-in, a captcha or a license agreement, it stops and notifies you. It does not solve captchas.
+
+Safety and privacy
+• It spends no money: an order is only placed when the checkout shows a total of 0 or says that the item costs nothing.
+• It unlocks no paid content and bypasses no protection. It does what the stores' own buttons do.
+• On the store pages it reads whether you are signed in, your account name, what you own, and the text of product and checkout pages. It uses this only to fill your library and to show you the result.
+• Settings, history and log stay in this browser. Nothing is sent to the developer; the extension only talks to the stores' own sites.
+
+Good to know
+• You need an account for each store you use: Epic Games (also for Fab) and Steam. Stores you don't use can be turned off.
+• It only works while the browser is open.
+• Large catalogs are added bit by bit, giveaways always first. Steam limits how many licenses an account can add in a short time.
+• DLC is skipped when you don't own the game it needs.
+• Available in 12 languages.
+
+This is an independent project. It is not affiliated with or endorsed by Epic Games or Valve. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.
