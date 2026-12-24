@@ -14,7 +14,7 @@ Per defecte afegeix tot el que no costa res, cosa que amb el temps pot arribar a
 Com funciona
 • Fa servir els comptes en què ja has iniciat la sessió en aquest navegador. No et demana mai la contrasenya ni la llegeix mai.
 • S'executa quan s'obre el navegador, després cada poques hores i quan comença un nou regal. En instal·lar-la, una pàgina explica què fa servir l'extensió; la primera execució comença quan ho acceptes.
-• Les botigues es gestionen alhora en pestanyes en segon pla. Un sol botó ho inicia o ho atura tot.
+• Les botigues es gestionen alhora en segon pla. Les pestanyes només s'obren quan calen, totes en un mateix grup. Un sol botó ho inicia o ho atura tot.
 • Quan et necessita per iniciar la sessió, per un captcha o per un acord de llicència, s'atura i t'avisa. No resol captchas.
 • De Humble Bundle no n'afegeix res: només t'avisa quan hi regalen un joc, i l'aconsegueixes tu. Al principi està desactivat.
 

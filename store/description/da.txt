@@ -14,7 +14,7 @@ Som standard tilføjer den alt, der ikke koster noget, og det kan med tiden bliv
 Sådan virker den
 • Den bruger de konti, du allerede er logget ind på i denne browser. Den beder aldrig om din adgangskode og læser den aldrig.
 • Den kører, når browseren åbnes, derefter med nogle timers mellemrum og når en ny giveaway starter. Efter installationen forklarer en side, hvad udvidelsen bruger; den første kørsel begynder, når du accepterer.
-• Butikkerne håndteres samtidig i faner i baggrunden. Én knap starter eller stopper det hele.
+• Butikkerne håndteres samtidig i baggrunden. Faner åbnes kun, når der er brug for dem, alle i én gruppe. Én knap starter eller stopper det hele.
 • Når den har brug for dig til et login, en captcha eller en licensaftale, stopper den og giver dig besked. Den løser ikke captchaer.
 • Fra Humble Bundle tilføjer den ikke noget; den giver dig kun besked, når et spil foræres væk dér, og du henter det selv. Det er slået fra til at begynde med.
 

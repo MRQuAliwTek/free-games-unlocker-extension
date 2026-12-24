@@ -14,7 +14,7 @@ De forma predeterminada añade todo lo que no cuesta nada, lo que con el tiempo 
 Cómo funciona
 • La extensión usa las cuentas en las que ya has iniciado sesión en este navegador. Nunca pide tu contraseña ni la lee.
 • Se ejecuta al abrir el navegador, después cada pocas horas y cuando empieza una nueva promoción. Tras la instalación, una página explica qué usa la extensión; la primera ejecución comienza cuando aceptas.
-• Las tiendas se revisan a la vez en pestañas en segundo plano. Un solo botón lo inicia o lo detiene todo.
+• Las tiendas se revisan a la vez en segundo plano. Las pestañas solo se abren cuando hacen falta, todas en un mismo grupo. Un solo botón lo inicia o lo detiene todo.
 • Cuando te necesita para un inicio de sesión, un captcha o un acuerdo de licencia, se detiene y te avisa. No resuelve captchas.
 • De Humble Bundle no añade nada: solo te avisa cuando allí regalan un juego, y lo consigues tú. Al principio está desactivado.
 

@@ -14,7 +14,7 @@ Bilang default, idinadagdag nito ang lahat ng walang bayad, na puwedeng umabot s
 Paano ito gumagana
 • Ginagamit nito ang mga account kung saan naka-sign in ka na sa browser na ito. Hindi nito kailanman hinihingi o binabasa ang password mo.
 • Tumatakbo ito kapag nagbukas ang browser, kada ilang oras pagkatapos noon, at kapag may nagsimulang bagong giveaway. Pagka-install, may page na nagpapaliwanag kung ano ang ginagamit ng extension; magsisimula ang unang run kapag pumayag ka.
-• Sabay-sabay na inaasikaso ang mga store sa mga tab sa background. Isang button lang ang magsisimula o hihinto sa lahat.
+• Sabay-sabay na inaasikaso ang mga store sa background. Nagbubukas lang ang mga tab kapag kailangan, lahat sa iisang grupo. Isang button lang ang magsisimula o hihinto sa lahat.
 • Kapag kailangan ka para sa sign-in, captcha o license agreement, humihinto ito at inaabisuhan ka. Hindi ito sumasagot ng captcha.
 • Wala itong idinadagdag mula sa Humble Bundle; sinasabihan ka lang nito kapag may ipinamimigay na laro roon, at ikaw mismo ang kukuha. Naka-off ito sa simula.
 

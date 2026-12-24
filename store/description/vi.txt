@@ -14,7 +14,7 @@ Theo mặc định, tiện ích thêm mọi thứ không tốn tiền, và theo 
 Cách hoạt động
 • Tiện ích dùng các tài khoản bạn đã đăng nhập sẵn trong trình duyệt này. Nó không bao giờ hỏi mật khẩu và không bao giờ đọc mật khẩu.
 • Tiện ích chạy khi trình duyệt mở, sau đó vài giờ một lần, và khi có đợt tặng mới. Sau khi cài đặt, một trang giải thích tiện ích sử dụng những gì; lượt chạy đầu tiên bắt đầu khi bạn đồng ý.
-• Các cửa hàng được xử lý cùng lúc trong tab nền. Một nút để chạy hoặc dừng tất cả.
+• Các cửa hàng được xử lý cùng lúc ở chế độ nền. Tab chỉ mở khi cần, tất cả trong một nhóm. Một nút để chạy hoặc dừng tất cả.
 • Khi cần bạn đăng nhập, giải captcha hay chấp nhận thỏa thuận cấp phép, tiện ích sẽ dừng và báo cho bạn. Tiện ích không giải captcha.
 • Với Humble Bundle, tiện ích không thêm gì mà chỉ báo khi ở đó có trò chơi được tặng; bạn tự nhận. Ban đầu tính năng này tắt.
 

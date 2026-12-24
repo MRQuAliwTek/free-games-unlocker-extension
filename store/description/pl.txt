@@ -14,7 +14,7 @@ Domyślnie dodawane jest wszystko, co nic nie kosztuje. Z czasem mogą to być t
 Jak to działa
 • Rozszerzenie korzysta z kont zalogowanych już w tej przeglądarce. Nigdy nie prosi o hasło i go nie odczytuje.
 • Uruchamia się po otwarciu przeglądarki, potem co kilka godzin i gdy zaczyna się nowe rozdanie. Po instalacji otwiera się strona z informacją, z czego korzysta rozszerzenie; pierwsze uruchomienie następuje po wyrażeniu zgody.
-• Sklepy są obsługiwane jednocześnie w kartach w tle. Jeden przycisk uruchamia lub zatrzymuje wszystko.
+• Sklepy są obsługiwane jednocześnie w tle. Karty otwierają się tylko w razie potrzeby, wszystkie w jednej grupie. Jeden przycisk uruchamia lub zatrzymuje wszystko.
 • Gdy potrzebne jest logowanie, captcha lub akceptacja umowy licencyjnej, zatrzymuje się i powiadamia cię. Nie rozwiązuje captchy.
 • Z Humble Bundle niczego nie dodaje, tylko daje znać, gdy jakaś gra jest tam rozdawana; odbierasz ją samodzielnie. Na początku jest to wyłączone.
 

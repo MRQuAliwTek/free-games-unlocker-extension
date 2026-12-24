@@ -14,7 +14,7 @@ Standaard wordt alles toegevoegd wat niets kost, en dat kan na verloop van tijd 
 Hoe het werkt
 • De extensie gebruikt de accounts waarmee je in deze browser al bent ingelogd. Ze vraagt nooit om je wachtwoord en leest het nooit.
 • Ze draait wanneer de browser opent, daarna om de paar uur en wanneer een nieuwe weggeefactie begint. Na de installatie legt een pagina uit wat de extensie gebruikt; de eerste ronde begint als je akkoord gaat.
-• De winkels worden tegelijk afgehandeld in tabbladen op de achtergrond. Met één knop start of stop je alles.
+• De winkels worden tegelijk op de achtergrond afgehandeld. Tabbladen openen alleen als het nodig is, allemaal in één groep. Met één knop start of stop je alles.
 • Als je nodig bent om in te loggen, voor een captcha of voor een licentieovereenkomst, stopt ze en krijg je een melding. Captcha's lost ze niet op.
 • Van Humble Bundle voegt ze niets toe; je krijgt alleen een melding als daar een game wordt weggegeven, en die claim je zelf. Dit staat eerst uit.
 

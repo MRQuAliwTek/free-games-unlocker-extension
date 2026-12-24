@@ -14,7 +14,7 @@ Ce adaugă
 Cum funcționează
 • Folosește conturile la care ești deja conectat în acest browser. Nu îți cere niciodată parola și nu o citește.
 • Rulează când se deschide browserul, apoi la fiecare câteva ore și când începe un giveaway nou. După instalare, o pagină explică ce folosește extensia; prima rulare începe după ce îți dai acordul.
-• Magazinele sunt parcurse în același timp, în file din fundal. Un singur buton pornește sau oprește totul.
+• Magazinele sunt parcurse în același timp, în fundal. Filele se deschid doar când e nevoie, toate într-un singur grup. Un singur buton pornește sau oprește totul.
 • Când are nevoie de tine pentru conectare, captcha sau un acord de licență, se oprește și te anunță. Nu rezolvă captcha.
 • De pe Humble Bundle nu adaugă nimic: doar îți spune când se dăruiește acolo un joc, iar tu îl revendici. La început e oprit.
 

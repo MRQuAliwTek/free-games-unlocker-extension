@@ -14,7 +14,7 @@ Varsayılan ayarda fiyatı 0 olan her şeyi ekler; bu, zamanla binlerce içerik 
 Nasıl çalışır
 • Bu tarayıcıda zaten giriş yaptığın hesapları kullanır. Şifreni hiçbir zaman istemez ve okumaz.
 • Tarayıcı açılınca, sonra birkaç saatte bir ve yeni bir kampanya başladığında çalışır. Kurulumdan sonra açılan sayfa, eklentinin neleri kullandığını anlatır; ilk çalışma sen onaylayınca başlar.
-• Mağazalar arka plan sekmelerinde aynı anda işlenir. Tek düğme hepsini başlatır ya da durdurur.
+• Mağazalar arka planda aynı anda işlenir. Sekmeler yalnızca gerektiğinde ve tek bir grupta açılır. Tek düğme hepsini başlatır ya da durdurur.
 • Giriş, captcha veya lisans sözleşmesi için sana ihtiyaç duyduğunda durur ve bildirim gönderir. Captcha çözmez.
 • Humble Bundle'dan bir şey eklemez; orada bir oyun dağıtıldığında yalnızca haber verir, oyunu kendin alırsın. Bu, başlangıçta kapalıdır.
 

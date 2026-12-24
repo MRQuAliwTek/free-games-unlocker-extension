@@ -14,7 +14,7 @@ By default it adds everything that costs nothing, which can grow to thousands of
 How it works
 • It uses the accounts you are already signed in to in this browser. It never asks for your password and never reads it.
 • It runs when the browser opens, every few hours after that, and when a new giveaway starts. After installation, a page explains what the extension uses; the first run begins when you agree.
-• The stores are handled at the same time in background tabs. One button starts or stops everything.
+• The stores are handled at the same time in the background. Tabs open only when they are needed, all in one group. One button starts or stops everything.
 • When it needs you for a sign-in, a captcha or a license agreement, it stops and notifies you. It does not solve captchas.
 • It adds nothing from Humble Bundle; it only tells you when a game is given away there, and you claim it yourself. This is off at first.
 

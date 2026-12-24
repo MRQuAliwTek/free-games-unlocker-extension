@@ -14,7 +14,7 @@ Por predefinição, adiciona tudo o que não custa nada, o que com o tempo pode 
 Como funciona
 • Usa as contas em que já tens sessão iniciada neste navegador. Nunca pede a tua palavra-passe nem a lê.
 • É executada quando o navegador abre, depois a cada poucas horas e quando começa uma nova oferta. Após a instalação, uma página explica o que a extensão utiliza; a primeira execução começa quando aceitares.
-• As lojas são tratadas ao mesmo tempo em separadores em segundo plano. Um único botão inicia ou para tudo.
+• As lojas são tratadas ao mesmo tempo em segundo plano. Os separadores só se abrem quando são necessários, todos num único grupo. Um único botão inicia ou para tudo.
 • Quando precisa de ti para iniciar sessão, para um captcha ou para um acordo de licença, para e avisa-te. Não resolve captchas.
 • Não adiciona nada da Humble Bundle: só te avisa quando lá oferecem um jogo, e és tu que o obténs. No início está desligado.
 

@@ -14,7 +14,7 @@ Secara bawaan, semua yang tidak berbiaya ditambahkan, dan lama-lama bisa mencapa
 Cara kerjanya
 • Memakai akun yang sudah Anda masuki di peramban ini. Kata sandi Anda tidak pernah diminta dan tidak pernah dibaca.
 • Berjalan saat peramban dibuka, lalu setiap beberapa jam, dan saat giveaway baru dimulai. Setelah pemasangan, sebuah halaman menjelaskan apa yang digunakan ekstensi; proses pertama dimulai setelah Anda setuju.
-• Semua toko ditangani bersamaan di tab latar belakang. Satu tombol memulai atau menghentikan semuanya.
+• Semua toko ditangani bersamaan di latar belakang. Tab hanya terbuka bila diperlukan, semuanya dalam satu grup. Satu tombol memulai atau menghentikan semuanya.
 • Saat Anda diperlukan untuk masuk, captcha, atau perjanjian lisensi, ekstensi berhenti dan memberi tahu Anda. Ekstensi tidak memecahkan captcha.
 • Dari Humble Bundle tidak ada yang ditambahkan; ekstensi hanya memberi tahu saat ada game yang dibagikan di sana, lalu Anda mengklaimnya sendiri. Awalnya ini mati.
 

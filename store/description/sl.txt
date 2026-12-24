@@ -14,7 +14,7 @@ Privzeto doda vse, kar nič ne stane, to pa lahko sčasoma naraste na tisoče na
 Kako deluje
 • Uporablja račune, v katere ste v tem brskalniku že prijavljeni. Nikoli ne vpraša za geslo in ga nikoli ne prebere.
 • Zažene se ob odprtju brskalnika, nato vsakih nekaj ur in ko se začne novo podarjanje. Po namestitvi stran pojasni, kaj razširitev uporablja; prvi pregled se začne, ko soglašate.
-• Trgovine se obdelujejo hkrati na zavihkih v ozadju. En gumb vse zažene ali ustavi.
+• Trgovine se obdelujejo hkrati v ozadju. Zavihki se odprejo le, ko so potrebni, vsi v eni skupini. En gumb vse zažene ali ustavi.
 • Ko vas potrebuje za prijavo, captcho ali licenčno pogodbo, se ustavi in vas obvesti. Captch ne rešuje.
 • Iz trgovine Humble Bundle ne doda ničesar, le sporoči vam, ko tam podarjajo igro; prevzamete jo sami. Na začetku je to izklopljeno.
 

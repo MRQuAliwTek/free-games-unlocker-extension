@@ -14,7 +14,7 @@ Prema zadanom dodaje sve što ništa ne košta, a to s vremenom može narasti na
 Kako radi
 • Koristi račune na koje ste već prijavljeni u ovom pregledniku. Nikada ne traži vašu lozinku i nikada je ne čita.
 • Pokreće se kad se preglednik otvori, zatim svakih nekoliko sati i kad počne novo darivanje. Nakon instalacije stranica objašnjava što proširenje koristi; prva provjera počinje kad pristanete.
-• Trgovine se obrađuju istodobno u karticama u pozadini. Jedan gumb sve pokreće ili zaustavlja.
+• Trgovine se obrađuju istodobno u pozadini. Kartice se otvaraju samo kad su potrebne, sve u jednoj grupi. Jedan gumb sve pokreće ili zaustavlja.
 • Kad vas treba zbog prijave, captche ili licencnog ugovora, zaustavlja se i obavještava vas. Ne rješava captche.
 • Iz Humble Bundlea ne dodaje ništa, nego vam samo javi kad se ondje poklanja igra; preuzimate je sami. To je isprva isključeno.
 
