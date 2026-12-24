@@ -321,7 +321,9 @@ async function makePictures() {
       // In a new profile this feature tries a Windows sign-in with an empty
       // password, and ten of those lock the Windows account (Chromium issue
       // 541310282). Only the last --disable-features counts: keep one list.
-      '--disable-features=AutofillAiWalletPrivatePasses',
+      '--disable-features=AutofillAiWalletPrivatePasses,msImplicitSignin',
+      // Edge would connect the new profile to the Windows account and sync it.
+      '--allow-browser-signin=false', '--disable-sync',
       '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank',
     ],
     { stdio: 'ignore' },
