@@ -3,7 +3,7 @@
 
 import { ALARMS, EPIC, FAB, STEAM, GOG, INDIEGALA, PRIME, ITCH, HUMBLE, PLATFORMS, PLATFORM_NAMES, ST } from './constants.js';
 import { hasConsent, consentedStores, giveConsent, getAccountName, getSettings, saveSettings, read, write, update, addLog, setAttention, clearAttention } from './storage.js';
-import { openWorkerTab, closeWorkerTab, closeOrphanWorkerTabs, keepAlive, setBadge, notify, focusTab } from './browser.js';
+import { openWorkerTab, closeWorkerTab, closeOrphanWorkerTabs, collapseGroup, keepAlive, setBadge, notify, focusTab } from './browser.js';
 import { runEpic } from './epic.js';
 import { runFab } from './fab.js';
 import { bundleUrl, listingUrl } from './fab-parse.js';
@@ -28,31 +28,49 @@ const live = new Map(); // platform -> context of its running step
 /* ------------------------------ context ------------------------------- */
 
 function makeContext(platform, settings, reason) {
-  const tabs = new Set();
+  const tabs = new Set(); // that are open
+  let opening = 0;
   let phaseTimer = null;
   let pendingPhase = null;
-  let stop;
-  const stopped = new Promise((_, reject) => {
-    stop = () => reject(new Error(t('status.stopped')));
-  });
-  stopped.catch(() => {}); // most runs are not stopped
+  let end;
   const ctx = {
     platform,
     settings,
     manual: reason === 'manual',
-    cancelled: false,
-    stopped, // fails when the user stops the run, for what has no tab that is closed
     nextChanges: [],
-    stop() {
+    // The step starts, for the first time or after an interruption.
+    begin() {
+      ctx.cancelled = false;
+      ctx.goesOn = false;
+      ctx.summary = null;
+      // Fails when the step is stopped, for what has no tab that is closed.
+      ctx.stopped = new Promise((_, reject) => {
+        end = () => reject(new Error(t('status.stopped')));
+      });
+      ctx.stopped.catch(() => {}); // most are not stopped
+    },
+    // Ends whatever the step is waiting for and closes its tabs.
+    //   goesOn: only an interruption, after which the step starts again.
+    stop({ goesOn = false } = {}) {
       ctx.cancelled = true;
-      stop();
+      ctx.goesOn = goesOn;
+      end();
+      cancelCheckoutJobs(platform);
       return ctx.closeAll();
     },
-    sleep: (ms) => Promise.race([sleep(ms), stopped]),
+    get hasTab() {
+      return tabs.size + opening > 0;
+    },
+    sleep: (ms) => Promise.race([sleep(ms), ctx.stopped]),
     async openTab(url) {
       if (ctx.cancelled) throw new Error(t('status.stopped'));
-      const id = await openWorkerTab(url, { active: settings.showWorkerTabs, grouped: settings.tabs !== 'single' });
-      tabs.add(id);
+      const { background, showWorkerTabs, tabs: mode } = ctx.settings;
+      const opened = (id) => {
+        tabs.add(id);
+        if (ctx.cancelled) ctx.closeTab(id); // in the meantime
+      };
+      opening += 1;
+      const id = await openWorkerTab(url, { active: showWorkerTabs && !background, grouped: mode !== 'single', collapsed: background, opened }).finally(() => (opening -= 1));
       if (ctx.cancelled) throw new Error(t('status.stopped')); // while the page was loading
       return id;
     },
@@ -83,6 +101,7 @@ function makeContext(platform, settings, reason) {
       }, 800);
     },
   };
+  ctx.begin();
   return ctx;
 }
 
@@ -93,9 +112,10 @@ export function isBusy() {
 }
 
 // The stores that may run: switched on, and the user has agreed to them.
+//   only: one store or a list of them.
 async function storesInUse(settings, only) {
   const agreed = await consentedStores();
-  return agreed.filter((p) => settings[p].enabled && (!only || only === p));
+  return agreed.filter((p) => settings[p].enabled && (!only || [only].flat().includes(p)));
 }
 
 // Starts every enabled platform (or only opts.only) that is not already
@@ -142,29 +162,31 @@ export async function runAll(reason, opts = {}) {
 // ends, independently of the other platforms.
 async function runPlatform(ctx) {
   const p = ctx.platform;
+  const claimed = []; // also before an interruption
   let result;
-  try {
-    result = await RUNNERS[p](ctx);
-  } catch (e) {
-    // "Stop" ends whatever it was doing with an error.
-    if (ctx.cancelled) await addLog('info', p, t('log.stopped', { name: PLATFORM_NAMES[p] }));
-    else await addLog('error', p, t('log.unexpected', { error: errorMessage(e) }));
-    result = { claimed: [], ...ctx.summary, error: errorMessage(e) }; // what was added until then counts
-  } finally {
+  for (;;) {
     try {
-      await ctx.closeAll();
-    } catch {
-      /* tabs already gone */
+      result = await RUNNERS[p](ctx);
+    } catch (e) {
+      // "Stop" ends whatever it was doing with an error.
+      if (!ctx.cancelled) await addLog('error', p, t('log.unexpected', { error: errorMessage(e) }));
+      result = { claimed: [], ...ctx.summary, error: errorMessage(e) }; // what was added until then counts
     }
-    if (live.get(p) === ctx) live.delete(p);
-    await update('run', {}, (r) => {
-      const active = { ...(r.active || {}) };
-      delete active[p];
-      return { ...r, active, running: Object.keys(active).length > 0 };
-    });
+    await ctx.closeAll().catch(() => {}); // tabs already gone
+    claimed.push(...result.claimed);
+    if (!ctx.goesOn) break;
+    ctx.setPhase(t('phase.starting'));
+    ctx.begin();
   }
+  if (ctx.cancelled) await addLog('info', p, t('log.stopped', { name: PLATFORM_NAMES[p] }));
+  if (live.get(p) === ctx) live.delete(p);
+  await update('run', {}, (r) => {
+    const active = { ...(r.active || {}) };
+    delete active[p];
+    return { ...r, active, running: Object.keys(active).length > 0 };
+  });
   await refreshBadge();
-  return result;
+  return { ...result, claimed };
 }
 
 async function finishRun(ctxs, results, reason, settings) {
@@ -191,16 +213,47 @@ async function finishRun(ctxs, results, reason, settings) {
 }
 
 // Stops one platform, or all of them, right away: that ends whatever it is
-// waiting for (page loads, checkouts, requests).
-export function stopRun(platform) {
-  let stopped = false;
-  for (const [p, ctx] of live) {
-    if (platform && p !== platform) continue;
-    cancelCheckoutJobs(p); // releases a checkout job that is waiting
-    ctx.stop().catch(() => {});
-    stopped = true;
+// waiting for (page loads, checkouts, requests), and its tabs are closed.
+export async function stopRun(platform) {
+  const running = [...live.values()].filter((ctx) => !platform || ctx.platform === platform);
+  await Promise.all(running.map((ctx) => ctx.stop()));
+  if (!platform) await closeOrphanWorkerTabs(); // also what an earlier run has left behind
+  return running.length > 0;
+}
+
+// "Pause" stops everything and "Resume" goes on with it. Nothing starts by
+// itself in between.
+async function pause() {
+  const running = [...live.values()].filter((ctx) => !ctx.cancelled || ctx.goesOn).map((ctx) => ctx.platform);
+  await changeSettings({ enabled: false });
+  await update('state', {}, (st) => ({ ...st, paused: [...new Set([...(st.paused || []), ...running])] }));
+  await stopRun();
+}
+
+async function resume() {
+  await changeSettings({ enabled: true });
+  const { paused = [] } = await read('state', {});
+  while (paused.some((p) => live.has(p) && live.get(p).cancelled)) await sleep(100); // still ending
+  if (!(await getSettings()).enabled) return; // paused again in the meantime
+  await update('state', {}, ({ paused: done, ...rest }) => rest);
+  if (paused.length) await startNow(paused);
+}
+
+// What the user chooses about tabs counts at once. A store whose tab is not
+// wanted any more leaves it and goes on without one, or in the background.
+async function useTabsLike({ background, tabs, showWorkerTabs }) {
+  const leaving = [];
+  for (const ctx of live.values()) {
+    const before = ctx.settings;
+    ctx.settings = { ...before, background, tabs, showWorkerTabs };
+    const inFront = before.showWorkerTabs && !before.background;
+    const unwanted = (background && !before.background) || (inFront && !showWorkerTabs);
+    if (unwanted && ctx.hasTab && !ctx.cancelled) leaving.push(ctx);
   }
-  return stopped;
+  if (!leaving.length) return;
+  await addLog('info', 'system', t('log.background', { platforms: leaving.map((ctx) => PLATFORM_NAMES[ctx.platform]).join(', ') }));
+  await Promise.all(leaving.map((ctx) => ctx.stop({ goesOn: true })));
+  if (background) await collapseGroup(); // which the first of them may be back in by now
 }
 
 /* ------------------------------ badge --------------------------------- */
@@ -401,6 +454,20 @@ const RESET = {
   humble: () => forget('humble:giveaways'),
 };
 
+async function changeSettings(patch) {
+  const s = await saveSettings(patch);
+  await applyLanguageSetting(s.language);
+  for (const p of PLATFORMS) {
+    if (s[p].enabled) continue;
+    await stopRun(p);
+    await clearAttention(p);
+  }
+  await scheduleAlarms();
+  await useTabsLike(s);
+  await refreshBadge();
+  return s;
+}
+
 // Starts what is not running yet, because the user asked for it.
 async function startNow(only) {
   if (!(await hasConsent())) return { started: false, reason: 'consent' };
@@ -428,15 +495,15 @@ export async function handleUiMessage(msg) {
     case 'ui:runNow':
       return startNow(PLATFORMS.includes(msg.only) ? msg.only : null);
     case 'ui:stop':
-      return { stopped: stopRun(PLATFORMS.includes(msg.platform) ? msg.platform : null) };
-    case 'ui:saveSettings': {
-      const s = await saveSettings(msg.patch || {});
-      await applyLanguageSetting(s.language);
-      for (const p of PLATFORMS) if (!s[p].enabled) await clearAttention(p);
-      await scheduleAlarms();
-      await refreshBadge();
-      return { settings: s };
-    }
+      return { stopped: await stopRun(PLATFORMS.includes(msg.platform) ? msg.platform : null) };
+    case 'ui:pause':
+      await pause();
+      return { ok: true };
+    case 'ui:resume':
+      await resume();
+      return { ok: true };
+    case 'ui:saveSettings':
+      return { settings: await changeSettings(msg.patch || {}) };
     case 'ui:seen':
       await update('state', {}, (st) => ({ ...st, unseenClaims: 0 }));
       await refreshBadge();

@@ -121,6 +121,7 @@ svg.i.fill {
   --muted: rgb(21 22 29 / 0.72);
   --solid: var(--ink);
   --on-solid: #ffffff;
+  --mark: var(--yellow);
   --well: rgb(21 22 29 / 0.09);
   --well-2: rgb(21 22 29 / 0.16);
   --focus: var(--ink);
@@ -297,6 +298,10 @@ svg.i.fill {
   .switch {
     --switch-off: #454957;
   }
+}
+
+.field .switch {
+  --switch-off: rgb(21 22 29 / 0.3);
 }
 
 /* The padlock drawing. Closed while nothing may run, open otherwise. */

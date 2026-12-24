@@ -93,8 +93,19 @@ test('settings of 1.7 get the higher limits for Fab, unless the user had chosen 
 
 test('the tabs: in one group unless something else is chosen', () => {
   assert.equal(sanitizeSettings({}).tabs, 'group');
-  for (const tabs of ['group', 'single', 'none']) assert.equal(sanitizeSettings({ tabs }).tabs, tabs);
+  for (const tabs of ['group', 'single']) assert.equal(sanitizeSettings({ tabs }).tabs, tabs);
   assert.equal(sanitizeSettings({ tabs: 'many' }).tabs, 'group');
+});
+
+test('whoever chose to work without tabs in 1.8.1 has it run in the background', () => {
+  const settings = (stored) => {
+    const { background, tabs, fab } = sanitizeSettings(migrateSettings({ claimMode: 'all', ...stored }));
+    return [background, tabs, fab.maxClaimsPerRun];
+  };
+  const { maxClaimsPerRun } = DEFAULT_SETTINGS.fab;
+  assert.deepEqual(settings({}), [false, 'group', maxClaimsPerRun]);
+  assert.deepEqual(settings({ tabs: 'none' }), [true, 'group', maxClaimsPerRun]);
+  assert.deepEqual(settings({ tabs: 'single', background: true }), [true, 'single', maxClaimsPerRun]);
 });
 
 test('Steam settings stay under the license limit', () => {

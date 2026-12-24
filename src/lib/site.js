@@ -1,7 +1,7 @@
 // How a store is reached. Looking needs no tab: the service worker sends the
 // same requests as the store's own pages, with the user's session. A tab is
 // opened when something is to be claimed, and closed when there is nothing left
-// to do. With the setting "no tabs" the claims go without one, too.
+// to do. In the background the claims go without one, too.
 //
 // Not every browser sends the session along with such requests, and a store may
 // first want its own check of the browser. So "signed out" only counts when a
@@ -49,7 +49,7 @@ async function useOrigin(platform, host, origin) {
 }
 
 // The token that a store keeps in a cookie. The extension may only read cookies
-// while the user has chosen to go without tabs.
+// while the user has it run in the background.
 async function tokenFrom(url, names) {
   try {
     for (const name of names) {
@@ -118,7 +118,7 @@ async function openSite(ctx, { home, origin, look }) {
     return info;
   };
 
-  const claimsDirectly = () => site.direct && ctx.settings.tabs === 'none' && !lately(known.claimInTab);
+  const claimsDirectly = () => site.direct && ctx.settings.background && !lately(known.claimInTab);
 
   const site = {
     info: null, // what look() has found

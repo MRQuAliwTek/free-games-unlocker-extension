@@ -89,6 +89,18 @@ body {
   flex: 1;
 }
 
+.background {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .mode-line {
   margin: 10px 0 0;
   font-size: 12px;

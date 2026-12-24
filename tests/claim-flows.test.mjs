@@ -3,8 +3,8 @@
 // the sites had on 2026-12-24.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { browser, local, session, visit, fresh, requests, asked, allowCookies } from './fixtures/browser.mjs';
-import { run, results, logged } from './fixtures/run.mjs';
+import { browser, local, session, stores, visit, fresh, requests, asked, allowCookies } from './fixtures/browser.mjs';
+import { run, start, tell, choose, results, logged } from './fixtures/run.mjs';
 import { openCodes } from '../src/lib/prime.js';
 import { openAttention } from '../src/lib/runner.js';
 
@@ -183,7 +183,7 @@ test('GOG: without a sign-in nothing is claimed, and the user is told once', asy
 test('GOG: works without any tab when the user wants that', async () => {
   fresh();
   gog({ giveaway: { slug: 'some_game', title: 'Some Game' }, catalog: [freeGame(1), freeGame(2)] });
-  assert.deepEqual((await run('gog', { tabs: 'none' })).claimed, ['Some Game', 'Game 1', 'Game 2']);
+  assert.deepEqual((await run('gog', { background: true })).claimed, ['Some Game', 'Game 1', 'Game 2']);
   assert.deepEqual([browser.created, inTabs()], [[], []]);
 });
 
@@ -215,18 +215,18 @@ function indiegala({ count = 3, owned = [], signedIn = true, cookie = 'csrf', fi
 }
 
 test('IndieGala: every game of the freebies page is added once', async () => {
-  for (const tabs of ['group', 'none']) {
+  for (const background of [false, true]) {
     fresh();
     const library = indiegala({ owned: ['game-2'] });
-    allowCookies(tabs === 'none');
-    const summary = await run('indiegala', { tabs });
+    allowCookies(background);
+    const summary = await run('indiegala', { background });
     assert.deepEqual([summary.claimed, summary.owned], [['Game 1', 'Game 3'], 1]);
     assert.equal(library.size, 3);
     assert.deepEqual(results('indiegala'), { 'game-1': 'claimed', 'game-2': 'owned', 'game-3': 'claimed' });
-    assert.equal(browser.created.length, tabs === 'none' ? 0 : 1);
+    assert.equal(browser.created.length, background ? 0 : 1);
 
     requests.length = 0;
-    await run('indiegala', { tabs });
+    await run('indiegala', { background });
     assert.deepEqual(requests.map((r) => r.what), ['GET freebies.indiegala.com/'], 'nothing is asked for twice');
     assert.deepEqual(browser.created, []);
   }
@@ -239,7 +239,7 @@ test('IndieGala: the token in the page is what is left without the cookie', asyn
 
   fresh();
   indiegala();
-  assert.equal((await run('indiegala', { tabs: 'none' })).claimed.length, 3, 'the extension may not read the cookie');
+  assert.equal((await run('indiegala', { background: true })).claimed.length, 3, 'the extension may not read the cookie');
   assert.equal(browser.created.length, 1, 'so a tab does it');
 });
 
@@ -351,12 +351,38 @@ test('Prime Gaming: an order that is confirmed late counts in the next run', asy
   assert.equal((await openCodes())[0].code, 'LATE-CODE-1');
 });
 
+test('Prime Gaming: an order that a run did not see through counts as well', async () => {
+  for (const slow of [0, 1]) {
+    for (const act of [() => choose({ background: true }), () => tell('ui:stop')]) {
+      fresh();
+      prime({ games: [{ name: 'one-gog', code: 'KEPT-CODE-1' }], slow });
+      const { answer } = stores;
+      let acting;
+      stores.answer = (request) => {
+        if (request.body && request.body.operationName === 'placeOrdersDetailPage') acting = act();
+        return answer(request);
+      };
+      await start('prime');
+      await acting;
+      if (!(await openCodes()).length) await run('prime'); // it was stopped
+      assert.equal((await openCodes())[0].code, 'KEPT-CODE-1');
+      assert.deepEqual([placed(), results('prime'), local.data.stats.prime.claimed], [1, { 'item.one-gog': 'claimed' }, 1]);
+    }
+  }
+
+  fresh();
+  prime({ games: [{ name: 'one-gog' }] });
+  stores.arrived = () => tell('ui:stop');
+  await start('prime');
+  assert.deepEqual([browser.created.length, placed(), results('prime')], [1, 0, {}], 'nothing has been ordered yet');
+});
+
 test('Prime Gaming: goes on at the address that Amazon sends the country to', async () => {
-  for (const tabs of ['group', 'none']) {
+  for (const background of [false, true]) {
     fresh();
     prime({ games: [{ name: 'one-aga' }], host: 'luna.amazon.de' });
-    assert.deepEqual((await run('prime', { tabs })).claimed, ['Game one-aga']);
-    assert.equal(browser.created.length, tabs === 'none' ? 0 : 1);
+    assert.deepEqual((await run('prime', { background })).claimed, ['Game one-aga']);
+    assert.equal(browser.created.length, background ? 0 : 1);
     assert.equal(local.data['prime:giveaways'].items[0].url, 'https://luna.amazon.de/claims/one-aga/dp/item.one-aga');
   }
 });
@@ -399,19 +425,19 @@ function itch({ games, others = {}, perPage = 36, signedIn = true, expired = fal
 }
 
 test('itch.io: what a 100% discount makes free is added, if the developer allows it', async () => {
-  for (const tabs of ['group', 'none']) {
+  for (const background of [false, true]) {
     fresh();
     const state = itch({ games: { one: { keep: true }, two: { keep: false }, three: { owned: true }, four: { off: 50, keep: true } } });
-    const summary = await run('itch', { tabs });
+    const summary = await run('itch', { background });
     assert.deepEqual([summary.claimed, summary.owned, summary.failed, summary.remaining], [['Game one'], 1, 0, undefined]);
     assert.deepEqual(results('itch'), { 'dev.itch.io/one': 'claimed', 'dev.itch.io/two': 'unavailable', 'dev.itch.io/three': 'owned' });
     assert.deepEqual([state.one.owned, state.four.owned], [true, undefined]);
     assert.equal(session.data['account:itch'], 'Player');
     assert.doesNotMatch(JSON.stringify(local.data), /Player|csrf|download\/key/, 'nothing about the account is saved');
-    assert.equal(browser.created.length, tabs === 'none' ? 0 : 1);
+    assert.equal(browser.created.length, background ? 0 : 1);
 
     requests.length = 0;
-    await run('itch', { tabs });
+    await run('itch', { background });
     assert.deepEqual(requests.map((r) => r.what), ['GET itch.io/games/on-sale'], 'nothing is asked for twice, and the list is read once a day');
     assert.deepEqual(browser.created, []);
   }

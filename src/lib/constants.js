@@ -119,9 +119,9 @@ export const PICTURE_DOMAINS = {
 // (giveaways), or every free item (giveaways included).
 export const CLAIM_MODES = ['discounted', 'all'];
 
-// The tabs that the extension works in: all of them in one tab group, each on
-// its own, or none where a store can do without.
-export const TAB_MODES = ['group', 'single', 'none'];
+// The tabs that the extension works in: all of them in one tab group, or each on
+// its own.
+export const TAB_MODES = ['group', 'single'];
 
 // Outcome of a single claim attempt.
 export const ST = {
@@ -151,6 +151,7 @@ export const FAILED_LONG_BACKOFF = 7 * 24 * 3600e3;
 export const DEFAULT_SETTINGS = {
   enabled: true,
   intervalHours: 4,
+  background: false,        // no tabs where a store can do without, and none in front
   tabs: 'group',            // see TAB_MODES
   showWorkerTabs: false,
   notifyOnClaim: true,

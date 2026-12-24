@@ -17,6 +17,10 @@ import { t } from './i18n.js';
 const HEADERS = { 'Client-Id': 'CarboniteApp', 'prime-gaming-language': 'en-US' };
 const CONFIRM_TRIES = 6;
 
+// Games whose order was sent, until it is known how that went. A run can be
+// interrupted in between, and the next one must not order again.
+const ordered = new Set();
+
 const ask = (api, { token, origin }, operationName, query, variables) =>
   api(`${origin}/graphql`, { method: 'POST', headers: { ...HEADERS, 'csrf-token': token }, json: { operationName, query, variables } });
 
@@ -52,7 +56,7 @@ export const runPrime = (ctx) =>
     for (const game of games) {
       const before = ledger.status(game.key);
       if (game.claimed) {
-        if (before === ST.FAILED) await taken(game, game.code); // the order of an earlier run went through late
+        if (before === ST.FAILED) await taken(game, game.code); // the order of an earlier run went through
         else if (before === ST.CLAIMED) await keepCode(game, game.code);
         else if (before !== ST.OWNED) await ledger.owned(game);
         continue;
@@ -69,7 +73,11 @@ export const runPrime = (ctx) =>
       if (!ledger.due(game.key, { giveaway: true })) continue;
 
       ctx.setPhase(game.title);
-      const answer = await site.claim((api) => claim(ctx, api, site.info, game));
+      const answer = await site.claim((api) => claim(ctx, api, site.info, game)).catch(async (e) => {
+        // The run ends here. Whether the order went through shows in the next one.
+        if (ordered.has(game.key)) await ledger.note(game, ST.FAILED, t('common.notConfirmed', { name: PLATFORM_NAMES.prime }));
+        throw e;
+      });
       const why = await endStep(ctx, answer.kind);
       if (why) return why;
       if (answer.kind === 'ok') await taken(game, answer.code);
@@ -82,16 +90,27 @@ export const runPrime = (ctx) =>
   });
 
 async function claim(ctx, api, page, game) {
-  const answer = parseClaim(await ask(api, page, 'placeOrdersDetailPage', CLAIM_MUTATION, claimInput(game.offerId)));
+  let done = ordered.has(game.key) && (await confirmed(ctx, api, page, game));
+  let answer = { kind: 'ok' };
+  if (!done) {
+    ordered.add(game.key);
+    answer = parseClaim(await ask(api, page, 'placeOrdersDetailPage', CLAIM_MUTATION, claimInput(game.offerId)));
+    done = answer.kind === 'ok' && (await confirmed(ctx, api, page, game));
+  }
+  ordered.delete(game.key);
   if (answer.kind !== 'ok') return answer;
-  // Counts only once the game's list says so itself.
+  return done ? { kind: 'ok', code: answer.code || done.code } : { kind: 'unconfirmed', message: t('common.notConfirmed', { name: PLATFORM_NAMES.prime }) };
+}
+
+// A claim only counts once the list of games says so itself -> the game there.
+async function confirmed(ctx, api, page, { key }) {
   for (let i = 0; i < CONFIRM_TRIES; i += 1) {
     await ctx.sleep(2500);
     const { games = [] } = await offersOf(api, page);
-    const now = games.find((g) => g.key === game.key);
-    if (now && now.claimed) return { kind: 'ok', code: answer.code || now.code };
+    const now = games.find((g) => g.key === key);
+    if (now && now.claimed) return now;
   }
-  return { kind: 'unconfirmed', message: t('common.notConfirmed', { name: PLATFORM_NAMES.prime }) };
+  return null;
 }
 
 // Some games come as a code for another store. A code the user has marked as

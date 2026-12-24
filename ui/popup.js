@@ -1,7 +1,7 @@
 import { PLATFORMS, PLATFORM_NAMES } from '../src/lib/constants.js';
 import { redeemUrl } from '../src/lib/prime-parse.js';
 import { t, applyLanguageSetting, translateDom, localeTag, isolate } from '../src/lib/i18n.js';
-import { send, relTime, dateTime, clock, el, icon, statusMark, statusText } from './shared.js';
+import { send, useCookies, relTime, dateTime, clock, el, icon, statusMark, statusText } from './shared.js';
 
 const $ = (id) => document.getElementById(id);
 let status = null;
@@ -274,7 +274,8 @@ function renderHeader(s) {
   setButton($('runBtn'), running ? 'stop' : 'play', t(running ? 'popup.stopAll' : 'popup.startAll'));
   document.querySelector('.hero').classList.toggle('running', running);
   setButton($('toggleBtn'), s.settings.enabled ? 'pause' : 'play', t(s.settings.enabled ? 'popup.pause' : 'popup.resume'));
-  $('toggleBtn').hidden = !s.consent;
+  $('toggleBtn').hidden = $('backgroundRow').hidden = !s.consent;
+  $('background').checked = s.settings.background;
   $('lockpad').classList.toggle('closed', !running && (!s.consent || !s.settings.enabled));
   $('modeText').textContent = t(s.settings.claimMode === 'discounted' ? 'popup.mode.discounted' : 'popup.mode.all');
   $('nextRun').textContent = s.settings.enabled && s.nextRunAt ? relTime(s.nextRunAt) : '—';
@@ -428,8 +429,13 @@ $('runBtn').addEventListener('click', async () => {
 });
 
 $('toggleBtn').addEventListener('click', async () => {
-  const enabled = !(status && status.settings.enabled);
-  await send('ui:saveSettings', { patch: { enabled } });
+  await send(status && status.settings.enabled ? 'ui:pause' : 'ui:resume');
+  refresh();
+});
+
+$('background').addEventListener('change', async ({ target: { checked } }) => {
+  await useCookies(checked);
+  await send('ui:saveSettings', { patch: { background: checked } });
   refresh();
 });
 

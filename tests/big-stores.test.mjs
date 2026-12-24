@@ -3,15 +3,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { browser, local, session, visit, fresh, requests, asked, allowCookies, until } from './fixtures/browser.mjs';
-import { run, results, logged } from './fixtures/run.mjs';
+import { run, start, tell, choose, results, logged } from './fixtures/run.mjs';
 import { handleCheckoutMessage } from '../src/lib/checkout.js';
-import { runAll, stopRun, getStatus } from '../src/lib/runner.js';
+import { getStatus } from '../src/lib/runner.js';
 
 // The checkout script, which runs on the page of an order, tells how it went.
 const checkout = (order) => (tab) => {
   const sender = { tab, frameId: 0 };
   const job = /\/purchase\b/.test(tab.url) && handleCheckoutMessage({ type: 'checkout:getJob' }, sender);
-  if (job) setTimeout(() => handleCheckoutMessage({ type: 'checkout:result', key: job.key, ...order(job) }, sender));
+  if (job) setTimeout(async () => handleCheckoutMessage({ type: 'checkout:result', key: job.key, ...(await order(job)) }, sender));
 };
 const noConfirmation = { status: 'error', detail: { code: 'noConfirmation', buttons: ['Add to library'], page: 'Checkout' } };
 
@@ -58,8 +58,8 @@ function epic({ giveaway, games = [], addons = [], featured = [], owned = [], ba
     page: () => (Date.now() < checkedUntil ? { title: 'Just a moment...' } : { querySelector: (what) => (what === 'egs-navigation' ? { getAttribute: (name) => ({ isloggedin: String(signedIn), displayname: signedIn ? 'Player' : null })[name] } : null) }),
     arrived: (tab) => {
       if (how === 'ended' && signedIn) how = 'sent';
-      checkout((job) => {
-        const result = order(job);
+      checkout(async (job) => {
+        const result = await order(job);
         if (result.status === 'claimed') library.add(job.offerId);
         return result;
       })(tab);
@@ -111,6 +111,31 @@ test('Epic: an add-on whose game is missing is no error', async () => {
   assert.equal((await run('epic')).failed, 1);
 });
 
+test('Epic: the button of the product page is the second way, which Epic has to confirm', async () => {
+  const { executeScript } = chrome.scripting;
+  // listed: after how many questions the game is in the library
+  const attempt = async (listed, meanwhile = () => {}) => {
+    fresh();
+    let questions = null;
+    const library = epic({ giveaway: 'a', order: () => ({ status: 'no_button' }) });
+    library.has = () => questions !== null && (meanwhile(), (questions += 1) > listed);
+    chrome.scripting.executeScript = async (what) => {
+      if (what.func.name !== 'epicProductCta') return executeScript(what);
+      const frame = { tab: browser.tabs.get(what.target.tabId), frameId: 7 };
+      const { key } = handleCheckoutMessage({ type: 'checkout:getJob' }, frame);
+      handleCheckoutMessage({ type: 'checkout:result', key, status: 'claimed' }, frame);
+      questions = 0;
+      return [{ result: { state: 'clicked' } }];
+    };
+    const { claimed, failed } = await run('epic', { claimMode: 'discounted' });
+    chrome.scripting.executeScript = executeScript;
+    return [claimed, failed];
+  };
+  assert.deepEqual(await attempt(3), [['Game a'], 0]);
+  assert.deepEqual(await attempt(Infinity), [[], 1], 'the page has sold something else');
+  assert.deepEqual(await attempt(Infinity, () => tell('ui:stop')), [['Game a'], 0], '"Stop" does not wait for that');
+});
+
 test('Epic: loading its page renews a session that has ended', async () => {
   fresh();
   epic({ giveaway: 'a', owned: ['a'], session: 'ended' });
@@ -128,6 +153,25 @@ test('Epic: a browser that does not send the session along works in a tab', asyn
   assert.deepEqual((await run('epic', { claimMode: 'discounted' })).stopped, null);
   assert.equal(browser.created.length, 1);
   assert.equal(logged(/without a tab/), 1, 'the log says so once');
+});
+
+test('Epic: sent to the background during a checkout, it starts that one again out of sight', async () => {
+  fresh();
+  const orders = [];
+  const order = ({ title }) => {
+    const [tab] = browser.tabs.values();
+    orders.push([title, tab.active, [...browser.groups.values()].map((group) => group.collapsed)]);
+    return orders.length === 2 ? new Promise(() => {}) : { status: 'claimed' }; // the second one takes its time
+  };
+  const library = epic({ giveaway: 'a', games: ['b', 'c'].map((id) => offer(id)), order });
+  const running = start('epic', { showWorkerTabs: true });
+  await until(() => orders.length === 2);
+  await choose({ background: true });
+  assert.equal(browser.tabs.size, 0);
+  const { results: byStore } = await running;
+  assert.deepEqual(orders, [['Game a', true, [false]], ['Game b', true, [false]], ['Game b', false, [true]], ['Game c', false, [true]]]);
+  assert.deepEqual([byStore.epic.claimed, byStore.epic.failed, [...library]], [['Game a', 'Game b', 'Game c'], 0, ['a', 'b', 'c']]);
+  assert.deepEqual([logged(/^Run (started|finished)/), local.data.stats.epic.claimed, browser.tabs.size], [2, 3, 0], 'it is still the same run');
 });
 
 test('Epic: signed out, or behind a check of the browser', async () => {
@@ -189,8 +233,8 @@ function fab({ listings = [], limited = [], owned = [], signedIn = true, order =
       library.add(uid);
       return [200, {}];
     },
-    arrived: checkout((job) => {
-      const result = order(job);
+    arrived: checkout(async (job) => {
+      const result = await order(job);
       if (result.status === 'claimed') library.add(job.listingUid);
       return result;
     }),
@@ -286,18 +330,18 @@ test('Fab: without tabs the token comes from its cookie, and a tab is what is le
   fresh();
   fab({ listings: models(3, 2025) });
   allowCookies(true);
-  assert.equal((await run('fab', { tabs: 'none' })).claimed.length, 3);
+  assert.equal((await run('fab', { background: true })).claimed.length, 3);
   assert.deepEqual([browser.created, asked(/POST/).length], [[], 3]);
 
   fresh();
   fab({ limited: ['Castle'], listings: models(3, 2025) });
   allowCookies(true);
-  assert.equal((await run('fab', { tabs: 'none' })).claimed.length, 4);
+  assert.equal((await run('fab', { background: true })).claimed.length, 4);
   assert.deepEqual([browser.created.length, asked(/add-to-library/).map((r) => r.tabs)], [1, [0, 0, 0]], 'only the order needs a tab, which is gone right after it');
 
   fresh();
   fab({ listings: models(3, 2025) });
-  assert.equal((await run('fab', { tabs: 'none' })).claimed.length, 3, 'the browser does not let the extension read cookies');
+  assert.equal((await run('fab', { background: true })).claimed.length, 3, 'the browser does not let the extension read cookies');
   assert.deepEqual([browser.created.length, logged(/without a tab/)], [1, 1]);
 
   fresh();
@@ -311,6 +355,32 @@ test('Fab: without tabs the token comes from its cookie, and a tab is what is le
   assert.equal(logged(/without a tab/), 0);
 });
 
+test('Fab: sent to the background in the middle of a run, it goes on there without a tab', async () => {
+  fresh();
+  const library = fab({ listings: models(60, 2025) });
+  const running = start('fab');
+  await until(() => library.size >= 5);
+  allowCookies(true);
+  await choose({ background: true });
+  assert.equal(browser.tabs.size, 0);
+  const before = asked(/add-to-library/).length;
+  const { results: byStore } = await running;
+  const later = asked(/add-to-library/).slice(before);
+  assert.deepEqual([library.size, byStore.fab.claimed.length, byStore.fab.stopped], [60, 60, null]);
+  assert.ok(later.length >= 50 && later.every((r) => !r.inTab && !r.tabs));
+  assert.deepEqual([browser.created.length, logged(/^Run started/), logged(/ stopped/)], [1, 1, 0]);
+
+  // Back again: the tabs are used from the next claim on.
+  fresh();
+  const more = fab({ listings: models(60, 2025) });
+  allowCookies(true);
+  const again = start('fab', { background: true });
+  await until(() => more.size >= 5);
+  await choose({ background: false });
+  await again;
+  assert.deepEqual([more.size, browser.created.length, asked(/users\/me$/).length], [60, 1, 2], 'nothing had to be interrupted for that');
+});
+
 test('Fab: signed out, its free list is shown and nothing is claimed', async () => {
   fresh();
   fab({ limited: ['Castle'], listings: models(3, 2025), signedIn: false });
@@ -320,11 +390,11 @@ test('Fab: signed out, its free list is shown and nothing is claimed', async () 
 });
 
 test('Fab: "Stop" ends a run at once, and what it has added counts', async () => {
-  fresh({ consent: { at: 1 } });
+  fresh();
   const library = fab({ listings: models(60, 2025) });
-  const running = runAll('manual', { only: 'fab' });
+  const running = start('fab');
   await until(() => library.size >= 5);
-  assert.ok(stopRun('fab'));
+  await tell('ui:stop', { platform: 'fab' });
   const added = library.size;
   const { results: byStore } = await running;
   assert.ok(byStore.fab.claimed.length >= 5 && byStore.fab.claimed.length <= added + 1);
@@ -335,12 +405,12 @@ test('Fab: "Stop" ends a run at once, and what it has added counts', async () =>
 
 test('"Stop" waits neither for a store nor for the end of a pause', async () => {
   for (const answer of [() => new Promise(() => {}), () => [429, {}, { 'Retry-After': '120' }]]) {
-    fresh({ consent: { at: 1 } });
+    fresh();
     visit({ answer: (request) => (request.path === '/i/users/me' ? [200, {}] : answer()) });
-    const running = runAll('manual', { only: 'fab' });
+    const running = start('fab');
     await until(() => asked(/blades/).length);
     await new Promise((r) => setTimeout(r));
-    stopRun('fab');
+    await tell('ui:stop', { platform: 'fab' });
     assert.equal((await running).results.fab.error, 'Stopped');
   }
 });
@@ -400,31 +470,31 @@ test('Steam: giveaways and free games are added in a tab that goes away afterwar
 test('Steam: goes without a tab, unless the store wants one', async () => {
   fresh();
   steam({ games: [20, 30] });
-  assert.equal((await run('steam', { tabs: 'none' })).claimed.length, 2);
+  assert.equal((await run('steam', { background: true })).claimed.length, 2);
   assert.deepEqual([browser.created, logged(/without a tab/)], [[], 0]);
 
   fresh();
   steam({ games: [20, 30, 40, 50], refuses: (inTab) => !inTab && [401, 'null'] });
-  assert.equal((await run('steam', { tabs: 'none', steam: { maxClaimsPerRun: 2 } })).claimed.length, 2);
+  assert.equal((await run('steam', { background: true, steam: { maxClaimsPerRun: 2 } })).claimed.length, 2);
   assert.deepEqual([browser.created.length, logged(/without a tab/), asked(/POST/).length], [1, 1, 3], 'asks without a tab only once');
-  await run('steam', { tabs: 'none' });
+  await run('steam', { background: true });
   assert.deepEqual([logged(/without a tab/), asked(/POST/).length], [1, 5], 'nor in the next run');
 });
 
 test('Steam: a refusal that has nothing to do with the tab is not worked around', async () => {
   fresh();
   steam({ games: [20], refuses: () => [200, { purchaseresultdetail: 53 }] });
-  const summary = await run('steam', { tabs: 'none' });
+  const summary = await run('steam', { background: true });
   assert.deepEqual([summary.claimed, summary.stopped, browser.created, asked(/POST/).length], [[], 'rate', [], 1]);
 
   // Where one has been added without a tab, it is about the game.
   fresh();
   steam({ games: [20, 30], refuses: () => asked(/POST/).length > 1 && [200, { purchaseresultdetail: 2 }] });
-  const { claimed, failed } = await run('steam', { tabs: 'none' });
+  const { claimed, failed } = await run('steam', { background: true });
   assert.deepEqual([claimed, failed, browser.created, asked(/POST/).length], [['App 20'], 1, [], 2]);
 
   fresh();
   steam({ games: [20], signedIn: false });
-  assert.equal((await run('steam', { tabs: 'none' })).stopped, 'login');
+  assert.equal((await run('steam', { background: true })).stopped, 'login');
   assert.deepEqual(asked(/POST/), []);
 });

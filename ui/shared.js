@@ -6,6 +6,14 @@ export function send(type, payload = {}) {
   return chrome.runtime.sendMessage({ type, ...payload });
 }
 
+// In the background the extension needs the tokens that Fab and IndieGala keep
+// in a cookie. It may read cookies only as long as it is to run there; if it may
+// not, these two stores still work in a tab.
+export async function useCookies(on) {
+  const cookies = { permissions: ['cookies'] };
+  await (on ? chrome.permissions.request(cookies) : chrome.permissions.remove(cookies)).catch(() => {});
+}
+
 export function relTime(ts) {
   if (!ts) return '—';
   const diff = ts - Date.now();

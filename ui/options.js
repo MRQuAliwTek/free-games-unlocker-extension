@@ -1,6 +1,6 @@
 import { FAB_CHANNELS, PLATFORM_NAMES } from '../src/lib/constants.js';
 import { t, LANGUAGES, applyLanguageSetting, translateDom } from '../src/lib/i18n.js';
-import { send, el } from './shared.js';
+import { send, useCookies, el } from './shared.js';
 
 const inputs = Array.from(document.querySelectorAll('[data-key]'));
 let toastTimer = null;
@@ -63,6 +63,7 @@ async function fill(settings) {
   for (const row of document.querySelectorAll('[data-needs-mode]')) {
     row.classList.toggle('dim', row.dataset.needsMode !== settings.claimMode);
   }
+  document.getElementById('showTabs').classList.toggle('dim', settings.background);
 }
 
 // A store is not touched before the user has agreed to it, and "Start all now"
@@ -82,20 +83,11 @@ function readValue(input) {
   return input.value.trim();
 }
 
-// Without tabs the extension needs the tokens that Fab and IndieGala keep in a
-// cookie. It may read cookies only as long as that is chosen.
-async function useCookies(on) {
-  const cookies = { permissions: ['cookies'] };
-  if (on) return chrome.permissions.request(cookies).catch(() => false);
-  await chrome.permissions.remove(cookies).catch(() => {});
-  return true;
-}
-
 async function save(input) {
   const { key } = input.dataset;
   const value = readValue(input);
-  const allowed = key !== 'tabs' || (await useCookies(value === 'none'));
-  const res = allowed && (await send('ui:saveSettings', { patch: patchFor(key, value) }));
+  if (key === 'background') await useCookies(value);
+  const res = await send('ui:saveSettings', { patch: patchFor(key, value) });
   if (res && res.settings) {
     await fill(res.settings); // shows the sanitized values (clamped numbers etc.)
     toast(t('opt.saved'));

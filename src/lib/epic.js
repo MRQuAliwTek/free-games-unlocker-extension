@@ -269,12 +269,12 @@ async function verifyOwned(gql, c) {
 
 // Epic's answer, retried for a while: the library can lag a few seconds
 // behind an order (true / false / null).
-async function confirmOwned(gql, c, ms = 20e3) {
+async function confirmOwned(ctx, gql, c, ms = 20e3) {
   const until = Date.now() + ms;
   for (;;) {
     const owned = await verifyOwned(gql, c);
-    if (owned === true || Date.now() >= until) return owned;
-    await sleep(4000);
+    if (owned === true || ctx.cancelled || Date.now() >= until) return owned;
+    await ctx.sleep(4000).catch(() => {}); // the run was stopped
   }
 }
 
@@ -322,7 +322,8 @@ async function describeResult(tabId, res) {
   return res.status === 'timeout' && !res.contacted ? t('checkout.where', { message: text, where: await whereIs(tabId) }) : text;
 }
 
-async function claimOne(tabId, gql, c, s) {
+async function claimOne(ctx, tabId, gql, c) {
+  const s = ctx.settings.epic;
   const spec = { platform: 'epic', tabId, key: c.key, ns: c.ns, offerId: c.offerId, title: c.title, autoAccept: s.autoAcceptAgreements };
   try {
     // Route 1: the offer's checkout page, opened directly.
@@ -357,7 +358,7 @@ async function claimOne(tabId, gql, c, s) {
     }
     res = await waitForJobOrOwned(job, gql, c);
     if ((res.status === 'claimed' || res.status === 'owned') && res.via !== 'verify') {
-      return (await confirmOwned(gql, c)) === false ? { status: 'error', message: t('epic.otherItem', { first }) } : res;
+      return (await confirmOwned(ctx, gql, c)) === false ? { status: 'error', message: t('epic.otherItem', { first }) } : res;
     }
     if (UNCLEAR.includes(res.status)) {
       if ((await verifyOwned(gql, c)) === true) return { status: 'claimed', via: 'verify' };
@@ -497,7 +498,7 @@ export async function runEpic(ctx) {
     }
     for (const [i, c] of queue.entries()) {
       ctx.setPhase(c.title || c.offerId);
-      let res = await claimOne(site.tabId, gql, c, s);
+      let res = await claimOne(ctx, site.tabId, gql, c);
       if (resultToStatus(res) === ST.FAILED && (await needsBaseGame(gql, c, country))) res = { status: 'requires_base' };
       if (res.status !== 'needs_user_timeout') await clearAttention('epic', ['captcha', 'pin', 'agreement']);
       const status = resultToStatus(res);

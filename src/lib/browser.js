@@ -7,6 +7,7 @@ import { t } from './i18n.js';
 
 // A page that is frozen or stuck would never answer a script.
 const SCRIPT_TIMEOUT_MS = 2 * 60e3;
+const CLOSE_TIMEOUT_MS = 5000;
 
 export class TabClosedError extends Error {
   constructor() {
@@ -26,16 +27,19 @@ const ownGroups = async () => (chrome.tabGroups ? chrome.tabGroups.query({ title
 // Opens a tab the extension drives. It is inactive (background) unless the
 // user enabled "show worker tabs" in the settings.
 //   grouped: together with the extension's other tabs in one tab group.
-export async function openWorkerTab(url, { active = false, grouped = false } = {}) {
+//   collapsed: that group is closed, so that only its name can be seen.
+//   opened(tabId): called as soon as there is a tab, before its page has loaded.
+export async function openWorkerTab(url, { active = false, grouped = false, collapsed = false, opened = () => {} } = {}) {
   let tabId;
   // One after the other, so that stores that start together find the same group.
   await update('workerTabs', [], async (ids) => {
     const [group] = grouped ? await ownGroups() : [];
     const tab = await createTab(url, active, group && group.windowId);
     tabId = tab.id;
-    if (grouped) await intoGroup(tab, group);
+    if (grouped) await intoGroup(tab, group, collapsed);
     return [...ids, tabId];
   });
+  opened(tabId);
   await waitForLoad(tabId, { requireLoadingEvent: false });
   // A network hiccup leaves the browser's own error page: try again a little later.
   for (let attempt = 0; attempt < 2 && (await showsErrorPage(tabId)); attempt++) {
@@ -55,17 +59,22 @@ async function createTab(url, active, windowId) {
 }
 
 // A tab that cannot be grouped works just as well outside.
-async function intoGroup(tab, group) {
+async function intoGroup(tab, group, collapsed) {
   if (group) {
     const joined = await chrome.tabs.group({ tabIds: tab.id, groupId: group.id }).catch(() => null);
     if (joined !== null) return; // else its last tab has just been closed
   }
   try {
     const groupId = await chrome.tabs.group({ tabIds: tab.id, createProperties: { windowId: tab.windowId } });
-    await chrome.tabGroups.update(groupId, GROUP);
+    await chrome.tabGroups.update(groupId, { ...GROUP, collapsed });
   } catch (e) {
     console.warn('no tab group', e);
   }
+}
+
+// Closes the group, which leaves only its name to be seen.
+export async function collapseGroup() {
+  for (const { id } of await ownGroups()) await chrome.tabGroups.update(id, { collapsed: true }).catch(() => {}); // it is gone
 }
 
 // True when the tab shows the browser's error page (offline, DNS failure ...).
@@ -87,9 +96,9 @@ function holdLock() {
 export async function closeWorkerTab(tabId) {
   if (tabId === undefined || tabId === null) return;
   try {
-    await chrome.tabs.remove(tabId);
+    await inTime(chrome.tabs.remove(tabId), CLOSE_TIMEOUT_MS);
   } catch {
-    /* already closed */
+    /* already closed, or its page does not let it go */
   }
   await update('workerTabs', [], (ids) => ids.filter((id) => id !== tabId));
 }
@@ -109,7 +118,7 @@ export async function closeOrphanWorkerTabs({ unlessActive = false } = {}) {
     for (const id of ids) {
       try {
         if (unlessActive && (await chrome.tabs.get(id)).active) left.push(id);
-        else await inTime(chrome.tabs.remove(id), 5000);
+        else await inTime(chrome.tabs.remove(id), CLOSE_TIMEOUT_MS);
       } catch {
         /* gone, or its page does not let it go */
       }

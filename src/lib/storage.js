@@ -100,6 +100,8 @@ export function migrateSettings(stored) {
   if (!s.tabs && isPlainObject(s.fab)) {
     s.fab = Object.fromEntries(Object.entries(s.fab).filter(([k, v]) => OLD_FAB_LIMITS[k] !== v));
   }
+  // Until 1.8.1 this was one of the choices about tabs.
+  if (s.tabs === 'none') Object.assign(s, { tabs: 'group', background: true });
   return s;
 }
 
@@ -108,6 +110,7 @@ export function sanitizeSettings(s) {
   const out = deepMerge(d, s);
   out.enabled = !!out.enabled;
   out.intervalHours = clampNumber(out.intervalHours, 1, 24, d.intervalHours);
+  out.background = !!out.background;
   out.tabs = TAB_MODES.includes(out.tabs) ? out.tabs : d.tabs;
   out.showWorkerTabs = !!out.showWorkerTabs;
   out.notifyOnClaim = !!out.notifyOnClaim;

@@ -135,14 +135,17 @@
             <span class="switch"><input type="checkbox" data-key="notifyOnAttention" /><span></span></span>
           </label>
           <label class="row">
+            <span class="text"><b data-i18n="opt.background"></b><small data-i18n="opt.backgroundHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="background" /><span></span></span>
+          </label>
+          <label class="row">
             <span class="text"><b data-i18n="opt.tabs"></b><small data-i18n="opt.tabsHint"></small></span>
             <select data-key="tabs">
               <option value="group" data-i18n="opt.tabsGroup"></option>
               <option value="single" data-i18n="opt.tabsSingle"></option>
-              <option value="none" data-i18n="opt.tabsNone"></option>
             </select>
           </label>
-          <label class="row">
+          <label class="row" id="showTabs">
             <span class="text"><b data-i18n="opt.showTabs"></b><small data-i18n="opt.showTabsHint"></small></span>
             <span class="switch"><input type="checkbox" data-key="showWorkerTabs" /><span></span></span>
           </label>

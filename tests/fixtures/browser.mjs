@@ -117,7 +117,11 @@ globalThis.chrome = {
   scripting: {
     executeScript: async ({ target: { tabId }, func, args = [] }) => {
       const page = { tabId, url: new URL(find('tabs', tabId).url) };
-      const result = await inPage.run(page, () => (0, eval)(`(${func})`)(...plain(args)));
+      const { onRemoved } = chrome.tabs;
+      let gone;
+      const closed = new Promise((_, reject) => onRemoved.addListener((gone = (id) => id === tabId && reject(new Error('The tab was closed.')))));
+      const answer = inPage.run(page, async () => (0, eval)(`(${func})`)(...plain(args)));
+      const result = await Promise.race([answer, closed]).finally(() => onRemoved.removeListener(gone));
       return [{ result: plain(result) ?? null }];
     },
   },
@@ -139,7 +143,7 @@ globalThis.chrome = {
   runtime: {
     id: 'self',
     getURL: (path) => `chrome-extension://self/${path}`,
-    getManifest: () => ({ version: '1.8.1' }),
+    getManifest: () => ({ version: '1.8.2' }),
     getPlatformInfo: async () => ({}),
     openOptionsPage: async () => browser.opened.push('settings page'),
     onInstalled: event(),
@@ -149,7 +153,7 @@ globalThis.chrome = {
   i18n: { getUILanguage: () => 'en' },
 };
 
-// The user has chosen to go without tabs, so the extension may read cookies.
+// The extension may read cookies while the user has it run in the background.
 export function allowCookies(allowed) {
   if (allowed) chrome.cookies = { get: async ({ url, name }) => ({ value: stores.cookies(new URL(url))[name] }) };
   else delete chrome.cookies;
