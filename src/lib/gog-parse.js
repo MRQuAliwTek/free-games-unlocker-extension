@@ -147,5 +147,7 @@ export function classifyAnswer(r) {
   if (r.status === 401) return { kind: 'auth' };
   if (r.status === 423) return { kind: 'pending' };
   if (r.status === 0 || r.status === 429) return { kind: 'retry', message: r.error || 'HTTP 429' };
-  return { kind: 'failed', message: (message || `HTTP ${r.status}`).slice(0, 200) };
+  // An answer without words is quoted, so that the log says what GOG minds.
+  const quote = r.json && Object.keys(r.json).length ? `: ${JSON.stringify(r.json)}` : '';
+  return { kind: 'failed', message: (message || `HTTP ${r.status}${quote}`).slice(0, 200) };
 }

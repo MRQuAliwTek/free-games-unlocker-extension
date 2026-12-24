@@ -8,6 +8,7 @@
 // the same function for requests without a tab (see site.js).
 //   csrfCookie: the cookie, or cookies, with the token for the header
 //     X-CSRFToken. requireCsrf: does not ask without it.
+//   form, urlencoded: the fields of a form. body: JSON, as text.
 //   grab: { name: regular expression } returns those pieces of a long page.
 //   anonymous: sends no cookies (for services that answer only such requests).
 //   redirect: 'manual' does not follow one.
@@ -35,9 +36,9 @@ export async function pageFetch(url, opts) {
       Object.keys(o.form).forEach((k) => body.append(k, o.form[k]));
     } else if (o.urlencoded) {
       body = new URLSearchParams(o.urlencoded); // application/x-www-form-urlencoded
-    } else if (o.json !== undefined) {
+    } else if (o.body !== undefined) {
       headers['Content-Type'] = 'application/json';
-      body = JSON.stringify(o.json);
+      body = o.body;
     }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), o.timeoutMs || 30000);

@@ -146,5 +146,10 @@ test('answers to requests that add something', () => {
   assert.equal(kind({ ok: false, status: 429 }), 'retry');
   assert.equal(kind({ ok: false, status: 0, error: 'Failed to fetch' }), 'retry');
   assert.equal(kind(null), 'retry');
-  assert.deepEqual(classifyAnswer({ ok: false, status: 500 }), { kind: 'failed', message: 'HTTP 500' });
+  const why = (status, json) => classifyAnswer({ ok: false, status, json });
+  assert.deepEqual(why(500, null), { kind: 'failed', message: 'HTTP 500' });
+  assert.deepEqual(why(400, {}), { kind: 'failed', message: 'HTTP 400' });
+  assert.deepEqual(why(400, { message: 'Not now' }), { kind: 'failed', message: 'Not now' });
+  assert.deepEqual(why(400, { errors: [{ field: 'gift' }] }), { kind: 'failed', message: 'HTTP 400: {"errors":[{"field":"gift"}]}' });
+  assert.equal(why(400, { errors: 'x'.repeat(999) }).message.length, 200);
 });

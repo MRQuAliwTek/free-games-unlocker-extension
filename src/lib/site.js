@@ -77,10 +77,14 @@ async function request(ctx, url, { csrfCookie, requireCsrf, ...opts } = {}, orig
   return Promise.race([pageFetch(url, opts), ctx.stopped]);
 }
 
+// The browser drops every field that is null from the objects it hands to a
+// tab, and GOG takes no order without one of those. So a body goes there as text.
+const withBody = ({ json, ...opts } = {}) => ({ ...opts, body: JSON.stringify(json) });
+
 // The two ways to send a request to a store: without a tab, and from a tab that
-// is there. Both are called like pageFetch.
-const directly = (ctx, { home, origin }) => (url, opts) => request(ctx, new URL(url, home).href, opts, origin);
-const fromTab = (tabId) => async (url, opts) => (await execInTab(tabId, pageFetch, [url, opts || {}])) || { ok: false, status: 0, error: t('common.noResponse'), json: null };
+// is there. Both are called like pageFetch, with `json` for a body.
+const directly = (ctx, { home, origin }) => (url, opts) => request(ctx, new URL(url, home).href, withBody(opts), origin);
+const fromTab = (tabId) => async (url, opts) => (await execInTab(tabId, pageFetch, [url, withBody(opts)])) || { ok: false, status: 0, error: t('common.noResponse'), json: null };
 
 // A computer that wakes up starts a run before it has a network again.
 //   -> whether there was none at first and there is one now

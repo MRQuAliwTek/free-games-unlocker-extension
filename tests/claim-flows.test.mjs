@@ -58,6 +58,7 @@ function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase
       return [200, {}];
     }
     if (path.endsWith('/payment')) {
+      if (!('gift' in body)) return [400, {}]; // which GOG wants to see even when it is none
       assert.deepEqual([body.method, body.checksum, body.issuer], ['free', `sum${order.items.length}`, { useWalletFunds: false }]);
       Object.assign(order, { paid: true, looks: 0 });
       return [200, {}];
@@ -230,6 +231,26 @@ test('GOG: a refusal is no reason to sign in while the user still is', async () 
   ({ answer } = stores);
   visit({ ...stores, answer: (r) => (r.path === '/userData.json' && asked(/accessToken/).length ? [500, 'sorry'] : answer(r)) });
   assert.deepEqual([(await run('gog', settings)).stopped, waitsFor('gog')], ['errors', undefined]);
+});
+
+test('GOG: an order says the same from a tab as without one', async () => {
+  for (const background of [false, true]) {
+    fresh();
+    gog({ catalog: [freeGame(1), freeGame(2)] });
+    assert.equal((await run('gog', { background })).claimed.length, 2);
+    // What GOG's own checkout sends for an order that costs nothing.
+    assert.deepEqual(asked(/payment/).map((r) => [r.inTab, r.body]), [[!background, { method: 'free', checksum: 'sum2', gift: null, issuer: { useWalletFunds: false } }]]);
+  }
+});
+
+test('GOG: when it refuses an order, the log says why', async () => {
+  fresh();
+  gog({ catalog: [freeGame(1), freeGame(2)] });
+  const { answer } = stores;
+  visit({ ...stores, answer: (r) => (r.path.endsWith('/payment') ? [400, { errors: ['too many games'] }] : answer(r)) });
+  assert.equal((await run('gog')).failed, 2);
+  assert.equal(logged(/HTTP 400: \{"errors":\["too many games"\]\}/), 1);
+  assert.match(local.data['gog:items']['1'].m, /too many games/);
 });
 
 test('GOG: works without any tab when the user wants that', async () => {

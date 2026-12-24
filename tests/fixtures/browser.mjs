@@ -6,6 +6,9 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { readFileSync } from 'node:fs';
 
 const plain = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
+// What a script of a page is given. The browser leaves out every field of an
+// object that is null.
+const handedOver = (args) => JSON.parse(JSON.stringify(args), (_, value) => (value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).filter(([, v]) => v !== null)) : value));
 
 // Pauses are over at once, and the clock is put forward instead, which is also
 // when the things are done that come round regularly. What limits the time that
@@ -166,7 +169,7 @@ globalThis.chrome = {
       const { onRemoved } = chrome.tabs;
       let gone;
       const closed = new Promise((_, reject) => onRemoved.addListener((gone = (id) => id === tabId && reject(new Error('The tab was closed.')))));
-      const answer = inPage.run(page, async () => (0, eval)(`(${func})`)(...plain(args)));
+      const answer = inPage.run(page, async () => (0, eval)(`(${func})`)(...handedOver(args)));
       const result = await Promise.race([answer, closed]).finally(() => onRemoved.removeListener(gone));
       return [{ result: plain(result) ?? null }];
     },
@@ -230,6 +233,8 @@ function originOf(page, { host }) {
 // could belong to. Those of a page get an answer from its own site only, and
 // GOG's pages from GOG's other hosts.
 const mayAsk = (page, url) => page.url.origin === url.origin || (page.url.host === 'www.gog.com' && /^(api|catalog)\.gog\.com$/.test(url.host));
+// Text is only taken for JSON when the request says so.
+const contentsOf = (body, type) => (typeof body !== 'string' ? body && Object.fromEntries(body) : type === 'application/json' ? JSON.parse(body) : body);
 globalThis.fetch = async (address, { method = 'GET', headers = {}, body, credentials } = {}) => {
   const page = inPage.getStore();
   const url = new URL(address, page && page.url);
@@ -239,7 +244,7 @@ globalThis.fetch = async (address, { method = 'GET', headers = {}, body, credent
     url,
     path: url.pathname,
     query: url.searchParams,
-    body: typeof body === 'string' ? JSON.parse(body) : body && Object.fromEntries(body),
+    body: contentsOf(body, headers['Content-Type']),
     header: (name) => headers[name],
     cookies: credentials === 'include',
     origin: method === 'GET' ? null : originOf(page, url),
