@@ -20,10 +20,10 @@ Free Games Unlocker tek amacı olan bir tarayıcı eklentisidir: ücretsiz oyunl
 |---|---|
 | Bir mağazada oturumunun açık olup olmadığı ve Epic Games Store, Steam, GOG ve itch.io sayfalarında görünen hesap adın | Bir şey ekleyip ekleyemeyeceğini bilmek ve hangi hesabı kullandığını sana göstermek için. Fab bu sorguya Fab profilinle yanıt verir, Steam sayfasında hesap numaran, GOG’un yanıtında da e-posta adresin gibi başka hesap bilgileri bulunur; eklenti bunları yalnızca oturumunun açık olduğunu anlamak için kullanır ve kaydetmez. |
 | Mağazalardaki ücretsiz oyunlar ve içerikler; fiyatları, bitiş tarihleri ve resimleriyle | Eklenebilecekleri bulmak ve sana göstermek için. Eklenti, Humble Bundle’da mağaza sayfasındaki oyunlar ve fiyatlar dışında bir şey kullanmaz ve oturumunun açık olup olmadığına bakmaz. |
-| Kütüphanende zaten olanlar: Steam ve GOG’da sahip olduğun her şeyin listesi, Epic Games Store, Fab ve itch.io’da yalnızca bulduğu ücretsiz öğelerin sende olup olmadığı, Prime Gaming’de hangi oyunları aldığın | Sende olanları atlamak için. Steam’in yanıtında istek listen gibi başka hesap bilgileri de bulunur; eklenti yalnızca sahip olduklarının listelerini kullanır ve yanıtları kaydetmez. |
+| Kütüphanende zaten olanlar: Steam ve GOG’da sahip olduğun her şeyin listesi, Epic Games Store, Fab ve itch.io’da yalnızca bulduğu ücretsiz öğelerin sende olup olmadığı (Epic Games Store’da ücretsiz bir ek içeriğin ait olduğu oyun da dahil), Prime Gaming’de hangi oyunları aldığın | Sende olanları atlamak için. Steam’in yanıtında istek listen gibi başka hesap bilgileri de bulunur; eklenti yalnızca sahip olduklarının listelerini kullanır ve yanıtları kaydetmez. |
 | Amazon hesabında Prime üyeliği olup olmadığı, bu hesapla hangi oyunların alınabildiği ve bazı oyunlarla gelen kodlar | Yalnızca üyeliğine dahil olanları almak ve bir kodu sen kullanana kadar sana göstermek için. |
 | Ürün, indirme ve ödeme sayfalarının görünen metni ve düğmeleri; GOG’da ayrıca eklentinin oluşturduğu siparişin içeriği ve toplamı | Doğru düğmeye basmak, yalnızca sayfadaki toplam 0 ise ya da sayfa ürünün ücretsiz olduğunu belirtiyorsa sipariş vermek ve captcha, PIN ya da sözleşme için sana ihtiyaç duyulduğunu fark etmek için. GOG’daki sipariş yalnızca GOG onu ücretsiz sayıyorsa ve toplamı 0 ise tamamlanır. Eklenti, ödeme sayfasındaki sözleşmeleri senin yerine yalnızca bunu ayarlardan açarsan kabul eder. |
-| Mağazaların isteklerde beklediği teknik anahtarlar: Fab kendi anahtarını bir çerezde tutar; bu, Steam’de sayfanın oturum kimliği, GOG’da sayfanın erişim anahtarı, IndieGala, Prime Gaming ve itch.io’da sayfadaki gizli bir alandır | Mağazanın kendi düğmesinin gönderdiği isteği göndermek için. Bunlar parola ya da güvenlik kodu değildir, yalnızca o mağazaya geri gider ve kaydedilmez. |
+| Mağazaların isteklerde beklediği teknik anahtarlar: Fab kendi anahtarını bir çerezde tutar; bu, Steam’de sayfanın oturum kimliği, GOG’da oturumunun erişim anahtarı, IndieGala, Prime Gaming ve itch.io’da sayfadaki gizli bir alandır | Mağazanın kendi düğmesinin gönderdiği isteği göndermek için. Bunlar parola ya da güvenlik kodu değildir, yalnızca o mağazaya geri gider ve kaydedilmez. |
 | Tarayıcının dili ve GOG’un senin için belirlediği ülke ile para birimi | Eklentinin dilini ve Epic Games Store için ülkeni belirlemek, GOG’dan da bulunduğun yerde ücretsiz olan oyunları istemek için. Dili ve Epic Games Store ülkesini ayarlardan değiştirebilirsin. |
 | Bir tarayıcı penceresinin açıldığı ve kaç pencerenin açık olduğu | Tarayıcıyı açtığında kontrolü başlatmak için. Hangi sayfaların açık olduğuna bakmaz. |
 
@@ -35,7 +35,7 @@ Eklenti şunları tarayıcının eklentilere ayırdığı depolama alanına kayd
 
 - ayarların, ne zaman ve hangi mağazalar için onay verdiğin
 - işlediği ya da kütüphanende bulduğu ücretsiz öğeler: ad, öğe numarası, sonuç, zaman ve bir sorun çıktıysa kısa nedeni
-- güncel ücretsiz öğelerin listeleri, kaç öğe eklendiği, taramanın nerede kaldığı, geçmiş çalışmaların ve son Steam lisans isteklerinin zamanları, Amazon hesabında Prime üyeliği olup olmadığı ve hangi sekmeleri açık tuttuğu
+- güncel ücretsiz öğelerin listeleri, kaç öğe eklendiği, taramanın nerede kaldığı, geçmiş çalışmaların ve son Steam lisans isteklerinin zamanları, Amazon hesabında Prime üyeliği olup olmadığı, hangi mağazaların sekme gerektirdiği, bir mağazada oturumunun kapalı olduğunun en son ne zaman görüldüğü ve hangi sekmeleri açık tuttuğu
 - Prime Gaming’den oyunlar için aldığın kodlar; sen kullandığını işaretleyene kadar
 - açık uyarılar: hangi mağazanın sana neden ve hangi öğe için ihtiyaç duyduğu
 - son 300 kaydı tutan bir etkinlik günlüğü
@@ -48,7 +48,7 @@ Bunların hepsi sen silene kadar orada kalır (“Seçeneklerin” bölümüne b
 
 İstekler yalnızca mağazalara gider: Epic Games Store ve Fab için Epic Games’e, Steam için Valve’a, GOG’a, IndieGala’ya, Prime Gaming için Amazon’a, itch.io’ya ve açtıysan Humble Bundle’a. Hepsi şifrelidir (HTTPS). İsteklerde bakılacak, kontrol edilecek, eklenecek ya da sipariş edilecek öğeler yer alır. Epic Games Store ve GOG’a giden isteklerde mağaza ülken, GOG’a gidenlerde para birimin de bulunur. Fab aramalarında, ayarlarda bir kanal seçtiysen o da yer alır; Fab’ın ödeme sayfasının adresi, Fab’ın kendi bağlantılarında olduğu gibi işletim sisteminin adını içerir. Tarayıcın, siteyi kendin kullandığında olduğu gibi o mağazanın oturum çerezlerini ekler.
 
-Eklenti bunun için mağazaların kendi sayfalarını sekmelerde açar. Bu sayfaların verilerinle ne yaptığı mağazaların kendi gizlilik politikalarında yazar: [Epic Games](https://legal.epicgames.com/epicgames/privacy-policy) (Epic Games Store ve Fab), [Valve](https://store.steampowered.com/privacy_agreement/) (Steam), [GOG](https://support.gog.com/hc/articles/212632109-Privacy-Policy?product=gog), [IndieGala](https://www.indiegala.com/privacy-policy), [Amazon](https://www.amazon.com/privacy) (Prime Gaming), [itch.io](https://itch.io/docs/legal/privacy-policy) ve [Humble Bundle](https://www.humblebundle.com/privacy).
+Eklenti istekleri ya kendisi gönderir ya da mağazaların kendi sayfalarından; bu durumda sayfaları sekmelerde açar. Mağazaların ve sayfalarının verilerinle ne yaptığı kendi gizlilik politikalarında yazar: [Epic Games](https://legal.epicgames.com/epicgames/privacy-policy) (Epic Games Store ve Fab), [Valve](https://store.steampowered.com/privacy_agreement/) (Steam), [GOG](https://support.gog.com/hc/articles/212632109-Privacy-Policy?product=gog), [IndieGala](https://www.indiegala.com/privacy-policy), [Amazon](https://www.amazon.com/privacy) (Prime Gaming), [itch.io](https://itch.io/docs/legal/privacy-policy) ve [Humble Bundle](https://www.humblebundle.com/privacy).
 
 GOG’da kampanya oyunu almak, GOG’un ve ortaklarının tanıtım e-postalarını kabul etmek demektir; GOG bunu oyunu alan herkesten ister. GOG kampanyalarını ayarlardan kapatabilir ya da e-posta aboneliğini GOG hesabından iptal edebilirsin. GOG, ücretsiz olanlar dahil her siparişi e-postayla onaylar.
 
@@ -72,10 +72,13 @@ Geliştiriciye hiçbir şey gönderilmez. Hiçbir bilgi satılmaz; reklamcılara
 | `alarms` | Kontrolleri ayarlanan zamanlarda başlatır. |
 | `notifications` | Neyin eklendiğini ve bir mağazanın ne zaman sana ihtiyaç duyduğunu bildirir. |
 | `scripting` | Yalnızca eklentinin açtığı sekmelerde mağaza sayfalarını okur, düğmelerine basar ve kütüphanenle ilgili istekleri bu sayfalardan gönderir. |
+| `tabGroups` | Eklentinin açtığı sekmeleri kendilerine ait bir grupta toplar. Yalnızca bu grubu arar. |
+| `declarativeNetRequestWithHostAccess` | Eklentinin sekme açmadan gönderdiği isteklerde kaynak olarak mağazanın kendi adresini gösterir; bazı mağazalar bu istekleri yoksa reddeder. Senin açtığın sayfaların istekleri değiştirilmez. |
+| `cookies` | Fab’ın çerezde tuttuğu anahtarı okur. Bu izin isteğe bağlıdır: eklenti onu yalnızca ayarlarda sekmesiz çalışmayı seçtiğinde alır, başka bir seçeneğe geçtiğinde geri verir. |
 | `store.epicgames.com`, `www.epicgames.com`, `store-site-backend-static.ak.epicgames.com`, `payment-website-pci.ol.epicgames.com` | Epic Games Store: sayfaları, giriş sayfası, ücretsiz oyun listesi ve ödeme sayfası. |
 | `www.fab.com` | Fab: ücretsiz içerikleri bulup kütüphanene ekler. |
 | `store.steampowered.com` | Steam: ücretsiz oyunları bulup kütüphanene ekler. |
-| `www.gog.com` | GOG: kampanya oyununu ve kalıcı olarak ücretsiz oyunları bulup kütüphanene ekler. |
+| `www.gog.com`, `api.gog.com`, `catalog.gog.com` | GOG: kampanya oyununu ve kalıcı olarak ücretsiz oyunları bulup kütüphanene ekler. |
 | `freebies.indiegala.com` | IndieGala: ücretsiz oyunlar sayfasındaki oyunları bulup kütüphanene ekler. |
 | `luna.amazon.com`, `luna.amazon.ca`, `luna.amazon.co.uk`, `luna.amazon.com.be`, `luna.amazon.com.br`, `luna.amazon.de`, `luna.amazon.es`, `luna.amazon.fr`, `luna.amazon.it`, `luna.amazon.nl`, `luna.amazon.pl`, `luna.amazon.se` | Prime Gaming: üyeliğinle gelen oyunları bulup alır. Amazon bazı ülkeler için ayrı bir adres kullanır. |
 | `*.itch.io` | itch.io: %100 indirimli oyunları bulup kütüphanene ekler. Orada her oyun sayfasının kendi adresi vardır. |

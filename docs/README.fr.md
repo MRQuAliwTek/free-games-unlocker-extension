@@ -29,7 +29,7 @@ Par défaut, tout ce qui ne coûte rien est ajouté, ce qui peut représenter de
 
 - L’extension utilise les comptes auxquels vous êtes déjà connecté dans ce navigateur. Elle ne demande jamais votre mot de passe et ne le lit pas.
 - Elle s’exécute à l’ouverture du navigateur, puis à intervalles de quelques heures, et quand une nouvelle offre commence. Après l’installation, une page explique ce que l’extension utilise ; la première exécution démarre quand vous donnez votre accord.
-- Les boutiques sont traitées en même temps dans des onglets en arrière-plan. Un seul bouton lance ou arrête tout.
+- Les boutiques sont traitées en même temps, en arrière-plan. Les onglets ne s’ouvrent que si nécessaire, tous dans un même groupe. Un seul bouton lance ou arrête tout.
 - L’extension n’ajoute rien depuis Humble Bundle : elle vous prévient seulement quand un jeu y est offert, et vous le récupérez vous-même. C’est désactivé au départ, car le site n’autorise pas les outils automatiques.
 
 ## Installation
@@ -73,7 +73,8 @@ L’extension ne résout pas les captchas et ne saisit aucun mot de passe. Elle 
 |---|---|---|
 | Que récupérer ? | Récupérer tous les jeux gratuits | Le choix compte pour Epic, Fab, Steam et GOG. Dans les autres boutiques, il ne s’agit que d’offres, les deux choix y font donc la même chose. |
 | Lancer à l’ouverture du navigateur | Activé | Lance toutes les plateformes ensemble quelques secondes après l’ouverture du navigateur (ou de sa première fenêtre). |
-| Intervalle de vérification (heures) | 4 | Elle s’exécute aussi d’elle-même quand une nouvelle offre commence. Les plateformes s’exécutent en même temps dans des onglets séparés. |
+| Intervalle de vérification (heures) | 4 | Elle s’exécute aussi d’elle-même quand une nouvelle offre commence. Toutes les plateformes s’exécutent en même temps. |
+| Onglets de travail | Dans un seul groupe d’onglets | Normalement, un onglet ne s’ouvre que s’il y a quelque chose à ajouter, et se ferme juste après. Epic Games, Humble Bundle et les articles gratuits pour une durée limitée sur Fab en ont toujours besoin. Deux autres choix : « Sans groupe » et « Sans onglets si possible ». |
 | Afficher les onglets de travail au premier plan | Désactivé | Ils s’ouvrent en arrière-plan par défaut. Activez pour observer ce qui se passe. |
 | Epic: DLC et extensions gratuits | Activé | Ceux qui nécessitent un jeu de base que vous ne possédez pas sont ignorés et retentés plus tard. |
 | Epic: Nombre maximal d’éléments du catalogue par exécution | 15 | Le stock de jeux et DLC gratuits en permanence est traité à ce rythme. Des valeurs élevées peuvent pousser Epic à demander des captchas. |

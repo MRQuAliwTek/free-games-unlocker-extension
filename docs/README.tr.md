@@ -29,7 +29,7 @@ Varsayılan ayarda fiyatı 0 olan her şeyi ekler; bu, zamanla binlerce içerik 
 
 - Bu tarayıcıda zaten giriş yaptığın hesapları kullanır. Şifreni hiçbir zaman istemez ve okumaz.
 - Tarayıcı açılınca, sonra birkaç saatte bir ve yeni bir kampanya başladığında çalışır. Kurulumdan sonra açılan sayfa, eklentinin neleri kullandığını anlatır; ilk çalışma sen onaylayınca başlar.
-- Mağazalar arka plan sekmelerinde aynı anda işlenir. Tek düğme hepsini başlatır ya da durdurur.
+- Mağazalar arka planda aynı anda işlenir. Sekmeler yalnızca gerektiğinde ve tek bir grupta açılır. Tek düğme hepsini başlatır ya da durdurur.
 - Eklenti Humble Bundle'dan bir şey eklemez; orada bir oyun dağıtıldığında yalnızca haber verir, oyunu kendin alırsın. Site otomatik araçlara izin vermediği için bu, başlangıçta kapalıdır.
 
 ## Kurulum
@@ -73,7 +73,8 @@ Eklenti captcha çözmez ve parola girmez. Durur, simgesinde **!** gösterir ve 
 |---|---|---|
 | Neler alınsın? | Bütün ücretsiz oyunları al | Seçim Epic, Fab, Steam ve GOG için önemlidir. Diğer mağazalarda yalnızca kampanyalar söz konusu olduğundan orada iki seçim de aynı işi yapar. |
 | Tarayıcı açılınca çalıştır | Açık | Tarayıcı (ya da ilk penceresi) açıldıktan birkaç saniye sonra tüm platformları birlikte başlatır. |
-| Kontrol sıklığı (saat) | 4 | Ayrıca yeni kampanya başladığında kendiliğinden çalışır. Platformlar ayrı sekmelerde aynı anda çalışır. |
+| Kontrol sıklığı (saat) | 4 | Ayrıca yeni kampanya başladığında kendiliğinden çalışır. Bütün platformlar aynı anda çalışır. |
+| Çalışma sekmeleri | Tek sekme grubunda | Normalde sekme yalnızca eklenecek bir şey varken açılır ve hemen ardından kapanır. Epic Games, Humble Bundle ve Fab’daki sınırlı süreli ücretsizler için her zaman sekme gerekir. Diğer seçenekler: “Grupsuz” ve “Mümkün olan yerlerde sekmesiz”. |
 | Çalışma sekmelerini öne getir | Kapalı | Varsayılan olarak arka planda açılırlar. Ne olduğunu izlemek istersen aç. |
 | Epic: Ücretsiz DLC ve eklentiler | Açık | Ana oyun gerektirenler sahip olmadığında atlanır ve daha sonra yeniden denenir. |
 | Epic: Çalışma başına en fazla katalog öğesi | 15 | Kalıcı ücretsiz oyun/DLC birikimi bu hızda eritilir. Yüksek değerler Epic’in captcha istemesine yol açabilir. |

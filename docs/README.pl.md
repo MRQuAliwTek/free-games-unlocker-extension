@@ -29,7 +29,7 @@ Domyślnie dodawane jest wszystko, co nic nie kosztuje. Z czasem mogą to być t
 
 - Rozszerzenie korzysta z kont zalogowanych już w tej przeglądarce. Nigdy nie prosi o hasło i go nie odczytuje.
 - Uruchamia się po otwarciu przeglądarki, potem co kilka godzin i gdy zaczyna się nowe rozdanie. Po instalacji otwiera się strona z informacją, z czego korzysta rozszerzenie; pierwsze uruchomienie następuje po wyrażeniu zgody.
-- Sklepy są obsługiwane jednocześnie w kartach w tle. Jeden przycisk uruchamia lub zatrzymuje wszystko.
+- Sklepy są obsługiwane jednocześnie w tle. Karty otwierają się tylko w razie potrzeby, wszystkie w jednej grupie. Jeden przycisk uruchamia lub zatrzymuje wszystko.
 - Z Humble Bundle rozszerzenie niczego nie dodaje, tylko daje znać, gdy jakaś gra jest tam rozdawana; odbierasz ją samodzielnie. Na początku jest to wyłączone, bo strona nie zezwala na narzędzia automatyczne.
 
 ## Instalacja
@@ -73,7 +73,8 @@ Rozszerzenie nie rozwiązuje captchy i nie wpisuje haseł. Zatrzymuje się, poka
 |---|---|---|
 | Co pobierać? | Pobieraj wszystkie darmowe gry | Wybór ma znaczenie dla Epic, Fab, Steam i GOG. W pozostałych sklepach chodzi tylko o rozdania, więc tam obie opcje działają tak samo. |
 | Uruchamiaj po otwarciu przeglądarki | Wł. | Uruchamia wszystkie platformy razem kilka sekund po otwarciu przeglądarki (lub jej pierwszego okna). |
-| Odstęp sprawdzania (godziny) | 4 | Uruchamia się też samo, gdy zaczyna się nowe rozdanie. Platformy działają jednocześnie w osobnych kartach. |
+| Odstęp sprawdzania (godziny) | 4 | Uruchamia się też samo, gdy zaczyna się nowe rozdanie. Wszystkie platformy działają jednocześnie. |
+| Karty robocze | W jednej grupie kart | Zwykle karta otwiera się tylko wtedy, gdy jest coś do dodania, i zaraz potem się zamyka. Epic Games, Humble Bundle i rzeczy darmowe przez ograniczony czas na Fab zawsze wymagają karty. Są też dwie inne opcje: „Bez grupy” i „Bez kart, gdzie to możliwe”. |
 | Pokazuj karty robocze na pierwszym planie | Wył. | Domyślnie otwierają się w tle. Włącz, aby obserwować, co się dzieje. |
 | Epic: Darmowe DLC i dodatki | Wł. | Te, które wymagają gry podstawowej, której nie masz, są pomijane i ponawiane później. |
 | Epic: Maksymalna liczba pozycji katalogu na uruchomienie | 15 | Zaległość stale darmowych gier i DLC jest przerabiana w tym tempie. Wysokie wartości mogą sprawić, że Epic zacznie prosić o captchę. |

@@ -29,7 +29,7 @@ Per impostazione predefinita aggiunge tutto ciò che non costa nulla: con il tem
 
 - L’estensione usa gli account con cui hai già effettuato l’accesso in questo browser. Non chiede mai la tua password e non la legge.
 - Viene eseguita all’apertura del browser, poi ogni poche ore e quando inizia una nuova promozione. Dopo l’installazione, una pagina spiega che cosa usa l’estensione; la prima esecuzione parte quando accetti.
-- Gli store vengono gestiti contemporaneamente in schede in background. Un solo pulsante avvia o ferma tutto.
+- Gli store vengono gestiti contemporaneamente in background. Le schede si aprono solo quando servono, tutte in un unico gruppo. Un solo pulsante avvia o ferma tutto.
 - Da Humble Bundle l’estensione non aggiunge nulla: ti avvisa soltanto quando lì viene regalato un gioco, e lo riscatti tu. All’inizio è disattivato, perché il sito non consente strumenti automatici.
 
 ## Installazione
@@ -73,7 +73,8 @@ L’estensione non risolve i captcha e non inserisce password. Si ferma, mostra 
 |---|---|---|
 | Cosa ottenere? | Ottieni tutti i giochi gratuiti | La scelta conta per Epic, Fab, Steam e GOG. Negli altri store si tratta solo di promozioni, quindi lì le due scelte hanno lo stesso effetto. |
 | Esegui all’apertura del browser | Attivato | Avvia tutte le piattaforme insieme pochi secondi dopo l’apertura del browser (o della sua prima finestra). |
-| Intervallo di controllo (ore) | 4 | Viene eseguita anche da sola quando inizia una nuova promozione. Le piattaforme vengono eseguite contemporaneamente in schede separate. |
+| Intervallo di controllo (ore) | 4 | Viene eseguita anche da sola quando inizia una nuova promozione. Tutte le piattaforme vengono eseguite contemporaneamente. |
+| Schede di lavoro | In un solo gruppo di schede | Di norma una scheda si apre solo quando c’è qualcosa da aggiungere, e si chiude subito dopo. Epic Games, Humble Bundle e ciò che è gratis per un periodo limitato su Fab ne hanno sempre bisogno. Le altre due scelte sono “Senza gruppo” e “Senza schede, se possibile”. |
 | Porta in primo piano le schede di lavoro | Disattivato | Per impostazione predefinita si aprono in background. Attiva per vedere cosa succede. |
 | Epic: DLC e componenti aggiuntivi gratuiti | Attivato | Quelli che richiedono un gioco base che non possiedi vengono saltati e ritentati più tardi. |
 | Epic: Numero massimo di elementi del catalogo per esecuzione | 15 | L’arretrato di giochi e DLC gratuiti per sempre viene smaltito a questo ritmo. Valori alti possono spingere Epic a chiedere captcha. |

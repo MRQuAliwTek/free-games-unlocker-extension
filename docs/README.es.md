@@ -29,7 +29,7 @@ De forma predeterminada añade todo lo que no cuesta nada, lo que con el tiempo 
 
 - La extensión usa las cuentas en las que ya has iniciado sesión en este navegador. Nunca pide tu contraseña ni la lee.
 - Se ejecuta al abrir el navegador, después cada pocas horas y cuando empieza una nueva promoción. Tras la instalación, una página explica qué usa la extensión; la primera ejecución comienza cuando aceptas.
-- Las tiendas se revisan a la vez en pestañas en segundo plano. Un solo botón lo inicia o lo detiene todo.
+- Las tiendas se revisan a la vez en segundo plano. Las pestañas solo se abren cuando hacen falta, todas en un mismo grupo. Un solo botón lo inicia o lo detiene todo.
 - De Humble Bundle la extensión no añade nada: solo te avisa cuando allí regalan un juego, y lo consigues tú. Al principio está desactivado, porque el sitio no permite herramientas automáticas.
 
 ## Instalación
@@ -73,7 +73,8 @@ La extensión no resuelve captchas ni introduce contraseñas. Se detiene, muestr
 |---|---|---|
 | ¿Qué conseguir? | Conseguir todos los juegos gratis | La elección importa en Epic, Fab, Steam y GOG. En las otras tiendas solo se trata de promociones, así que allí las dos opciones hacen lo mismo. |
 | Ejecutar al abrir el navegador | Activado | Inicia todas las plataformas a la vez unos segundos después de que se abra el navegador (o su primera ventana). |
-| Intervalo de comprobación (horas) | 4 | También se ejecuta sola cuando empieza una nueva promoción. Las plataformas se ejecutan a la vez en pestañas separadas. |
+| Intervalo de comprobación (horas) | 4 | También se ejecuta sola cuando empieza una nueva promoción. Todas las plataformas se ejecutan a la vez. |
+| Pestañas de trabajo | En un solo grupo de pestañas | Normalmente solo se abre una pestaña cuando hay algo que añadir, y se cierra justo después. Epic Games, Humble Bundle y lo que es gratis por tiempo limitado en Fab siempre necesitan una. Hay otras dos opciones: «Sin grupo» y «Sin pestañas cuando sea posible». |
 | Traer las pestañas de trabajo al frente | Desactivado | Por defecto se abren en segundo plano. Actívalo para ver lo que ocurre. |
 | Epic: DLC y complementos gratuitos | Activado | Los que requieren un juego base que no tienes se omiten y se reintentan más tarde. |
 | Epic: Máximo de elementos del catálogo por ejecución | 15 | El montón de juegos y DLC gratuitos para siempre se va procesando a este ritmo. Los valores altos pueden hacer que Epic pida captchas. |

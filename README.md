@@ -29,7 +29,7 @@ By default it adds everything that costs nothing, which can grow to thousands of
 
 - It uses the accounts you are already signed in to in this browser. It never asks for your password and never reads it.
 - It runs when the browser opens, every few hours after that, and when a new giveaway starts. After installation, a page explains what the extension uses; the first run begins when you agree.
-- The stores are handled at the same time in background tabs. One button starts or stops everything.
+- The stores are handled at the same time in the background. Tabs open only when they are needed, all in one group. One button starts or stops everything.
 - On Humble Bundle the extension adds nothing; it only tells you when a game is given away there, and you claim it yourself. This is off at first, because the site does not allow automatic tools.
 
 ## Installation
@@ -73,7 +73,8 @@ The extension does not solve captchas and does not enter passwords. It stops, sh
 |---|---|---|
 | What to claim? | Claim every free game | The choice matters for Epic, Fab, Steam and GOG. The other stores are only about giveaways, so both choices do the same there. |
 | Run when the browser opens | On | Starts all platforms together a few seconds after the browser (or its first window) opens. |
-| Check interval (hours) | 4 | It also runs by itself when a new giveaway starts. The platforms run at the same time in separate tabs. |
+| Check interval (hours) | 4 | It also runs by itself when a new giveaway starts. All platforms run at the same time. |
+| Work tabs | In one tab group | Normally a tab opens only when there is something to add, and closes right after that. Epic Games, Humble Bundle and the limited-time items on Fab always need one. There are two other choices: “Without a group” and “No tabs where possible”. |
 | Bring work tabs to the front | Off | They open in the background by default. Turn on to watch what happens. |
 | Epic: Free DLC and add-ons | On | Those that need a base game you don't own are skipped and retried later. |
 | Epic: Most catalog items per run | 15 | The backlog of permanently free games and DLC is worked off at this pace. High values can make Epic ask for captchas. |
@@ -132,19 +133,21 @@ docs/              translations of this page and of the privacy policy
 
 ### How the stores are handled
 
-**Epic Games Store.** The candidates come from the promotion feed, the Free Games page and, if everything free is wanted, the catalog search. Each offer must cost 0 right now, and Epic is asked in one request which of them are already owned. For the rest the normal checkout page is opened. The content script reads the total and presses the order button only when it is 0. If the checkout page does not work, the “Get” button on the product page is tried once.
+Looking needs no tab: the service worker sends the same requests as the store's own pages, with the session you have there. When there is something to claim, the extension opens a tab of the store, claims it from there and closes the tab again. With the setting “No tabs where possible” the claims go without a tab, too. What a store refuses that way is tried once more in a tab, and “signed out” only counts when a tab says the same. All of this is in `src/lib/site.js`; the module of a store only knows what to ask for and how to claim it.
 
-**Fab.** Works in a fab.com tab with the requests of the site itself: the limited-time list, the free search and the ownership check. Items with a price of 0 are added with the “Add to library” request. Items that are free through a 100% discount can only be bought, so they go through the checkout with a total of 0, like the site's “Buy now” button. The scan of the whole catalog continues where the last run stopped and respects the rate limit.
+**Epic Games Store.** The candidates come from the promotion feed, the Free Games page and, if everything free is wanted, the catalog search. Each offer must cost 0 right now, and Epic is asked in one request which of them are already owned. For the rest the normal checkout page is opened. The content script reads the total and presses the order button only when it is 0. If the checkout page does not work, the “Get” button on the product page is tried once. Epic often gives no reason when an add-on fails, so the extension then looks whether the account has the game it belongs to.
 
-**Steam.** Works in a store.steampowered.com tab. Free-to-keep promotions come from the store search, licenses are added with the request of the “Add to Account” button. Steam allows about 30 free licenses per 1.5 hours; the extension stays at 25 or below and waits an hour if it hits the limit. That is why the whole list of free games takes months, with giveaways always first.
+**Fab.** The limited-time list, the free search and the ownership check are requests of the site itself. Items with a price of 0 are added with the “Add to library” request. Items that are free through a 100% discount can only be bought, so they go through the checkout with a total of 0, like the site's “Buy now” button; free bundles, too. The scan of the whole catalog goes from new to old and takes several days, because most of the free listings are 3D models and materials. The other categories have few, so they come first. Each run continues where the last one stopped and respects the rate limit.
 
-**GOG.** Works in a www.gog.com tab. The giveaway is claimed with the request of the button on the home page. The permanently free games come from the catalog. Up to ten of them go into an order of their own, so the cart is not touched, and the order is completed only when GOG itself calls it free and its total is 0. GOG confirms every order by e-mail.
+**Steam.** Free-to-keep promotions come from the store search, licenses are added with the request of the “Add to Account” button. Steam allows about 30 free licenses per 1.5 hours; the extension stays at 25 or below and waits an hour if it hits the limit. That is why the whole list of free games takes months, with giveaways always first.
 
-**IndieGala.** Works in a freebies.indiegala.com tab. Every game on the freebies page is added with the request of the “Add to library” button on the game's own page.
+**GOG.** The giveaway is claimed with the request of the button on the home page. The permanently free games come from the catalog. Up to ten of them go into an order of their own, so the cart is not touched, and the order is completed only when GOG itself calls it free and its total is 0. If GOG refuses an order because one of the games needs another one, the rest is ordered again without it. GOG confirms every order by e-mail.
 
-**Prime Gaming.** Works in a luna.amazon.com tab. A game is claimed with the request of the “Get game” button, and only when the account may take it at no cost. Some games go straight to the library of another store, others come as a code, which stays in the popup until it is marked as done. The extension starts no trial and links no accounts.
+**IndieGala.** Every game on the freebies page is added with the request of the “Add to library” button on the game's own page.
 
-**itch.io.** Works in an itch.io tab. The games come from the site's own feeds of what is on sale, up to 40 pages per run, and the scan continues where the last run stopped. Only games with a 100% discount count. They are added with the “claim” form of their download page. If the developer does not offer that form, the game can only be downloaded, so it is skipped.
+**Prime Gaming.** A game is claimed with the request of the “Get game” button, and only when the account may take it at no cost. Some games go straight to the library of another store, others come as a code, which stays in the popup until it is marked as done. The extension starts no trial and links no accounts.
+
+**itch.io.** The games come from the site's own feeds of what is on sale, up to 40 pages per run, and the scan continues where the last run stopped. Only games with a 100% discount count. They are added with the “claim” form of their download page. If the developer does not offer that form, the game can only be downloaded, so it is skipped.
 
 **Humble Bundle.** Off by default, because the [rules for automated tools](https://www.humblebundle.com/robots.txt) of the site forbid them. If you turn it on, the extension opens the store page once a day, looks for games with a price of 0 and sends a notification. It claims nothing.
 
@@ -162,7 +165,7 @@ A language needs these four things, and `npm test` says what is missing:
 ### Before a release
 
 - Raise the version in `manifest.json` and `package.json`.
-- If the extension reads, saves or sends something new, update the consent texts (`consent.*` in `src/i18n/`), `store/privacy-policy.html`, `PRIVACY.md` and `docs/PRIVACY.tr.md`, and the date in the policy.
+- If the extension reads, saves or sends something new or needs another permission, update the consent texts (`consent.*` in `src/i18n/`), `store/privacy-policy.html`, `PRIVACY.md` and `docs/PRIVACY.tr.md`, and the date in the policy.
 - If the popup or the settings page changed, run `npm run screenshots`.
 
 ## License

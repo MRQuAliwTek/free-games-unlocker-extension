@@ -29,7 +29,7 @@ Por padrão, adiciona tudo o que não custa nada, o que com o tempo pode somar m
 
 - A extensão usa as contas em que você já entrou neste navegador. Ela nunca pede sua senha nem a lê.
 - É executada quando o navegador abre, depois a cada poucas horas e quando começa uma nova promoção. Depois da instalação, uma página explica o que a extensão usa; a primeira execução começa quando você aceita.
-- As lojas são verificadas ao mesmo tempo em abas em segundo plano. Um único botão inicia ou interrompe tudo.
+- As lojas são verificadas ao mesmo tempo em segundo plano. As abas só abrem quando necessário, todas em um único grupo. Um único botão inicia ou interrompe tudo.
 - A extensão não adiciona nada do Humble Bundle: só avisa quando um jogo é distribuído lá, e quem pega o jogo é você. No início, isso fica desativado, porque o site não permite ferramentas automáticas.
 
 ## Instalação
@@ -73,7 +73,8 @@ A extensão não resolve captchas nem digita senhas. Ela para, mostra **!** no �
 |---|---|---|
 | O que pegar? | Pegar todos os jogos grátis | A escolha faz diferença na Epic, na Fab, no Steam e na GOG. As outras lojas só envolvem promoções, então nelas as duas opções fazem o mesmo. |
 | Executar ao abrir o navegador | Ativado | Inicia todas as plataformas juntas alguns segundos depois que o navegador (ou a primeira janela dele) abre. |
-| Intervalo de verificação (horas) | 4 | Também executa sozinha quando começa uma nova promoção. As plataformas executam ao mesmo tempo em abas separadas. |
+| Intervalo de verificação (horas) | 4 | Também executa sozinha quando começa uma nova promoção. Todas as plataformas executam ao mesmo tempo. |
+| Abas de trabalho | Em um único grupo de abas | Normalmente uma aba só abre quando há algo para adicionar e fecha logo depois. Epic Games, Humble Bundle e o que é grátis por tempo limitado na Fab sempre precisam de uma. Há outras duas opções: “Sem grupo” e “Sem abas quando possível”. |
 | Trazer as abas de trabalho para a frente | Desativado | Por padrão elas abrem em segundo plano. Ative para ver o que acontece. |
 | Epic: DLCs e complementos gratuitos | Ativado | Os que requerem um jogo base que você não tem são ignorados e tentados de novo depois. |
 | Epic: Máximo de itens do catálogo por execução | 15 | O acúmulo de jogos e DLCs gratuitos para sempre é processado neste ritmo. Valores altos podem fazer a Epic pedir captchas. |

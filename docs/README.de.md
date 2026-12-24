@@ -29,7 +29,7 @@ Standardmäßig wird alles hinzugefügt, was nichts kostet. Mit der Zeit können
 
 - Die Erweiterung nutzt die Konten, bei denen du in diesem Browser schon angemeldet bist. Sie fragt nie nach deinem Passwort und liest es auch nicht.
 - Sie läuft, wenn der Browser geöffnet wird, danach alle paar Stunden und wenn eine neue Aktion beginnt. Nach der Installation erklärt eine Seite, was die Erweiterung verwendet; der erste Lauf startet, wenn du zustimmst.
-- Die Stores werden gleichzeitig in Hintergrund-Tabs abgearbeitet. Eine Schaltfläche startet oder stoppt alles.
+- Die Stores werden gleichzeitig im Hintergrund abgearbeitet. Tabs öffnen sich nur bei Bedarf, alle in einer Tabgruppe. Eine Schaltfläche startet oder stoppt alles.
 - Bei Humble Bundle holt die Erweiterung nichts, sondern sagt dir nur, wenn dort ein Spiel verschenkt wird; holen musst du es selbst. Das ist anfangs ausgeschaltet, weil die Website keine automatischen Werkzeuge erlaubt.
 
 ## Installation
@@ -73,7 +73,8 @@ Die Erweiterung löst keine Captchas und gibt keine Passwörter ein. Sie hält a
 |---|---|---|
 | Was soll geholt werden? | Jedes Gratisspiel holen | Die Auswahl zählt für Epic, Fab, Steam und GOG. Bei den anderen Stores geht es nur um Gratisaktionen, daher bewirken dort beide Optionen dasselbe. |
 | Beim Öffnen des Browsers starten | An | Startet alle Plattformen gemeinsam einige Sekunden, nachdem der Browser (oder sein erstes Fenster) geöffnet wurde. |
-| Prüfintervall (Stunden) | 4 | Läuft außerdem von selbst, wenn eine neue Gratisaktion beginnt. Die Plattformen laufen gleichzeitig in getrennten Tabs. |
+| Prüfintervall (Stunden) | 4 | Läuft außerdem von selbst, wenn eine neue Gratisaktion beginnt. Alle Plattformen laufen gleichzeitig. |
+| Arbeits-Tabs | In einer Tabgruppe | Normalerweise öffnet sich ein Tab nur, wenn es etwas hinzuzufügen gibt, und schließt sich gleich danach wieder. Epic Games, Humble Bundle und die zeitlich begrenzten Gratisinhalte auf Fab brauchen immer einen. Außerdem gibt es „Ohne Gruppe“ und „Möglichst ohne Tabs“. |
 | Arbeits-Tabs in den Vordergrund holen | Aus | Sie öffnen sich standardmäßig im Hintergrund. Einschalten, um zuzusehen. |
 | Epic: Gratis-DLC und Add-ons | An | Solche, die ein Hauptspiel brauchen, das du nicht besitzt, werden übersprungen und später erneut versucht. |
 | Epic: Höchstens so viele Katalogeinträge pro Lauf | 15 | Der Rückstand an dauerhaft kostenlosen Spielen und DLC wird in diesem Tempo abgearbeitet. Hohe Werte können Epic zu Captchas veranlassen. |
