@@ -1,4 +1,4 @@
-Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab, Steam, GOG, IndieGala and Prime Gaming give away. No more checking six stores every week and clicking through every offer.
+Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming and itch.io give away. No more checking seven stores every week and clicking through every offer.
 
 What it adds
 • Epic Games Store: the weekly and daily free games, permanently free titles and DLC
@@ -7,6 +7,7 @@ What it adds
 • GOG: giveaways and the games that always cost nothing
 • IndieGala: the games it gives away
 • Prime Gaming: the games included in an Amazon Prime membership, if you have one
+• itch.io: paid games with a 100% discount that the developer lets you keep
 
 By default it adds everything that costs nothing, which can grow to thousands of titles over time. If you only want the limited-time giveaways, choose that in the settings.
 
@@ -15,6 +16,7 @@ How it works
 • It runs when the browser opens, every few hours after that, and when a new giveaway starts. After installation, a page explains what the extension uses; the first run begins when you agree.
 • The stores are handled at the same time in background tabs. One button starts or stops everything.
 • When it needs you for a sign-in, a captcha or a license agreement, it stops and notifies you. It does not solve captchas.
+• It adds nothing from Humble Bundle; it only tells you when a game is given away there, and you claim it yourself. This is off at first.
 
 Safety and privacy
 • It spends no money: an order is only placed when the checkout shows a total of 0 or says that the item costs nothing.
@@ -30,4 +32,4 @@ Good to know
 • On GOG, claiming a giveaway means agreeing to marketing e-mails from the store and its partners. You can turn giveaways off.
 • Available in 44 languages.
 
-This is an independent project. It is not affiliated with or endorsed by Epic Games, Valve, GOG, IndieGala or Amazon. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.
+This is an independent project. It is not affiliated with or endorsed by Epic Games, Valve, GOG, IndieGala, Amazon, itch.io or Humble Bundle. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.

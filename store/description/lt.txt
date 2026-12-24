@@ -1,4 +1,4 @@
-Free Games Unlocker automatiškai papildo jūsų biblioteką tuo, ką Epic Games Store, Fab, Steam, GOG, IndieGala ir Prime Gaming dalija nemokamai. Nebereikia kas savaitę tikrinti šešių parduotuvių ir spaudinėti per kiekvieną pasiūlymą.
+Free Games Unlocker automatiškai papildo jūsų biblioteką tuo, ką Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming ir itch.io dalija nemokamai. Nebereikia kas savaitę tikrinti septynių parduotuvių ir spaudinėti per kiekvieną pasiūlymą.
 
 Ką jis prideda
 • Epic Games Store: savaitės ir dienos dovanojami žaidimai, visada nieko nekainuojantys žaidimai ir DLC
@@ -7,6 +7,7 @@ Ką jis prideda
 • GOG: dalijimai ir visada nieko nekainuojantys žaidimai
 • IndieGala: jos dovanojami žaidimai
 • Prime Gaming: į Amazon Prime narystę įeinantys žaidimai, jei ją turite
+• itch.io: mokami žaidimai su 100 % nuolaida, jei kūrėjas leidžia juos pasilikti
 
 Pagal numatytuosius nustatymus pridedama viskas, kas nieko nekainuoja, o laikui bėgant tai gali būti tūkstančiai pavadinimų. Jei norite tik riboto laiko dalijimų, pasirinkite tai nustatymuose.
 
@@ -15,6 +16,7 @@ Kaip jis veikia
 • Veikia atsidarius naršyklei, vėliau kas kelias valandas ir prasidėjus naujam dalijimui. Įdiegus atsiveriantis puslapis paaiškina, ką plėtinys naudoja; pirmas vykdymas prasideda jums sutikus.
 • Parduotuvės apdorojamos vienu metu foninėse kortelėse. Vienas mygtukas viską paleidžia arba sustabdo.
 • Kai jūsų reikia prisijungimui, captcha ar licencijos sutarčiai, jis sustoja ir praneša. Captcha užduočių jis nesprendžia.
+• Iš Humble Bundle nieko neprideda, tik praneša, kai ten dovanojamas žaidimas; jį atsiimate patys. Iš pradžių tai išjungta.
 
 Saugumas ir privatumas
 • Pinigų neišleidžia: užsakymas pateikiamas tik tada, kai atsiskaitymo suma yra 0 arba nurodyta, kad prekė nieko nekainuoja.
@@ -30,4 +32,4 @@ Verta žinoti
 • GOG parduotuvėje atsiimdami dalijamą žaidimą sutinkate gauti parduotuvės ir jos partnerių reklaminius el. laiškus. Dalijimus galima išjungti.
 • Galima naudoti 44 kalbomis.
 
-Tai nepriklausomas projektas. Jis nesusijęs su Epic Games, Valve, GOG, IndieGala ar Amazon ir nėra jų patvirtintas. Parduotuvių naudojimo sąlygos gali neleisti automatinio atsiėmimo; plėtinį naudojate savo rizika.
+Tai nepriklausomas projektas. Jis nesusijęs su Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ar Humble Bundle ir nėra jų patvirtintas. Parduotuvių naudojimo sąlygos gali neleisti automatinio atsiėmimo; plėtinį naudojate savo rizika.

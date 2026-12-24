@@ -1,4 +1,4 @@
-Free Games Unlocker 會自動把 Epic Games Store、Fab、Steam、GOG、IndieGala 和 Prime Gaming 贈送的內容裝進你的收藏庫。不必再每週巡六家商店、一個個點優惠。
+Free Games Unlocker 會自動把 Epic Games Store、Fab、Steam、GOG、IndieGala、Prime Gaming 和 itch.io 贈送的內容裝進你的收藏庫。不必再每週巡七家商店、一個個點優惠。
 
 會加入哪些內容
 • Epic Games Store：每週和每日的免費遊戲、永久免費的作品和 DLC
@@ -7,6 +7,7 @@ Free Games Unlocker 會自動把 Epic Games Store、Fab、Steam、GOG、IndieGal
 • GOG：限時贈送的遊戲，以及一直不用錢的遊戲
 • IndieGala：它贈送的遊戲
 • Prime Gaming：Amazon Prime 會員附贈的遊戲（如果你是會員）
+• itch.io：享有 100% 折扣、且開發者允許保留的付費遊戲
 
 預設會加入所有不用錢的內容，長期下來可能多達數千款。如果你只想要限時贈送的，請在設定中選擇。
 
@@ -15,6 +16,7 @@ Free Games Unlocker 會自動把 Epic Games Store、Fab、Steam、GOG、IndieGal
 • 瀏覽器開啟時、之後每隔幾小時，以及有新的贈送活動時執行。安裝後會有一個頁面說明擴充功能使用哪些資料；你同意後才開始第一次執行。
 • 各商店在背景分頁中同時處理。一個按鈕就能全部開始或停止。
 • 需要你登入、完成人機驗證或接受授權協議時，它會停下來通知你。它不會破解人機驗證。
+• 不會加入 Humble Bundle 的任何內容，只在那裡贈送遊戲時通知你，由你自行領取。此功能起初是關閉的。
 
 安全與隱私
 • 它不花任何錢：只有結帳顯示總額為 0，或表明該項目不用錢時，才會下單。
@@ -30,4 +32,4 @@ Free Games Unlocker 會自動把 Epic Games Store、Fab、Steam、GOG、IndieGal
 • 在 GOG 領取贈送遊戲，代表同意接收該商店及其合作夥伴的行銷電子郵件。你可以關閉贈送活動。
 • 支援 44 種語言。
 
-這是獨立專案，與 Epic Games、Valve、GOG、IndieGala 或 Amazon 無關，也未獲其認可。商店的使用條款可能不允許自動領取；使用本擴充功能的風險由你自行承擔。
+這是獨立專案，與 Epic Games、Valve、GOG、IndieGala、Amazon、itch.io 或 Humble Bundle 無關，也未獲其認可。商店的使用條款可能不允許自動領取；使用本擴充功能的風險由你自行承擔。

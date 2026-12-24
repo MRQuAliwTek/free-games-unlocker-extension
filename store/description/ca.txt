@@ -1,4 +1,4 @@
-Free Games Unlocker omple automàticament la teva biblioteca amb el que regalen Epic Games Store, Fab, Steam, GOG, IndieGala i Prime Gaming. S'ha acabat mirar sis botigues cada setmana i clicar oferta per oferta.
+Free Games Unlocker omple automàticament la teva biblioteca amb el que regalen Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming i itch.io. S'ha acabat mirar set botigues cada setmana i clicar oferta per oferta.
 
 Què afegeix
 • Epic Games Store: els jocs gratis setmanals i diaris, els títols gratuïts per sempre i DLC
@@ -7,6 +7,7 @@ Què afegeix
 • GOG: els regals i els jocs que mai no costen res
 • IndieGala: els jocs que regala
 • Prime Gaming: els jocs inclosos amb la subscripció a Amazon Prime, si en tens
+• itch.io: els jocs de pagament amb un 100 % de descompte que el desenvolupador et deixa conservar
 
 Per defecte afegeix tot el que no costa res, cosa que amb el temps pot arribar a milers de títols. Si només vols els regals per temps limitat, tria-ho a la configuració.
 
@@ -15,6 +16,7 @@ Com funciona
 • S'executa quan s'obre el navegador, després cada poques hores i quan comença un nou regal. En instal·lar-la, una pàgina explica què fa servir l'extensió; la primera execució comença quan ho acceptes.
 • Les botigues es gestionen alhora en pestanyes en segon pla. Un sol botó ho inicia o ho atura tot.
 • Quan et necessita per iniciar la sessió, per un captcha o per un acord de llicència, s'atura i t'avisa. No resol captchas.
+• De Humble Bundle no n'afegeix res: només t'avisa quan hi regalen un joc, i l'aconsegueixes tu. Al principi està desactivat.
 
 Seguretat i privadesa
 • No gasta diners: només fa una comanda quan la pàgina de pagament mostra un total de 0 o diu que l'article no costa res.
@@ -30,4 +32,4 @@ Cal saber
 • A GOG, aconseguir un regal vol dir acceptar correus comercials de la botiga i els seus socis. Pots desactivar els regals.
 • Disponible en 44 idiomes.
 
-Aquest és un projecte independent. No està afiliat ni avalat per Epic Games, Valve, GOG, IndieGala ni Amazon. És possible que les condicions d'ús de les botigues no permetin l'obtenció automàtica; fas servir l'extensió sota la teva responsabilitat.
+Aquest és un projecte independent. No està afiliat ni avalat per Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ni Humble Bundle. És possible que les condicions d'ús de les botigues no permetin l'obtenció automàtica; fas servir l'extensió sota la teva responsabilitat.

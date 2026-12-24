@@ -1,4 +1,4 @@
-Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGala 和 Prime Gaming 免费赠送的内容添加到你的库中。你不必再每周查看六家商店，也不用逐个点击领取。
+Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGala、Prime Gaming 和 itch.io 免费赠送的内容添加到你的库中。你不必再每周查看七家商店，也不用逐个点击领取。
 
 会添加什么
 • Epic Games Store：每周和每日的免费游戏、永久免费的游戏和 DLC
@@ -7,6 +7,7 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 • GOG：赠送活动，以及一直无需花钱的游戏
 • IndieGala：它赠送的游戏
 • Prime Gaming：Amazon Prime 会员包含的游戏（如果你有会员）
+• itch.io：享有 100% 折扣、且开发者允许保留的付费游戏
 
 默认会添加以上所有内容，时间一长可能多达数千项。如果只想要限时赠送的内容，可以在设置中选择。
 
@@ -15,6 +16,7 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 • 打开浏览器时运行，之后每隔几小时运行一次，新的赠送活动开始时也会运行。安装后会打开一个页面，说明扩展使用哪些信息；你同意后才会开始首次运行。
 • 各商店在后台标签页中同时处理。一个按钮即可全部开始或全部停止。
 • 需要你登录、完成验证码或同意许可协议时，它会停下来通知你。它不会破解验证码。
+• 不会添加 Humble Bundle 的任何内容，只在那里赠送游戏时告诉你，由你自己领取。此功能起初是关闭的。
 
 安全与隐私
 • 不会花钱：只有结账页面显示合计为 0，或注明该商品无需付费时，才会下单。
@@ -30,4 +32,4 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 • 在 GOG 上领取赠送内容，即表示同意接收该商店及其合作伙伴的营销邮件。你可以关闭赠送领取。
 • 支持 44 种语言。
 
-这是一个独立项目，与 Epic Games、Valve、GOG、IndieGala 和 Amazon 没有关联，也未获得其认可。商店的使用条款可能不允许自动领取；使用本扩展的风险由你自行承担。
+这是一个独立项目，与 Epic Games、Valve、GOG、IndieGala、Amazon、itch.io 和 Humble Bundle 没有关联，也未获得其认可。商店的使用条款可能不允许自动领取；使用本扩展的风险由你自行承担。

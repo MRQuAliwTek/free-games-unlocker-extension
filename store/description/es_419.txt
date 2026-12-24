@@ -1,4 +1,4 @@
-Free Games Unlocker llena automáticamente tu biblioteca con lo que regalan Epic Games Store, Fab, Steam, GOG, IndieGala y Prime Gaming. Se acabó revisar seis tiendas cada semana y hacer clic oferta por oferta.
+Free Games Unlocker llena automáticamente tu biblioteca con lo que regalan Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming e itch.io. Se acabó revisar siete tiendas cada semana y hacer clic oferta por oferta.
 
 Qué agrega
 • Epic Games Store: los juegos gratis semanales y diarios, los títulos gratuitos para siempre y DLC
@@ -7,6 +7,7 @@ Qué agrega
 • GOG: las promociones y los juegos que nunca cuestan nada
 • IndieGala: los juegos que regala
 • Prime Gaming: los juegos incluidos en la membresía Amazon Prime, si la tienes
+• itch.io: juegos pagos con un 100 % de descuento que el desarrollador te deja conservar
 
 De forma predeterminada agrega todo lo que no cuesta nada, lo que con el tiempo puede llegar a miles de títulos. Si solo quieres las promociones por tiempo limitado, elígelo en la configuración.
 
@@ -15,6 +16,7 @@ Cómo funciona
 • Se ejecuta al abrir el navegador, después cada pocas horas y cuando empieza una nueva promoción. Tras la instalación, una página explica qué usa la extensión; la primera ejecución comienza cuando aceptas.
 • Las tiendas se procesan al mismo tiempo en pestañas en segundo plano. Un solo botón inicia o detiene todo.
 • Cuando te necesita para iniciar sesión, un captcha o un acuerdo de licencia, se detiene y te avisa. No resuelve captchas.
+• De Humble Bundle no agrega nada: solo te avisa cuando ahí regalan un juego, y tú lo consigues. Al principio está desactivado.
 
 Seguridad y privacidad
 • No gasta dinero: solo hace un pedido cuando la página de pago muestra un total de 0 o indica que el artículo no cuesta nada.
@@ -30,4 +32,4 @@ Conviene saber
 • En GOG, conseguir una promoción implica aceptar correos publicitarios de la tienda y sus socios. Puedes desactivar las promociones.
 • Disponible en 44 idiomas.
 
-Este es un proyecto independiente. No está afiliado a Epic Games, Valve, GOG, IndieGala ni Amazon, ni cuenta con su respaldo. Es posible que los términos de uso de las tiendas no permitan conseguir contenido automáticamente; usas la extensión bajo tu propio riesgo.
+Este es un proyecto independiente. No está afiliado a Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ni Humble Bundle, ni cuenta con su respaldo. Es posible que los términos de uso de las tiendas no permitan conseguir contenido automáticamente; usas la extensión bajo tu propio riesgo.

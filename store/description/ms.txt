@@ -1,4 +1,4 @@
-Free Games Unlocker secara automatik mengisi pustaka anda dengan apa yang diberikan oleh Epic Games Store, Fab, Steam, GOG, IndieGala dan Prime Gaming. Tidak perlu lagi menyemak enam kedai setiap minggu dan mengklik setiap tawaran.
+Free Games Unlocker secara automatik mengisi pustaka anda dengan apa yang diberikan oleh Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming dan itch.io. Tidak perlu lagi menyemak tujuh kedai setiap minggu dan mengklik setiap tawaran.
 
 Apa yang ditambah
 • Epic Games Store: permainan percuma mingguan dan harian, tajuk serta DLC yang percuma secara kekal
@@ -7,6 +7,7 @@ Apa yang ditambah
 • GOG: giveaway dan permainan yang sentiasa tanpa kos
 • IndieGala: permainan yang diberikannya
 • Prime Gaming: permainan yang disertakan dalam keahlian Amazon Prime, jika anda ada
+• itch.io: permainan berbayar dengan diskaun 100%, jika pembangunnya membenarkan anda menyimpannya
 
 Secara lalai, semua yang tanpa kos akan ditambah, dan lama-kelamaan jumlahnya boleh mencecah ribuan tajuk. Jika anda hanya mahu giveaway masa terhad, pilih itu dalam tetapan.
 
@@ -15,6 +16,7 @@ Cara ia berfungsi
 • Ia berjalan apabila pelayar dibuka, setiap beberapa jam selepas itu, dan apabila giveaway baharu bermula. Selepas pemasangan, satu halaman menerangkan apa yang digunakan oleh sambungan; larian pertama bermula apabila anda bersetuju.
 • Semua kedai diuruskan serentak dalam tab latar belakang. Satu butang memulakan atau menghentikan semuanya.
 • Apabila anda diperlukan untuk log masuk, captcha atau perjanjian lesen, ia berhenti dan memberitahu anda. Ia tidak menyelesaikan captcha.
+• Ia tidak menambah apa-apa daripada Humble Bundle; ia hanya memberitahu anda apabila ada permainan diberikan di sana, dan anda menuntutnya sendiri. Pada mulanya ini dimatikan.
 
 Keselamatan dan privasi
 • Ia tidak membelanjakan wang: pesanan hanya dibuat apabila halaman pembayaran menunjukkan jumlah 0 atau menyatakan item itu tidak berharga apa-apa.
@@ -30,4 +32,4 @@ Perkara yang perlu diketahui
 • Di GOG, menuntut giveaway bermaksud bersetuju menerima e-mel pemasaran daripada kedai itu dan rakan kongsinya. Anda boleh mematikan giveaway.
 • Tersedia dalam 44 bahasa.
 
-Ini ialah projek bebas. Ia tidak bergabung dengan atau disokong oleh Epic Games, Valve, GOG, IndieGala atau Amazon. Terma penggunaan kedai mungkin tidak membenarkan tuntutan automatik; anda menggunakan sambungan ini atas risiko sendiri.
+Ini ialah projek bebas. Ia tidak bergabung dengan atau disokong oleh Epic Games, Valve, GOG, IndieGala, Amazon, itch.io atau Humble Bundle. Terma penggunaan kedai mungkin tidak membenarkan tuntutan automatik; anda menggunakan sambungan ini atas risiko sendiri.

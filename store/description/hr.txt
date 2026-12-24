@@ -1,4 +1,4 @@
-Free Games Unlocker sam puni vašu biblioteku onime što poklanjaju Epic Games Store, Fab, Steam, GOG, IndieGala i Prime Gaming. Nema više tjednog obilaženja šest trgovina i klikanja kroz svaku ponudu.
+Free Games Unlocker sam puni vašu biblioteku onime što poklanjaju Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming i itch.io. Nema više tjednog obilaženja sedam trgovina i klikanja kroz svaku ponudu.
 
 Što dodaje
 • Epic Games Store: tjedne i dnevne besplatne igre, trajno besplatne naslove i DLC
@@ -7,6 +7,7 @@ Free Games Unlocker sam puni vašu biblioteku onime što poklanjaju Epic Games S
 • GOG: darivanja i igre koje uvijek ništa ne koštaju
 • IndieGala: igre koje poklanja
 • Prime Gaming: igre uključene u članstvo Amazon Prime, ako ga imate
+• itch.io: igre koje se inače plaćaju, uz popust 100 %, ako autor dopušta da ih zadržite
 
 Prema zadanom dodaje sve što ništa ne košta, a to s vremenom može narasti na tisuće naslova. Ako želite samo vremenski ograničena darivanja, odaberite to u postavkama.
 
@@ -15,6 +16,7 @@ Kako radi
 • Pokreće se kad se preglednik otvori, zatim svakih nekoliko sati i kad počne novo darivanje. Nakon instalacije stranica objašnjava što proširenje koristi; prva provjera počinje kad pristanete.
 • Trgovine se obrađuju istodobno u karticama u pozadini. Jedan gumb sve pokreće ili zaustavlja.
 • Kad vas treba zbog prijave, captche ili licencnog ugovora, zaustavlja se i obavještava vas. Ne rješava captche.
+• Iz Humble Bundlea ne dodaje ništa, nego vam samo javi kad se ondje poklanja igra; preuzimate je sami. To je isprva isključeno.
 
 Sigurnost i privatnost
 • Ne troši novac: narudžbu šalje samo kad naplata pokazuje ukupni iznos 0 ili navodi da stavka ništa ne košta.
@@ -30,4 +32,4 @@ Dobro je znati
 • Na GOG-u preuzimanje poklonjene igre znači pristanak na promotivne e-poruke trgovine i njezinih partnera. Darivanja možete isključiti.
 • Dostupno na 44 jezika.
 
-Ovo je neovisan projekt. Nije povezan s tvrtkama Epic Games, Valve, GOG, IndieGala ni Amazon niti ga one podržavaju. Uvjeti korištenja trgovina možda ne dopuštaju automatsko preuzimanje; proširenje koristite na vlastitu odgovornost.
+Ovo je neovisan projekt. Nije povezan s tvrtkama Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ni Humble Bundle niti ga one podržavaju. Uvjeti korištenja trgovina možda ne dopuštaju automatsko preuzimanje; proširenje koristite na vlastitu odgovornost.

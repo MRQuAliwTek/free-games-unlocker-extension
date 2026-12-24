@@ -47,7 +47,7 @@ function sampleStatus(lang) {
     settings: { ...structuredClone(DEFAULT_SETTINGS), language: lang },
     runningPlatforms: [],
     run: { lastFinishedAt: ago(12) },
-    stats: { epic: { claimed: 27 }, fab: { claimed: 340 }, steam: { claimed: 45 }, gog: { claimed: 62 }, indiegala: { claimed: 18 }, prime: { claimed: 6 } },
+    stats: { epic: { claimed: 27 }, fab: { claimed: 340 }, steam: { claimed: 45 }, gog: { claimed: 62 }, indiegala: { claimed: 18 }, prime: { claimed: 6 }, itch: { claimed: 31 } },
     attention: {},
     epicWeekly: {
       current: [
@@ -71,12 +71,14 @@ function sampleStatus(lang) {
     indiegalaGiveaways: { items: [{ title: 'Glasshollow', status: 'claimed', image: cover('glasshollow') }] },
     primeGiveaways: { member: true, items: [{ title: 'Sandsail Courier', endDate: SWITCH + 21 * 24 * HOUR, status: 'claimed', image: cover('sandsail') }] },
     primeCodes: [],
+    itchGiveaways: { items: [{ title: 'Kettle Comet', endDate: SWITCH + 12 * 24 * HOUR, status: 'claimed', image: cover('kettle') }] },
     log: [
       log(12, 'success', 'fab', t('log.addedFreeOrder', { title: 'Rainmantle Ambience Pack' })),
       log(13, 'success', 'epic', t('log.added', { title: 'Lampmoth Lane' })),
       log(13, 'success', 'gog', t('log.added', { title: 'Orbit Orchardist' })),
       log(14, 'success', 'prime', t('log.added', { title: 'Sandsail Courier' })),
       log(14, 'success', 'steam', t('log.added', { title: 'Paperlight Express' })),
+      log(14, 'success', 'itch', t('log.added', { title: 'Kettle Comet' })),
       log(15, 'success', 'indiegala', t('log.added', { title: 'Glasshollow' })),
       log(15, 'success', 'epic', t('log.added', { title: 'Tidewick Harbor' })),
     ],
@@ -92,7 +94,7 @@ const SCENES = [
     page: 'popup',
     scale: 1.34,
     status(s) {
-      s.runningPlatforms = [...PLATFORMS];
+      s.runningPlatforms = PLATFORMS.filter((p) => s.settings[p].enabled);
       s.run.active = {
         epic: { phase: 'Tidewick Harbor' }, // while claiming, the phase is the title
         fab: { phase: t('phase.fabScan', { page: 12 }) },
@@ -100,6 +102,7 @@ const SCENES = [
         gog: { phase: t('phase.gogOrder', { count: 10 }) },
         indiegala: { phase: 'Glasshollow' },
         prime: { phase: 'Sandsail Courier' },
+        itch: { phase: t('phase.collecting') },
       };
       s.epicWeekly.current[1].status = null;
       s.epicWeekly.upcoming = [];

@@ -5,6 +5,7 @@ const BLUE = '#4fbfff';
 const VIOLET = '#b794ff';
 const GREEN = '#56d68c';
 const ORANGE = '#ff9f52';
+const ORCHID = '#f08fe0';
 const INK = '#15161d';
 
 const LOCKPAD = `<path d="M43 46v-5a21 21 0 0 1 42 0v29" fill="none" stroke="${INK}" stroke-width="11.5" stroke-linecap="round"/><rect x="19" y="57" width="90" height="50" rx="22" fill="${INK}"/><path fill="#fff" d="M42.9 69.5h4.2a2.4 2.4 0 0 1 2.4 2.4v5.6h5.6a2.4 2.4 0 0 1 2.4 2.4v4.2a2.4 2.4 0 0 1-2.4 2.4h-5.6v5.6a2.4 2.4 0 0 1-2.4 2.4h-4.2a2.4 2.4 0 0 1-2.4-2.4v-5.6h-5.6a2.4 2.4 0 0 1-2.4-2.4v-4.2a2.4 2.4 0 0 1 2.4-2.4h5.6v-5.6a2.4 2.4 0 0 1 2.4-2.4z"/><circle cx="91" cy="76" r="6" fill="${PINK}"/><circle cx="76.5" cy="88" r="6" fill="${BLUE}"/>`;
@@ -39,9 +40,10 @@ export const SCENE_ART = [
   {
     ground: YELLOW,
     props:
-      coverCard('orbit', 'left:34px;top:650px;width:236px;transform:rotate(-5deg)', chip('G', VIOLET)) +
-      coverCard('glasshollow', 'left:240px;top:664px;width:236px;transform:rotate(1deg)', chip('I', GREEN)) +
-      coverCard('sandsail', 'left:442px;top:648px;width:236px;transform:rotate(5deg)', chip('P', ORANGE)) +
+      coverCard('orbit', 'left:18px;top:660px;width:188px;transform:rotate(-6deg)', chip('G', VIOLET)) +
+      coverCard('glasshollow', 'left:180px;top:672px;width:188px;transform:rotate(2deg)', chip('I', GREEN)) +
+      coverCard('sandsail', 'left:338px;top:664px;width:188px;transform:rotate(-2deg)', chip('P', ORANGE)) +
+      coverCard('kettle', 'left:498px;top:660px;width:188px;transform:rotate(5deg)', chip('i', ORCHID)) +
       coverCard('tidewick', 'left:28px;top:496px;width:236px;transform:rotate(-6deg)', chip('E', YELLOW)) +
       coverCard('quillbrook', 'left:236px;top:508px;width:236px;transform:rotate(-1deg)', chip('F', PINK)) +
       coverCard('paperlight', 'left:440px;top:494px;width:236px;transform:rotate(5deg)', chip('S', BLUE)),
@@ -152,16 +154,16 @@ export const PROMOS = {
         560,
         `
   body { background: ${YELLOW}; }
-  h1 { position: absolute; left: 66px; top: 214px; font-size: 108px; line-height: .93; }
-  p { position: absolute; left: 72px; top: 440px; font-size: 27px; line-height: 1.32; }`,
+  h1 { position: absolute; left: 66px; top: 200px; font-size: 108px; line-height: .93; }
+  p { position: absolute; left: 72px; top: 422px; font-size: 27px; line-height: 1.32; }`,
         pattern(CIRCLES) +
           coverCard('lampmoth', 'left:1108px;top:-58px;width:330px;transform:rotate(7deg)') +
           coverCard('tidewick', 'left:764px;top:-34px;width:350px;transform:rotate(-7deg)') +
           coverCard('paperlight', 'left:716px;top:366px;width:340px;transform:rotate(5deg)') +
           coverCard('rainmantle', 'left:1120px;top:330px;width:330px;transform:rotate(-8deg)') +
           coverCard('quillbrook', 'left:850px;top:158px;width:360px;transform:rotate(-2deg)') +
-          lockpad('left:52px;top:24px;width:186px;transform:rotate(-8deg);filter:none') +
-          '<h1>Free Games<br />Unlocker</h1><p>Adds the free games of Epic, Fab, Steam, GOG,<br />IndieGala and Prime Gaming to your library.</p>',
+          lockpad('left:52px;top:18px;width:174px;transform:rotate(-8deg);filter:none') +
+          '<h1>Free Games<br />Unlocker</h1><p>Adds the free games of Epic, Fab, Steam,<br />GOG, IndieGala, Prime Gaming and itch.io<br />to your library.</p>',
       ),
   },
 };

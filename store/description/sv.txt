@@ -1,4 +1,4 @@
-Free Games Unlocker fyller automatiskt ditt bibliotek med det som Epic Games Store, Fab, Steam, GOG, IndieGala och Prime Gaming skänker bort. Slipp kolla sex butiker varje vecka och klicka dig igenom varje erbjudande.
+Free Games Unlocker fyller automatiskt ditt bibliotek med det som Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming och itch.io skänker bort. Slipp kolla sju butiker varje vecka och klicka dig igenom varje erbjudande.
 
 Det här läggs till
 • Epic Games Store: veckans och dagens gratisspel, titlar som alltid är gratis och DLC
@@ -7,6 +7,7 @@ Det här läggs till
 • GOG: giveaways och spelen som aldrig kostar något
 • IndieGala: spelen som skänks bort
 • Prime Gaming: spelen som ingår i ett Amazon Prime-medlemskap, om du har ett
+• itch.io: betalspel med 100 % rabatt som utvecklaren låter dig behålla
 
 Som standard läggs allt till som inte kostar något, vilket med tiden kan bli tusentals titlar. Vill du bara ha de tidsbegränsade giveawayerna väljer du det i inställningarna.
 
@@ -15,6 +16,7 @@ Så fungerar det
 • Det körs när webbläsaren öppnas, därefter med några timmars mellanrum och när en ny giveaway börjar. Efter installationen förklarar en sida vad tillägget använder; den första körningen börjar när du godkänner.
 • Butikerna hanteras samtidigt i bakgrundsflikar. En knapp startar eller stoppar allt.
 • När du behövs för en inloggning, en captcha eller ett licensavtal stannar det och meddelar dig. Det löser inte captchor.
+• Från Humble Bundle lägger det inte till något; det säger bara till när ett spel skänks bort där, och du hämtar det själv. Detta är av från början.
 
 Säkerhet och integritet
 • Inga pengar används: en beställning läggs bara när kassan visar summan 0 eller säger att objektet inte kostar något.
@@ -30,4 +32,4 @@ Bra att veta
 • På GOG innebär det att hämta en giveaway att du godkänner marknadsföring via e-post från butiken och dess partner. Du kan stänga av giveaways.
 • Finns på 44 språk.
 
-Det här är ett fristående projekt. Det har ingen koppling till och stöds inte av Epic Games, Valve, GOG, IndieGala eller Amazon. Butikernas användarvillkor kanske inte tillåter automatisk hämtning; du använder tillägget på egen risk.
+Det här är ett fristående projekt. Det har ingen koppling till och stöds inte av Epic Games, Valve, GOG, IndieGala, Amazon, itch.io eller Humble Bundle. Butikernas användarvillkor kanske inte tillåter automatisk hämtning; du använder tillägget på egen risk.

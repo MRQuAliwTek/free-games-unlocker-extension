@@ -1,4 +1,4 @@
-Free Games Unlocker tự động lấp đầy thư viện của bạn bằng những gì Epic Games Store, Fab, Steam, GOG, IndieGala và Prime Gaming tặng. Không còn phải ghé sáu cửa hàng mỗi tuần và bấm qua từng ưu đãi.
+Free Games Unlocker tự động lấp đầy thư viện của bạn bằng những gì Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming và itch.io tặng. Không còn phải ghé bảy cửa hàng mỗi tuần và bấm qua từng ưu đãi.
 
 Những gì được thêm
 • Epic Games Store: trò chơi miễn phí hàng tuần và hàng ngày, các tựa và DLC miễn phí vĩnh viễn
@@ -7,6 +7,7 @@ Những gì được thêm
 • GOG: các đợt tặng và những trò chơi luôn không tốn tiền
 • IndieGala: các trò chơi được tặng tại đây
 • Prime Gaming: các trò chơi đi kèm gói thành viên Amazon Prime, nếu bạn có
+• itch.io: trò chơi trả phí được giảm 100%, nếu nhà phát triển cho phép bạn giữ
 
 Theo mặc định, tiện ích thêm mọi thứ không tốn tiền, và theo thời gian có thể lên tới hàng nghìn tựa. Nếu bạn chỉ muốn các đợt tặng có thời hạn, hãy chọn như vậy trong cài đặt.
 
@@ -15,6 +16,7 @@ Cách hoạt động
 • Tiện ích chạy khi trình duyệt mở, sau đó vài giờ một lần, và khi có đợt tặng mới. Sau khi cài đặt, một trang giải thích tiện ích sử dụng những gì; lượt chạy đầu tiên bắt đầu khi bạn đồng ý.
 • Các cửa hàng được xử lý cùng lúc trong tab nền. Một nút để chạy hoặc dừng tất cả.
 • Khi cần bạn đăng nhập, giải captcha hay chấp nhận thỏa thuận cấp phép, tiện ích sẽ dừng và báo cho bạn. Tiện ích không giải captcha.
+• Với Humble Bundle, tiện ích không thêm gì mà chỉ báo khi ở đó có trò chơi được tặng; bạn tự nhận. Ban đầu tính năng này tắt.
 
 An toàn và quyền riêng tư
 • Tiện ích không tiêu tiền: đơn hàng chỉ được đặt khi trang thanh toán hiện tổng là 0 hoặc cho biết món đó không tốn tiền.
@@ -30,4 +32,4 @@ Nên biết
 • Trên GOG, nhận đợt tặng nghĩa là đồng ý nhận e-mail tiếp thị từ cửa hàng và đối tác của họ. Bạn có thể tắt các đợt tặng.
 • Có sẵn bằng 44 ngôn ngữ.
 
-Đây là dự án độc lập. Dự án không liên kết với và không được Epic Games, Valve, GOG, IndieGala hay Amazon bảo trợ. Điều khoản sử dụng của các cửa hàng có thể không cho phép nhận tự động; bạn tự chịu rủi ro khi dùng tiện ích.
+Đây là dự án độc lập. Dự án không liên kết với và không được Epic Games, Valve, GOG, IndieGala, Amazon, itch.io hay Humble Bundle bảo trợ. Điều khoản sử dụng của các cửa hàng có thể không cho phép nhận tự động; bạn tự chịu rủi ro khi dùng tiện ích.

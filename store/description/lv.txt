@@ -1,4 +1,4 @@
-Free Games Unlocker automātiski papildina jūsu bibliotēku ar to, ko Epic Games Store, Fab, Steam, GOG, IndieGala un Prime Gaming dala bez maksas. Vairs nav katru nedēļu jāpārbauda seši veikali un jāizklikšķina katrs piedāvājums.
+Free Games Unlocker automātiski papildina jūsu bibliotēku ar to, ko Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming un itch.io dala bez maksas. Vairs nav katru nedēļu jāpārbauda septiņi veikali un jāizklikšķina katrs piedāvājums.
 
 Ko tas pievieno
 • Epic Games Store: nedēļas un dienas dāvanu spēles, pastāvīgi neko nemaksājošas spēles un DLC
@@ -7,6 +7,7 @@ Ko tas pievieno
 • GOG: dāvināšanas un spēles, kas nekad neko nemaksā
 • IndieGala: tās dāvinātās spēles
 • Prime Gaming: Amazon Prime abonementā iekļautās spēles, ja jums tāds ir
+• itch.io: maksas spēles ar 100 % atlaidi, ja izstrādātājs ļauj tās paturēt
 
 Pēc noklusējuma tiek pievienots viss, kas neko nemaksā, un laika gaitā tie var būt tūkstošiem nosaukumu. Ja vēlaties tikai ierobežota laika dāvināšanas, izvēlieties to iestatījumos.
 
@@ -15,6 +16,7 @@ Kā tas darbojas
 • Tas darbojas, kad atveras pārlūks, pēc tam ik pēc dažām stundām un kad sākas jauna dāvināšana. Pēc instalēšanas lapa paskaidro, ko paplašinājums izmanto; pirmā pārbaude sākas, kad piekrītat.
 • Veikali tiek apstrādāti vienlaikus fona cilnēs. Viena poga visu palaiž vai aptur.
 • Kad jūs vajag pierakstīšanai, captcha vai licences līgumam, tas apstājas un paziņo. Captcha uzdevumus tas nerisina.
+• No Humble Bundle tas neko nepievieno, tikai paziņo, kad tur dāvina kādu spēli; saņemšana paliek jūsu ziņā. Sākumā tas ir izslēgts.
 
 Drošība un privātums
 • Tas netērē naudu: pasūtījumu veic tikai tad, kad norēķinu summa ir 0 vai norādīts, ka prece neko nemaksā.
@@ -30,4 +32,4 @@ Noderīgi zināt
 • Veikalā GOG, saņemot dāvināto spēli, jūs piekrītat veikala un tā partneru mārketinga e-pastiem. Dāvināšanas var izslēgt.
 • Pieejams 44 valodās.
 
-Šis ir neatkarīgs projekts. Tas nav saistīts ar Epic Games, Valve, GOG, IndieGala vai Amazon, un tie to nav apstiprinājuši. Veikalu lietošanas noteikumi var neatļaut automātisku saņemšanu; paplašinājumu lietojat uz savu atbildību.
+Šis ir neatkarīgs projekts. Tas nav saistīts ar Epic Games, Valve, GOG, IndieGala, Amazon, itch.io vai Humble Bundle, un tie to nav apstiprinājuši. Veikalu lietošanas noteikumi var neatļaut automātisku saņemšanu; paplašinājumu lietojat uz savu atbildību.

@@ -1,4 +1,4 @@
-Free Games Unlocker otomatis mengisi koleksi Anda dengan apa yang dibagikan Epic Games Store, Fab, Steam, GOG, IndieGala, dan Prime Gaming. Tak perlu lagi mengecek enam toko tiap minggu dan mengeklik setiap penawaran.
+Free Games Unlocker otomatis mengisi koleksi Anda dengan apa yang dibagikan Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming, dan itch.io. Tak perlu lagi mengecek tujuh toko tiap minggu dan mengeklik setiap penawaran.
 
 Apa yang ditambahkan
 • Epic Games Store: game gratis mingguan dan harian, judul serta DLC yang gratis permanen
@@ -7,6 +7,7 @@ Apa yang ditambahkan
 • GOG: giveaway dan game yang selalu tanpa biaya
 • IndieGala: game yang dibagikannya
 • Prime Gaming: game yang disertakan dalam keanggotaan Amazon Prime, jika Anda punya
+• itch.io: game berbayar dengan diskon 100%, jika pengembangnya mengizinkan Anda menyimpannya
 
 Secara bawaan, semua yang tidak berbiaya ditambahkan, dan lama-lama bisa mencapai ribuan judul. Jika Anda hanya ingin giveaway waktu terbatas, pilih itu di pengaturan.
 
@@ -15,6 +16,7 @@ Cara kerjanya
 • Berjalan saat peramban dibuka, lalu setiap beberapa jam, dan saat giveaway baru dimulai. Setelah pemasangan, sebuah halaman menjelaskan apa yang digunakan ekstensi; proses pertama dimulai setelah Anda setuju.
 • Semua toko ditangani bersamaan di tab latar belakang. Satu tombol memulai atau menghentikan semuanya.
 • Saat Anda diperlukan untuk masuk, captcha, atau perjanjian lisensi, ekstensi berhenti dan memberi tahu Anda. Ekstensi tidak memecahkan captcha.
+• Dari Humble Bundle tidak ada yang ditambahkan; ekstensi hanya memberi tahu saat ada game yang dibagikan di sana, lalu Anda mengklaimnya sendiri. Awalnya ini mati.
 
 Keamanan dan privasi
 • Tidak mengeluarkan uang: pesanan hanya dibuat jika checkout menampilkan total 0 atau menyatakan item tersebut tanpa biaya.
@@ -30,4 +32,4 @@ Perlu diketahui
 • Di GOG, mengklaim giveaway berarti menyetujui e-mail pemasaran dari toko dan mitranya. Anda bisa menonaktifkan giveaway.
 • Tersedia dalam 44 bahasa.
 
-Ini adalah proyek independen. Tidak berafiliasi dengan atau didukung oleh Epic Games, Valve, GOG, IndieGala, atau Amazon. Ketentuan penggunaan toko mungkin tidak mengizinkan klaim otomatis; risiko penggunaan ekstensi ada pada Anda.
+Ini adalah proyek independen. Tidak berafiliasi dengan atau didukung oleh Epic Games, Valve, GOG, IndieGala, Amazon, itch.io, atau Humble Bundle. Ketentuan penggunaan toko mungkin tidak mengizinkan klaim otomatis; risiko penggunaan ekstensi ada pada Anda.

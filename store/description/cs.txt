@@ -1,4 +1,4 @@
-Free Games Unlocker sám plní vaši knihovnu tím, co rozdávají Epic Games Store, Fab, Steam, GOG, IndieGala a Prime Gaming. Už nemusíte každý týden obcházet šest obchodů a proklikávat jednu nabídku po druhé.
+Free Games Unlocker sám plní vaši knihovnu tím, co rozdávají Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming a itch.io. Už nemusíte každý týden obcházet sedm obchodů a proklikávat jednu nabídku po druhé.
 
 Co přidává
 • Epic Games Store: týdenní a denní hry zdarma, trvale bezplatné tituly a DLC
@@ -7,6 +7,7 @@ Co přidává
 • GOG: rozdávání a hry, které nikdy nic nestojí
 • IndieGala: hry, které rozdává
 • Prime Gaming: hry v ceně členství Amazon Prime, pokud ho máte
+• itch.io: placené hry se slevou 100 %, které vám vývojář dovolí si nechat
 
 Ve výchozím nastavení přidává vše, co nic nestojí, a to může časem narůst na tisíce titulů. Chcete-li jen časově omezená rozdávání, zvolte to v nastavení.
 
@@ -15,6 +16,7 @@ Jak funguje
 • Spouští se po otevření prohlížeče, pak každých několik hodin a když začne nové rozdávání. Po instalaci stránka vysvětlí, co rozšíření používá; první kontrola začne, až dáte souhlas.
 • Obchody se zpracovávají současně na kartách na pozadí. Jedno tlačítko vše spustí nebo zastaví.
 • Když vás potřebuje kvůli přihlášení, captcha nebo licenční smlouvě, zastaví se a upozorní vás. Captcha neřeší.
+• Z Humble Bundle nic nepřidává, jen vám řekne, když se tam rozdává hra; získáte si ji sami. Zpočátku je to vypnuté.
 
 Bezpečnost a soukromí
 • Neutrácí peníze: objednávku zadá jen tehdy, když pokladna ukazuje celkovou částku 0 nebo uvádí, že položka nic nestojí.
@@ -30,4 +32,4 @@ Dobré vědět
 • Na GOG znamená získání rozdávané hry souhlas s marketingovými e-maily od obchodu a jeho partnerů. Rozdávání můžete vypnout.
 • K dispozici ve 44 jazycích.
 
-Jde o nezávislý projekt. Není spojen se společnostmi Epic Games, Valve, GOG, IndieGala ani Amazon a nemá jejich podporu. Podmínky obchodů nemusí automatické získávání povolovat; rozšíření používáte na vlastní riziko.
+Jde o nezávislý projekt. Není spojen se společnostmi Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ani Humble Bundle a nemá jejich podporu. Podmínky obchodů nemusí automatické získávání povolovat; rozšíření používáte na vlastní riziko.

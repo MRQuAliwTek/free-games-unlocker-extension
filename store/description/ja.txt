@@ -1,4 +1,4 @@
-Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Prime Gaming が無料で配布しているものを自動でライブラリに追加します。毎週 6 つのストアを確認して、ひとつずつ受け取る必要はもうありません。
+Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Prime Gaming・itch.io が無料で配布しているものを自動でライブラリに追加します。毎週 7 つのストアを確認して、ひとつずつ受け取る必要はもうありません。
 
 追加されるもの
 • Epic Games Store: 毎週・毎日の無料ゲーム、常に無料のタイトルと DLC
@@ -7,6 +7,7 @@ Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Pri
 • GOG: 期間限定の配布と、いつでも費用がかからないゲーム
 • IndieGala: 配布されているゲーム
 • Prime Gaming: Amazon Prime 会員特典に含まれるゲーム (会員の場合)
+• itch.io: 100% 割引になっている有料ゲーム (開発者がライブラリへの追加を認めている場合)
 
 初期設定ではこれらをすべて追加するため、時間とともに数千タイトルになることもあります。期間限定の配布だけが欲しい場合は、設定で選べます。
 
@@ -15,6 +16,7 @@ Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Pri
 • ブラウザーを開いたとき、その後は数時間ごと、そして新しい配布が始まったときに実行されます。インストール後に開くページで、何を使うかを説明します。同意すると最初の実行が始まります。
 • 各ストアはバックグラウンドのタブで同時に処理されます。ボタンひとつで、すべてを開始・停止できます。
 • ログイン、CAPTCHA、使用許諾への同意が必要になると、停止して通知します。CAPTCHA は解きません。
+• Humble Bundle からは何も追加しません。ゲームが配布されているときにお知らせするだけで、受け取りはご自身で行います。最初はオフです。
 
 安全とプライバシー
 • お金は使いません。購入手続きのページに合計 0 と表示されている場合か、費用がかからないと書かれている場合にだけ注文します。
@@ -30,4 +32,4 @@ Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Pri
 • GOG では、配布を受け取るとストアとそのパートナーからのマーケティングメールに同意することになります。配布はオフにできます。
 • 44 の言語に対応しています。
 
-これは独立したプロジェクトです。Epic Games、Valve、GOG、IndieGala、Amazon とは提携しておらず、各社の承認も受けていません。ストアの利用規約で自動取得が認められていない場合があります。ご利用は自己責任でお願いします。
+これは独立したプロジェクトです。Epic Games、Valve、GOG、IndieGala、Amazon、itch.io、Humble Bundle とは提携しておらず、各社の承認も受けていません。ストアの利用規約で自動取得が認められていない場合があります。ご利用は自己責任でお願いします。

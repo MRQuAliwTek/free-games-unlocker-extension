@@ -1,4 +1,4 @@
-Free Games Unlocker îți umple automat biblioteca cu ce oferă Epic Games Store, Fab, Steam, GOG, IndieGala și Prime Gaming. Nu mai trebuie să verifici șase magazine în fiecare săptămână și să dai clic prin fiecare ofertă.
+Free Games Unlocker îți umple automat biblioteca cu ce oferă Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming și itch.io. Nu mai trebuie să verifici șapte magazine în fiecare săptămână și să dai clic prin fiecare ofertă.
 
 Ce adaugă
 • Epic Games Store: jocurile gratuite săptămânale și zilnice, titluri permanent gratuite și DLC-uri
@@ -7,6 +7,7 @@ Ce adaugă
 • GOG: giveaway-uri și jocurile care nu costă niciodată nimic
 • IndieGala: jocurile pe care le dăruiește
 • Prime Gaming: jocurile incluse în abonamentul Amazon Prime, dacă ai unul
+• itch.io: jocuri plătite cu o reducere de 100%, pe care dezvoltatorul te lasă să le păstrezi
 
 În mod implicit adaugă tot ce nu costă nimic, iar în timp se pot aduna mii de titluri. Dacă vrei doar giveaway-urile pe timp limitat, alege asta în setări.
 
@@ -15,6 +16,7 @@ Cum funcționează
 • Rulează când se deschide browserul, apoi la fiecare câteva ore și când începe un giveaway nou. După instalare, o pagină explică ce folosește extensia; prima rulare începe după ce îți dai acordul.
 • Magazinele sunt parcurse în același timp, în file din fundal. Un singur buton pornește sau oprește totul.
 • Când are nevoie de tine pentru conectare, captcha sau un acord de licență, se oprește și te anunță. Nu rezolvă captcha.
+• De pe Humble Bundle nu adaugă nimic: doar îți spune când se dăruiește acolo un joc, iar tu îl revendici. La început e oprit.
 
 Siguranță și confidențialitate
 • Nu cheltuiește bani: o comandă se plasează doar când pagina de comandă arată un total de 0 sau spune că articolul nu costă nimic.
@@ -30,4 +32,4 @@ Bine de știut
 • Pe GOG, revendicarea unui giveaway înseamnă că accepți să primești e-mailuri de marketing de la magazin și partenerii săi. Poți dezactiva giveaway-urile.
 • Disponibil în 44 de limbi.
 
-Acesta este un proiect independent. Nu este afiliat și nici aprobat de Epic Games, Valve, GOG, IndieGala sau Amazon. Termenii de utilizare ai magazinelor pot să nu permită revendicarea automată; folosești extensia pe propriul risc.
+Acesta este un proiect independent. Nu este afiliat și nici aprobat de Epic Games, Valve, GOG, IndieGala, Amazon, itch.io sau Humble Bundle. Termenii de utilizare ai magazinelor pot să nu permită revendicarea automată; folosești extensia pe propriul risc.

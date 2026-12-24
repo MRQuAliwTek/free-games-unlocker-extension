@@ -1,4 +1,4 @@
-Free Games Unlocker automatycznie zapełnia twoją bibliotekę tym, co rozdają Epic Games Store, Fab, Steam, GOG, IndieGala i Prime Gaming. Nie musisz już co tydzień sprawdzać sześciu sklepów i klikać każdej oferty.
+Free Games Unlocker automatycznie zapełnia twoją bibliotekę tym, co rozdają Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming i itch.io. Nie musisz już co tydzień sprawdzać siedmiu sklepów i klikać każdej oferty.
 
 Co jest dodawane
 • Epic Games Store: cotygodniowe i codzienne darmowe gry oraz gry i DLC darmowe na stałe
@@ -7,6 +7,7 @@ Co jest dodawane
 • GOG: rozdania i gry, które zawsze nic nie kosztują
 • IndieGala: gry, które tam są rozdawane
 • Prime Gaming: gry dołączone do członkostwa Amazon Prime, jeśli je masz
+• itch.io: płatne gry z rabatem 100%, które twórca pozwala zatrzymać
 
 Domyślnie dodawane jest wszystko, co nic nie kosztuje. Z czasem mogą to być tysiące pozycji. Jeśli chcesz tylko czasowych rozdań, wybierz to w ustawieniach.
 
@@ -15,6 +16,7 @@ Jak to działa
 • Uruchamia się po otwarciu przeglądarki, potem co kilka godzin i gdy zaczyna się nowe rozdanie. Po instalacji otwiera się strona z informacją, z czego korzysta rozszerzenie; pierwsze uruchomienie następuje po wyrażeniu zgody.
 • Sklepy są obsługiwane jednocześnie w kartach w tle. Jeden przycisk uruchamia lub zatrzymuje wszystko.
 • Gdy potrzebne jest logowanie, captcha lub akceptacja umowy licencyjnej, zatrzymuje się i powiadamia cię. Nie rozwiązuje captchy.
+• Z Humble Bundle niczego nie dodaje, tylko daje znać, gdy jakaś gra jest tam rozdawana; odbierasz ją samodzielnie. Na początku jest to wyłączone.
 
 Bezpieczeństwo i prywatność
 • Nie wydaje pieniędzy: składa zamówienie tylko wtedy, gdy kasa pokazuje sumę 0 lub informuje, że produkt nic nie kosztuje.
@@ -30,4 +32,4 @@ Warto wiedzieć
 • W GOG odebranie rozdania oznacza zgodę na e-maile marketingowe od sklepu i jego partnerów. Rozdania możesz wyłączyć.
 • Dostępne w 44 językach.
 
-To niezależny projekt. Nie jest powiązany z Epic Games, Valve, GOG, IndieGala ani Amazon i nie ma ich poparcia. Regulaminy sklepów mogą nie zezwalać na automatyczne odbieranie; korzystasz z rozszerzenia na własne ryzyko.
+To niezależny projekt. Nie jest powiązany z Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ani Humble Bundle i nie ma ich poparcia. Regulaminy sklepów mogą nie zezwalać na automatyczne odbieranie; korzystasz z rozszerzenia na własne ryzyko.

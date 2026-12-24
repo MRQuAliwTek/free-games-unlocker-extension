@@ -1,4 +1,4 @@
-Free Games Unlocker füllt deine Bibliothek automatisch mit dem, was Epic Games Store, Fab, Steam, GOG, IndieGala und Prime Gaming verschenken. Du musst nicht mehr jede Woche sechs Stores durchsehen und jedes Angebot einzeln anklicken.
+Free Games Unlocker füllt deine Bibliothek automatisch mit dem, was Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming und itch.io verschenken. Du musst nicht mehr jede Woche sieben Stores durchsehen und jedes Angebot einzeln anklicken.
 
 Was hinzugefügt wird
 • Epic Games Store: die wöchentlichen und täglichen Gratisspiele, dauerhaft kostenlose Titel und DLCs
@@ -7,6 +7,7 @@ Was hinzugefügt wird
 • GOG: Aktionen und die Spiele, die immer nichts kosten
 • IndieGala: die Spiele, die dort verschenkt werden
 • Prime Gaming: die Spiele, die in einer Amazon-Prime-Mitgliedschaft enthalten sind, wenn du eine hast
+• itch.io: kostenpflichtige Spiele mit 100 % Rabatt, wenn der Entwickler das Behalten erlaubt
 
 Standardmäßig wird alles hinzugefügt, was nichts kostet. Mit der Zeit können das Tausende Titel werden. Wenn du nur die zeitlich begrenzten Aktionen willst, wähle das in den Einstellungen.
 
@@ -15,6 +16,7 @@ So funktioniert es
 • Sie läuft, wenn der Browser geöffnet wird, danach alle paar Stunden und wenn eine neue Aktion beginnt. Nach der Installation erklärt eine Seite, was die Erweiterung verwendet; der erste Lauf startet, wenn du zustimmst.
 • Die Stores werden gleichzeitig in Hintergrund-Tabs abgearbeitet. Eine Schaltfläche startet oder stoppt alles.
 • Wenn die Erweiterung dich für eine Anmeldung, ein Captcha oder eine Lizenzvereinbarung braucht, hält sie an und benachrichtigt dich. Captchas löst sie nicht.
+• Bei Humble Bundle holt sie nichts, sondern sagt dir nur, wenn dort ein Spiel verschenkt wird; holen musst du es selbst. Das ist anfangs ausgeschaltet.
 
 Sicherheit und Datenschutz
 • Die Erweiterung gibt kein Geld aus: Bestellt wird nur, wenn die Kasse eine Summe von 0 anzeigt oder angibt, dass der Artikel nichts kostet.
@@ -30,4 +32,4 @@ Gut zu wissen
 • Wer bei GOG eine Aktion abholt, stimmt damit Marketing-E-Mails des Stores und seiner Partner zu. Du kannst die Aktionen abschalten.
 • Verfügbar in 44 Sprachen.
 
-Dies ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Epic Games, Valve, GOG, IndieGala oder Amazon und wird von ihnen nicht unterstützt. Die Nutzungsbedingungen der Stores erlauben automatisches Abholen möglicherweise nicht; du nutzt die Erweiterung auf eigenes Risiko.
+Dies ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Epic Games, Valve, GOG, IndieGala, Amazon, itch.io oder Humble Bundle und wird von ihnen nicht unterstützt. Die Nutzungsbedingungen der Stores erlauben automatisches Abholen möglicherweise nicht; du nutzt die Erweiterung auf eigenes Risiko.

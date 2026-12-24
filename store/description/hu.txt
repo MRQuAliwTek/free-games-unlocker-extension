@@ -1,4 +1,4 @@
-A Free Games Unlocker automatikusan megtölti a könyvtáradat azzal, amit az Epic Games Store, a Fab, a Steam, a GOG, az IndieGala és a Prime Gaming ingyen ad. Nem kell többé hetente hat áruházat végignézni és minden ajánlaton átkattintani magad.
+A Free Games Unlocker automatikusan megtölti a könyvtáradat azzal, amit az Epic Games Store, a Fab, a Steam, a GOG, az IndieGala, a Prime Gaming és az itch.io ingyen ad. Nem kell többé hetente hét áruházat végignézni és minden ajánlaton átkattintani magad.
 
 Mit ad hozzá
 • Epic Games Store: a heti és napi ajándékjátékok, az állandóan díjmentes címek és DLC-k
@@ -7,6 +7,7 @@ Mit ad hozzá
 • GOG: ajándékakciók és a soha semmibe nem kerülő játékok
 • IndieGala: az általa ajándékba adott játékok
 • Prime Gaming: az Amazon Prime-tagsággal járó játékok, ha van ilyened
+• itch.io: fizetős játékok 100% kedvezménnyel, ha a fejlesztő engedi megtartani őket
 
 Alapból mindent hozzáad, ami nem kerül semmibe, és ez idővel több ezer cím is lehet. Ha csak az időkorlátos akciókat szeretnéd, ezt választhatod a beállításokban.
 
@@ -15,6 +16,7 @@ Hogyan működik
 • A böngésző megnyitásakor fut, utána néhány óránként, és amikor új ajándékakció indul. Telepítés után egy oldal elmagyarázza, mit használ a bővítmény; az első futás akkor kezdődik, amikor elfogadod.
 • Az áruházakat egyszerre, háttérlapokon kezeli. Egyetlen gomb indít vagy állít le mindent.
 • Ha bejelentkezés, captcha vagy licencszerződés miatt szükség van rád, megáll és értesít. Captchát nem old meg.
+• A Humble Bundle kínálatából semmit sem ad hozzá, csak szól, ha ott ajándékba adnak egy játékot; beváltani neked kell. Ez kezdetben ki van kapcsolva.
 
 Biztonság és adatvédelem
 • Nem költ pénzt: csak akkor ad le rendelést, ha a pénztár 0 végösszeget mutat, vagy azt írja, hogy a tétel nem kerül semmibe.
@@ -30,4 +32,4 @@ Jó tudni
 • A GOG áruházban egy ajándékakció beváltása azzal jár, hogy hozzájárulsz az áruház és partnerei marketing e-mailjeihez. Az akciók kikapcsolhatók.
 • 44 nyelven érhető el.
 
-Ez egy független projekt. Nem áll kapcsolatban az Epic Games, a Valve, a GOG, az IndieGala vagy az Amazon céggel, és egyikük sem hagyta jóvá. Az áruházak felhasználási feltételei talán nem engedik az automatikus beváltást; a bővítményt saját felelősségedre használod.
+Ez egy független projekt. Nem áll kapcsolatban az Epic Games, a Valve, a GOG, az IndieGala, az Amazon, az itch.io vagy a Humble Bundle céggel, és egyikük sem hagyta jóvá. Az áruházak felhasználási feltételei talán nem engedik az automatikus beváltást; a bővítményt saját felelősségedre használod.

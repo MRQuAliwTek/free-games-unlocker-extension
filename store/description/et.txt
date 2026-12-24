@@ -1,4 +1,4 @@
-Free Games Unlocker täidab sinu kogu automaatselt sellega, mida Epic Games Store, Fab, Steam, GOG, IndieGala ja Prime Gaming tasuta jagavad. Enam pole vaja igal nädalal kuut poodi läbi käia ja iga pakkumist eraldi klõpsida.
+Free Games Unlocker täidab sinu kogu automaatselt sellega, mida Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming ja itch.io tasuta jagavad. Enam pole vaja igal nädalal seitset poodi läbi käia ja iga pakkumist eraldi klõpsida.
 
 Mida see lisab
 • Epic Games Store: iganädalased ja igapäevased kingitavad mängud, alati hinnata mängud ja DLC-d
@@ -7,6 +7,7 @@ Mida see lisab
 • GOG: jagamised ja mängud, mis ei maksa kunagi midagi
 • IndieGala: mängud, mida ta ära annab
 • Prime Gaming: Amazon Prime'i liikmesuse hinnas olevad mängud, kui sul see on
+• itch.io: 100% allahindlusega tasulised mängud, mille arendaja lubab endale jätta
 
 Vaikimisi lisab see kõik, mis ei maksa midagi, ja aja jooksul võib neid koguneda tuhandeid. Kui tahad ainult piiratud aja jagamisi, vali see seadetes.
 
@@ -15,6 +16,7 @@ Kuidas see töötab
 • Ta käivitub brauseri avamisel, seejärel iga paari tunni järel ja siis, kui algab uus jagamine. Pärast paigaldamist selgitab leht, mida laiendus kasutab; esimene kontroll algab, kui nõustud.
 • Poed käiakse läbi samal ajal taustakaartidel. Üks nupp käivitab või peatab kõik.
 • Kui sind on vaja sisselogimiseks, captcha või litsentsilepingu jaoks, ta peatub ja annab märku. Captchasid ta ei lahenda.
+• Humble Bundle'ist ta midagi ei lisa, vaid annab ainult teada, kui seal mõni mäng ära antakse; vastu võtad selle ise. Alguses on see väljas.
 
 Turvalisus ja privaatsus
 • Ta ei kuluta raha: tellimus esitatakse ainult siis, kui kassa näitab kogusummaks 0 või ütleb, et toode ei maksa midagi.
@@ -30,4 +32,4 @@ Hea teada
 • GOG-is tähendab jagamise vastuvõtmine, et nõustud poe ja tema partnerite turunduskirjadega. Jagamised saab välja lülitada.
 • Saadaval 44 keeles.
 
-See on sõltumatu projekt. See pole seotud ettevõtetega Epic Games, Valve, GOG, IndieGala ega Amazon ning need pole seda heaks kiitnud. Poodide kasutustingimused ei pruugi automaatset vastuvõtmist lubada; kasutad laiendust omal vastutusel.
+See on sõltumatu projekt. See pole seotud ettevõtetega Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ega Humble Bundle ning need pole seda heaks kiitnud. Poodide kasutustingimused ei pruugi automaatset vastuvõtmist lubada; kasutad laiendust omal vastutusel.

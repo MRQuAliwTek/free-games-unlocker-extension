@@ -28,7 +28,8 @@ test('every UI language has its own store name and description', () => {
   }
 });
 
-const STORES = ['Epic Games Store', 'Fab', 'Steam', 'GOG', 'IndieGala', 'Prime Gaming'];
+// The stores the extension adds games from. Humble Bundle is only watched, so the short text leaves it out.
+const STORES = ['Epic Games', 'Fab', 'Steam', 'GOG', 'IndieGala', 'Prime Gaming', 'itch.io'];
 
 test('store texts keep the brand, name every store and fit the limits', () => {
   for (const folder of folders) {
@@ -68,7 +69,7 @@ test('the long store description exists in every language and follows the store 
     assert.ok(text.length >= 250 && text.length <= 10000, `${folder}: ${text.length} characters`);
     assert.doesNotMatch(text, /chrom|firefox|safari|brave|\bedge\b|\bopera\b/i, folder);
     // Chrome: a keyword repeated more than 5 times counts as keyword spam.
-    for (const name of ['Free Games', 'Epic Games', ...STORES.slice(1)]) {
+    for (const name of ['Free Games', ...STORES, 'Humble Bundle']) {
       const count = text.split(name).length - 1;
       assert.ok(count >= 1 && count <= 5, `${folder}: "${name}" ${count} times`);
     }

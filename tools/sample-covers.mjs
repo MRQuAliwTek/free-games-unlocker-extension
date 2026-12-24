@@ -172,6 +172,25 @@ export const COVERS = {
     <path fill="#eafff8" d="M126 74l5 2-5 2-2 5-2-5-5-2 5-2 2-5zM200 62l4 2-4 2-1.500 4-1.500-4-4-2 4-2 1.500-4zM104 104l3 1-3 1-1 3-1-3-3-1 3-1 1-3zM206 112l3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/>`,
   ),
 
+  // A teapot that flies through the night.
+  kettle: cover(
+    fade('sky', '#141247', '#7a3f9e') + fade('tail', '#fff3c9', '#ff9fd000', 'x1="1" x2="0"') + fade('pot', '#ffb36b', '#e2456f') + fade('cup', '#ffffff', '#cfd6f5'),
+    `<rect width="320" height="180" fill="url(#sky)"/>${stars(53, 85, 170)}
+    <circle cx="293" cy="29" r="16" fill="#ffe9b8"/><path fill="#f0c98a" d="M286 20a3.500 3.500 0 1 0 .1 0zM298 28a4.500 4.500 0 1 0 .1 0zM288 35a2.500 2.500 0 1 0 .1 0z"/>
+    <path fill="#2b1f66" d="M0 180v-26c40-18 86-22 130-12s120 14 190-10v48z"/><path fill="#1c1450" d="M0 180v-10c60-16 110-12 160-6s110 2 160-10v26z"/>
+    <path fill="url(#tail)" opacity=".9" d="M188 56C136 30 70 26 0 2v66c60 22 118 62 182 62z"/><path fill="url(#tail)" d="M188 74C140 58 80 54 22 38v14c58 18 108 48 162 56z"/>
+    <g transform="translate(26 128)"><ellipse cx="28" cy="36" rx="38" ry="6" fill="#aab4e6"/><path fill="none" stroke="#cfd6f5" stroke-width="6" d="M54 8c14-3 16 15-3 16"/><path fill="url(#cup)" d="M2 0h52c0 24-9 34-26 34S2 24 2 0z"/><path fill="#ff9fb8" d="M4 13c14 5 34 5 48 0l-1 6c-13 5-33 5-46 0z"/><ellipse cx="28" cy="0" rx="26" ry="5.500" fill="#fff"/><ellipse cx="28" cy=".5" rx="22" ry="3.800" fill="#8a4a2f"/></g>
+    <g transform="translate(-20 5) rotate(-13 214 92)"><path fill="none" stroke="#b83163" stroke-width="10" stroke-linecap="round" d="M176 76c-30-10-38 14-26 30 7 10 18 12 30 8"/>
+    <path fill="#e2456f" d="M250 108c20-4 24-22 26-40l18-5c-1 32-14 58-40 62z"/><path fill="#b83163" d="M274 64l22-6 2 7-23 6z"/>
+    <ellipse cx="212" cy="96" rx="48" ry="38" fill="url(#pot)"/><path fill="#a92a5c" opacity=".45" d="M258 86c10 44-48 60-80 34 34 8 66-4 80-34z"/>
+    <path fill="#fff3c9" d="M167 84c26 9 64 9 90 0l2 9c-28 10-66 10-94 0z"/><path fill="#4fbfff" d="M180 86a3 3 0 1 0 .1 0zM196 88.500a3 3 0 1 0 .1 0zM212 89a3 3 0 1 0 .1 0zM228 88.500a3 3 0 1 0 .1 0zM244 86a3 3 0 1 0 .1 0z"/>
+    <path fill="#ffd66b" d="M182 64c4-14 56-14 60 0-18 5-42 5-60 0z"/><circle cx="212" cy="48" r="6" fill="#e2456f"/>
+    <circle cx="212" cy="113" r="11" fill="#fff3c9"/><circle cx="212" cy="113" r="8" fill="#2b2160"/><path fill="#ffe2c4" d="M206 116a6 6 0 0 1 12 0 8 8 0 0 1-12 0z"/><path fill="#fff" opacity=".7" d="M207 109a7 7 0 0 1 6-3l-5 7z"/>
+    <path fill="#b83163" d="M190 130h12l-3 8h-8zM222 130h12l-2 8h-8z"/><path fill="#fff" opacity=".45" d="M176 78c6-8 14-12 22-13-8 5-14 10-17 17z"/></g>
+    <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" d="M263 42c-7-5-1-10-6-17M272 38c-5-6 3-9 0-15"/>
+    <path fill="#fff4d6" d="M122 34l6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500 2.500-6zM262 146l4 2-4 2-1.500 4-1.500-4-4-2 4-2 1.500-4zM62 96l4 2-4 2-1.500 4-1.500-4-4-2 4-2 1.500-4z"/>`,
+  ),
+
   // A burning pier at night.
   emberwharf: cover(
     fade('sky', '#2a0f1f', '#c33a22') + fade('sea', '#7a2419', '#1c0a14') + fade('fire', '#fff0a6', '#ff7a1f'),

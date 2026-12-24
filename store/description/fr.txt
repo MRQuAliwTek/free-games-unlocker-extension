@@ -1,4 +1,4 @@
-Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’Epic Games Store, Fab, Steam, GOG, IndieGala et Prime Gaming offrent. Plus besoin de parcourir six boutiques chaque semaine ni de cliquer sur chaque offre.
+Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming et itch.io offrent. Plus besoin de parcourir sept boutiques chaque semaine ni de cliquer sur chaque offre.
 
 Ce qui est ajouté
 • Epic Games Store : les jeux gratuits de la semaine et du jour, ainsi que les titres et DLC gratuits en permanence
@@ -7,6 +7,7 @@ Ce qui est ajouté
 • GOG : les offres à durée limitée et les jeux qui ne coûtent jamais rien
 • IndieGala : les jeux que la boutique offre
 • Prime Gaming : les jeux inclus dans un abonnement Amazon Prime, si vous en avez un
+• itch.io : les jeux payants remisés à 100 % que le développeur permet de garder
 
 Par défaut, tout ce qui ne coûte rien est ajouté, ce qui peut représenter des milliers de titres avec le temps. Si vous ne voulez que les offres à durée limitée, choisissez cette option dans les paramètres.
 
@@ -15,6 +16,7 @@ Fonctionnement
 • Elle s’exécute à l’ouverture du navigateur, puis à intervalles de quelques heures, et quand une nouvelle offre commence. Après l’installation, une page explique ce que l’extension utilise ; la première exécution démarre quand vous donnez votre accord.
 • Les boutiques sont traitées en même temps dans des onglets en arrière-plan. Un seul bouton lance ou arrête tout.
 • Lorsqu’elle a besoin de vous pour une connexion, un captcha ou un contrat de licence, elle s’arrête et vous prévient. Elle ne résout pas les captchas.
+• Elle n’ajoute rien depuis Humble Bundle : elle vous prévient seulement quand un jeu y est offert, et vous le récupérez vous-même. C’est désactivé au départ.
 
 Sécurité et confidentialité
 • L’extension ne dépense pas d’argent : une commande n’est passée que si la caisse affiche un total de 0 ou indique que l’article ne coûte rien.
@@ -30,4 +32,4 @@ Bon à savoir
 • Sur GOG, récupérer une offre signifie accepter les e-mails publicitaires de la boutique et de ses partenaires. Vous pouvez désactiver les offres.
 • Disponible en 44 langues.
 
-Ce projet est indépendant. Il n’est ni affilié à Epic Games, Valve, GOG, IndieGala ou Amazon, ni approuvé par ces sociétés. Les conditions d’utilisation des boutiques peuvent ne pas autoriser la récupération automatique ; vous utilisez l’extension à vos propres risques.
+Ce projet est indépendant. Il n’est ni affilié à Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ou Humble Bundle, ni approuvé par ces sociétés. Les conditions d’utilisation des boutiques peuvent ne pas autoriser la récupération automatique ; vous utilisez l’extension à vos propres risques.

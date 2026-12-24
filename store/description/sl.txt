@@ -1,4 +1,4 @@
-Free Games Unlocker sam polni vašo knjižnico s tem, kar podarjajo Epic Games Store, Fab, Steam, GOG, IndieGala in Prime Gaming. Nič več tedenskega preverjanja šestih trgovin in klikanja skozi vsako ponudbo.
+Free Games Unlocker sam polni vašo knjižnico s tem, kar podarjajo Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming in itch.io. Nič več tedenskega preverjanja sedmih trgovin in klikanja skozi vsako ponudbo.
 
 Kaj dodaja
 • Epic Games Store: tedenske in dnevne brezplačne igre, trajno brezplačne naslove in DLC
@@ -7,6 +7,7 @@ Kaj dodaja
 • GOG: podarjanja in igre, ki vedno nič ne stanejo
 • IndieGala: igre, ki jih podarja
 • Prime Gaming: igre, vključene v članstvo Amazon Prime, če ga imate
+• itch.io: plačljive igre s 100 % popustom, če jih razvijalec dovoli obdržati
 
 Privzeto doda vse, kar nič ne stane, to pa lahko sčasoma naraste na tisoče naslovov. Če želite le časovno omejena podarjanja, to izberite v nastavitvah.
 
@@ -15,6 +16,7 @@ Kako deluje
 • Zažene se ob odprtju brskalnika, nato vsakih nekaj ur in ko se začne novo podarjanje. Po namestitvi stran pojasni, kaj razširitev uporablja; prvi pregled se začne, ko soglašate.
 • Trgovine se obdelujejo hkrati na zavihkih v ozadju. En gumb vse zažene ali ustavi.
 • Ko vas potrebuje za prijavo, captcho ali licenčno pogodbo, se ustavi in vas obvesti. Captch ne rešuje.
+• Iz trgovine Humble Bundle ne doda ničesar, le sporoči vam, ko tam podarjajo igro; prevzamete jo sami. Na začetku je to izklopljeno.
 
 Varnost in zasebnost
 • Ne porablja denarja: naročilo odda le, ko blagajna kaže skupni znesek 0 ali navaja, da vsebina nič ne stane.
@@ -30,4 +32,4 @@ Dobro je vedeti
 • Na GOG prevzem podarjene igre pomeni, da se strinjate s trženjskimi e-sporočili trgovine in njenih partnerjev. Podarjanja lahko izklopite.
 • Na voljo v 44 jezikih.
 
-To je neodvisen projekt. Ni povezan s podjetji Epic Games, Valve, GOG, IndieGala ali Amazon in ga ta ne podpirajo. Pogoji uporabe trgovin morda ne dovoljujejo samodejnega prevzemanja; razširitev uporabljate na lastno odgovornost.
+To je neodvisen projekt. Ni povezan s podjetji Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ali Humble Bundle in ga ta ne podpirajo. Pogoji uporabe trgovin morda ne dovoljujejo samodejnega prevzemanja; razširitev uporabljate na lastno odgovornost.
