@@ -58,11 +58,11 @@ Rozszerzenie nie rozwiązuje captchy i nie wpisuje haseł. Zatrzymuje się, poka
 
 | Co się stało | Co zrobić |
 |---|---|
-| Sklep wymaga zalogowania | Zaloguj się. Następne uruchomienie samo podejmie pracę. |
+| Sklep wymaga zalogowania | Zaloguj się. Rozszerzenie to zauważy i samo podejmie pracę. |
 | Captcha na stronie kasy | Kliknij powiadomienie i rozwiąż ją w karcie. Zamówienie będzie tam kontynuowane; rozszerzenie czeka 10 minut. |
 | Umowa licencyjna lub okno potwierdzenia | Zaakceptuj je w karcie albo włącz automatyczną akceptację w ustawieniach (domyślnie wyłączona). |
 | PIN kontroli rodzicielskiej | Wpisz go w karcie. |
-| Sprawdzanie przeglądarki („Jeszcze chwila…”) | Rozszerzenie czeka około minuty. Jeśli strona nie przejdzie dalej, otwórz raz sklep i dokończ sprawdzanie. |
+| Sprawdzanie przeglądarki („Jeszcze chwila…”) | Rozszerzenie czeka około minuty. Jeśli strona nie przejdzie dalej, kliknij powiadomienie i dokończ sprawdzanie w karcie; potem wszystko potoczy się samo. |
 | Fab odmawia dodania (401) | Dodaj raz ręcznie dowolną darmową treść na fab.com, aby zaakceptować warunki. |
 | Gra z Prime wymaga połączonego konta | Otwórz stronę gry i połącz raz swoje konto w tamtym sklepie z kontem Amazon. Następne uruchomienie odbierze grę. |
 | Gra z Prime przychodzi z kodem | Okno rozszerzenia pokazuje kod. Kliknij **Zrealizuj**, wpisz kod w tamtym sklepie, a potem kliknij **Gotowe**. |

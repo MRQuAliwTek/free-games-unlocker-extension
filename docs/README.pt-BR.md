@@ -58,11 +58,11 @@ A extensão não resolve captchas nem digita senhas. Ela para, mostra **!** no �
 
 | O que aconteceu | O que fazer |
 |---|---|
-| Você não entrou em uma das lojas | Entre na sua conta. A próxima execução continua sozinha. |
+| Você não entrou em uma das lojas | Entre na sua conta. A extensão percebe isso e continua sozinha. |
 | Captcha em uma página de pagamento | Clique na notificação e resolva-o na aba. O pedido continua ali; a extensão espera 10 minutos. |
 | Contrato de licença ou janela de confirmação | Aceite na aba ou ative a aceitação automática nas configurações (desativada por padrão). |
 | PIN do controle parental | Digite-o na aba. |
-| Verificação do navegador (“Um momento…”) | A extensão espera cerca de um minuto. Se a página não avançar, abra a loja uma vez e conclua a verificação. |
+| Verificação do navegador (“Um momento…”) | A extensão espera cerca de um minuto. Se a página não avançar, clique na notificação e conclua a verificação na aba; depois tudo continua sozinho. |
 | A Fab recusa a adição (401) | Adicione uma vez à mão qualquer conteúdo gratuito em fab.com para aceitar os termos. |
 | Um jogo do Prime exige uma conta vinculada | Abra a página do jogo e vincule uma vez sua conta nessa loja à Amazon. A próxima execução pega o jogo. |
 | Um jogo do Prime vem com um código | A janela da extensão mostra o código. Clique em **Resgatar**, digite-o nessa loja e depois clique em **Concluído**. |

@@ -58,11 +58,11 @@ Die Erweiterung löst keine Captchas und gibt keine Passwörter ein. Sie hält a
 
 | Was ist passiert? | Was ist zu tun? |
 |---|---|
-| Du bist bei einem Store nicht angemeldet | Melde dich an. Der nächste Lauf macht von selbst weiter. |
+| Du bist bei einem Store nicht angemeldet | Melde dich an. Die Erweiterung bemerkt das und macht von selbst weiter. |
 | Captcha auf einer Kassenseite | Klicke auf die Benachrichtigung und löse es im Tab. Die Bestellung läuft dort weiter; die Erweiterung wartet 10 Minuten. |
 | Lizenzvereinbarung oder Bestätigungsfenster | Stimme im Tab zu oder schalte in den Einstellungen das automatische Annehmen ein (standardmäßig aus). |
 | Jugendschutz-PIN | Gib sie im Tab ein. |
-| Browserprüfung („Nur einen Moment…“) | Die Erweiterung wartet etwa eine Minute. Kommt die Seite nicht durch, öffne den Store einmal und schließe die Prüfung ab. |
+| Browserprüfung („Nur einen Moment…“) | Die Erweiterung wartet etwa eine Minute. Kommt die Seite nicht durch, klicke auf die Benachrichtigung und schließe die Prüfung im Tab ab; danach geht es von selbst weiter. |
 | Fab lehnt das Hinzufügen ab (401) | Füge auf fab.com einmal einen beliebigen Gratisinhalt von Hand hinzu, um die Bedingungen zu akzeptieren. |
 | Ein Prime-Spiel braucht ein verknüpftes Konto | Öffne die Seite des Spiels und verknüpfe dein Konto in diesem Store einmal mit Amazon. Der nächste Lauf holt das Spiel. |
 | Ein Prime-Spiel kommt mit einem Code | Das Fenster der Erweiterung zeigt den Code. Klicke auf **Einlösen**, gib ihn in diesem Store ein und klicke dann auf **Erledigt**. |

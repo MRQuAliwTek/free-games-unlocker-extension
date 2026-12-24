@@ -58,11 +58,11 @@ L’extension ne résout pas les captchas et ne saisit aucun mot de passe. Elle 
 
 | Ce qui se passe | Que faire |
 |---|---|
-| Vous n’êtes pas connecté à une boutique | Connectez-vous. La prochaine exécution reprend toute seule. |
+| Vous n’êtes pas connecté à une boutique | Connectez-vous. L’extension s’en aperçoit et reprend toute seule. |
 | Captcha sur une page de paiement | Cliquez sur la notification et résolvez-le dans l’onglet. La commande continue au même endroit ; l’extension attend 10 minutes. |
 | Contrat de licence ou fenêtre de confirmation | Acceptez dans l’onglet, ou activez l’acceptation automatique dans les paramètres (désactivée par défaut). |
 | Code PIN du contrôle parental | Saisissez-le dans l’onglet. |
-| Vérification du navigateur (« Un instant… ») | L’extension attend environ une minute. Si la page ne passe pas, ouvrez la boutique une fois et terminez la vérification. |
+| Vérification du navigateur (« Un instant… ») | L’extension attend environ une minute. Si la page ne passe pas, cliquez sur la notification et terminez la vérification dans l’onglet ; la suite se fait toute seule. |
 | Fab refuse l’ajout (401) | Ajoutez une fois à la main n’importe quel contenu gratuit sur fab.com pour accepter les conditions. |
 | Un jeu Prime nécessite un compte associé | Ouvrez la page du jeu et associez une fois à Amazon votre compte dans cette boutique. La prochaine exécution récupère le jeu. |
 | Un jeu Prime est fourni avec un code | La fenêtre de l’extension affiche le code. Cliquez sur **Utiliser**, saisissez-le dans cette boutique, puis cliquez sur **Terminé**. |

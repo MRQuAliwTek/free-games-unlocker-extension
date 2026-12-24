@@ -58,11 +58,11 @@ La extensión no resuelve captchas ni introduce contraseñas. Se detiene, muestr
 
 | Qué ha pasado | Qué hacer |
 |---|---|
-| No has iniciado sesión en una tienda | Inicia sesión. La siguiente ejecución continúa sola. |
+| No has iniciado sesión en una tienda | Inicia sesión. La extensión se da cuenta y continúa sola. |
 | Captcha en una página de pago | Haz clic en la notificación y resuélvelo en la pestaña. El pedido continúa ahí; la extensión espera 10 minutos. |
 | Acuerdo de licencia o ventana de confirmación | Acéptalo en la pestaña o activa la aceptación automática en la configuración (desactivada de forma predeterminada). |
 | PIN del control parental | Introdúcelo en la pestaña. |
-| Comprobación del navegador («Un momento…») | La extensión espera alrededor de un minuto. Si la página no avanza, abre la tienda una vez y completa la comprobación. |
+| Comprobación del navegador («Un momento…») | La extensión espera alrededor de un minuto. Si la página no avanza, haz clic en la notificación y completa la comprobación en la pestaña; después todo continúa solo. |
 | Fab rechaza añadir contenido (401) | Añade una vez a mano cualquier contenido gratuito en fab.com para aceptar las condiciones. |
 | Un juego de Prime necesita una cuenta vinculada | Abre la página del juego y vincula una vez con Amazon tu cuenta de esa tienda. La siguiente ejecución consigue el juego. |
 | Un juego de Prime viene con un código | La ventana de la extensión muestra el código. Pulsa **Canjear**, introdúcelo en esa tienda y después pulsa **Hecho**. |

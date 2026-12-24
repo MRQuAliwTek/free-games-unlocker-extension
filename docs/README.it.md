@@ -58,11 +58,11 @@ L’estensione non risolve i captcha e non inserisce password. Si ferma, mostra 
 
 | Che cosa è successo | Che cosa fare |
 |---|---|
-| Non hai effettuato l’accesso a uno store | Accedi. L’esecuzione successiva riprende da sola. |
+| Non hai effettuato l’accesso a uno store | Accedi. L’estensione se ne accorge e prosegue da sola. |
 | Captcha in una pagina di pagamento | Fai clic sulla notifica e risolvilo nella scheda. L’ordine prosegue lì; l’estensione aspetta 10 minuti. |
 | Contratto di licenza o finestra di conferma | Accettalo nella scheda oppure attiva l’accettazione automatica nelle impostazioni (disattivata per impostazione predefinita). |
 | PIN del controllo genitori | Inseriscilo nella scheda. |
-| Controllo del browser («Un momento…») | L’estensione aspetta circa un minuto. Se la pagina non va avanti, apri lo store una volta e completa il controllo. |
+| Controllo del browser («Un momento…») | L’estensione aspetta circa un minuto. Se la pagina non va avanti, fai clic sulla notifica e completa il controllo nella scheda; poi tutto prosegue da solo. |
 | Fab rifiuta l’aggiunta (401) | Aggiungi una volta a mano un contenuto gratuito qualsiasi su fab.com per accettare i termini. |
 | Un gioco Prime richiede un account collegato | Apri la pagina del gioco e collega una volta il tuo account di quello store ad Amazon. L’esecuzione successiva ottiene il gioco. |
 | Un gioco Prime arriva con un codice | La finestra dell’estensione mostra il codice. Premi **Riscatta**, inseriscilo in quello store, poi premi **Fatto**. |

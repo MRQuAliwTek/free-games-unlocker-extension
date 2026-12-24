@@ -58,11 +58,11 @@ Eklenti captcha çözmez ve parola girmez. Durur, simgesinde **!** gösterir ve 
 
 | Durum | Ne yapmalısın |
 |---|---|
-| Bir mağazada oturumun açık değil | Oturum aç. Sonraki çalışma kendiliğinden devam eder. |
+| Bir mağazada oturumun açık değil | Oturum aç. Eklenti bunu fark eder ve kendiliğinden devam eder. |
 | Ödeme sayfasında captcha | Bildirime tıkla ve doğrulamayı sekmede tamamla. Sipariş orada devam eder; eklenti 10 dakika bekler. |
 | Lisans sözleşmesi ya da onay penceresi | Sekmede onayla ya da ayarlardan otomatik onayı aç (varsayılan olarak kapalıdır). |
 | Ebeveyn denetimi PIN kodu | Sekmede gir. |
-| Tarayıcı kontrolü (“Bir dakika lütfen…”) | Yaklaşık bir dakika bekler. Sayfa yine de geçmezse mağazayı bir kez açıp kontrolü tamamla. |
+| Tarayıcı kontrolü (“Bir dakika lütfen…”) | Yaklaşık bir dakika bekler. Sayfa yine de geçmezse bildirime tıkla ve kontrolü sekmede tamamla; sonra kendiliğinden devam eder. |
 | Fab öğe eklemeyi reddediyor (401) | Kullanım şartlarını kabul etmek için fab.com’da herhangi bir ücretsiz öğeyi bir kez elle ekle. |
 | Bir Prime oyunu için hesap bağlamak gerekiyor | Oyunun sayfasını aç ve o mağazadaki hesabını bir kez Amazon'a bağla. Oyun sonraki çalışmada alınır. |
 | Bir Prime oyunu kodla geliyor | Kod eklentinin penceresinde görünür. **Kodu kullan** düğmesine bas, kodu o mağazada gir, sonra **Kullandım** düğmesine bas. |

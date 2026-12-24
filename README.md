@@ -58,11 +58,11 @@ The extension does not solve captchas and does not enter passwords. It stops, sh
 
 | What happened | What to do |
 |---|---|
-| You are not signed in to a store | Sign in. The next run continues by itself. |
+| You are not signed in to a store | Sign in. The extension notices it and continues by itself. |
 | Captcha on a checkout page | Click the notification and complete it in the tab. The order continues there; the extension waits for 10 minutes. |
 | License agreement or confirmation window | Accept it in the tab, or turn on automatic acceptance in the settings (off by default). |
 | Parental control PIN | Enter it in the tab. |
-| Browser check (“Just a moment…”) | It waits for about a minute. If the page does not get through, open the store once and complete the check. |
+| Browser check (“Just a moment…”) | It waits for about a minute. If the page does not get through, click the notification and complete the check in the tab; it then continues by itself. |
 | Fab refuses to add items (401) | Add any free item once by hand on fab.com to accept the terms. |
 | A Prime game needs a linked account | Open the game's page and link your account at that store with Amazon once. The next run claims the game. |
 | A Prime game comes with a code | The extension's window shows the code. Press **Redeem** and enter it at that store, then press **Done**. |
@@ -135,7 +135,7 @@ docs/              translations of this page and of the privacy policy
 
 ### How the stores are handled
 
-Looking needs no tab: the service worker sends the same requests as the store's own pages, with the session you have there. When there is something to claim, the extension opens a tab of the store, claims it from there and closes the tab again. When it runs in the background, the claims go without a tab, too. What a store refuses that way is tried once more in a tab, and “signed out” only counts when a tab says the same. All of this is in `src/lib/site.js`; the module of a store only knows what to ask for and how to claim it.
+Looking needs no tab: the service worker sends the same requests as the store's own pages, with the session you have there. When there is something to claim, the extension opens a tab of the store, claims it from there and closes the tab again. When it runs in the background, the claims go without a tab, too. What a store refuses that way is tried once more in a tab, and “signed out” only counts when a tab says the same and the store does not renew the session by itself. All of this is in `src/lib/site.js`; the module of a store only knows what to ask for and how to claim it. While a store waits for you, `src/lib/signin.js` looks again whenever one of its pages has loaded.
 
 **Epic Games Store.** The candidates come from the promotion feed, the Free Games page and, if everything free is wanted, the catalog search. Each offer must cost 0 right now, and Epic is asked in one request which of them are already owned. For the rest the normal checkout page is opened. The content script reads the total and presses the order button only when it is 0. If the checkout page does not work, the “Get” button on the product page is tried once. Epic often gives no reason when an add-on fails, so the extension then looks whether the account has the game it belongs to.
 
