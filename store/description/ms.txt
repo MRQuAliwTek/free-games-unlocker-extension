@@ -1,0 +1,33 @@
+Free Games Unlocker secara automatik mengisi pustaka anda dengan apa yang diberikan oleh Epic Games Store, Fab, Steam, GOG, IndieGala dan Prime Gaming. Tidak perlu lagi menyemak enam kedai setiap minggu dan mengklik setiap tawaran.
+
+Apa yang ditambah
+• Epic Games Store: permainan percuma mingguan dan harian, tajuk serta DLC yang percuma secara kekal
+• Fab, pasaran aset untuk Unreal Engine dan engine lain: tawaran masa terhad dan setiap aset lain yang tidak berharga apa-apa
+• Steam: permainan dan DLC yang boleh disimpan selamanya semasa giveaway, serta tajuk free-to-play
+• GOG: giveaway dan permainan yang sentiasa tanpa kos
+• IndieGala: permainan yang diberikannya
+• Prime Gaming: permainan yang disertakan dalam keahlian Amazon Prime, jika anda ada
+
+Secara lalai, semua yang tanpa kos akan ditambah, dan lama-kelamaan jumlahnya boleh mencecah ribuan tajuk. Jika anda hanya mahu giveaway masa terhad, pilih itu dalam tetapan.
+
+Cara ia berfungsi
+• Ia menggunakan akaun yang anda sudah log masuk dalam pelayar ini. Kata laluan anda tidak pernah diminta dan tidak pernah dibaca.
+• Ia berjalan apabila pelayar dibuka, setiap beberapa jam selepas itu, dan apabila giveaway baharu bermula. Selepas pemasangan, satu halaman menerangkan apa yang digunakan oleh sambungan; larian pertama bermula apabila anda bersetuju.
+• Semua kedai diuruskan serentak dalam tab latar belakang. Satu butang memulakan atau menghentikan semuanya.
+• Apabila anda diperlukan untuk log masuk, captcha atau perjanjian lesen, ia berhenti dan memberitahu anda. Ia tidak menyelesaikan captcha.
+
+Keselamatan dan privasi
+• Ia tidak membelanjakan wang: pesanan hanya dibuat apabila halaman pembayaran menunjukkan jumlah 0 atau menyatakan item itu tidak berharga apa-apa.
+• Ia tidak membuka kandungan berbayar dan tidak memintas sebarang perlindungan. Ia hanya melakukan apa yang dilakukan oleh butang kedai itu sendiri.
+• Di halaman kedai, ia membaca sama ada anda telah log masuk, nama akaun anda, apa yang anda miliki, serta teks halaman produk dan pembayaran. Maklumat ini digunakan hanya untuk mengisi pustaka anda dan menunjukkan hasilnya.
+• Tetapan, sejarah dan log kekal dalam pelayar ini. Tiada apa yang dihantar kepada pembangun; sambungan hanya berhubung dengan laman kedai itu sendiri.
+
+Perkara yang perlu diketahui
+• Anda perlukan akaun untuk setiap kedai yang digunakan. Fab menggunakan akaun Epic Games, Prime Gaming menggunakan akaun Amazon yang mempunyai Prime. Kedai yang tidak digunakan boleh dimatikan.
+• Ia hanya berfungsi semasa pelayar dibuka.
+• Katalog besar ditambah sedikit demi sedikit, giveaway sentiasa didahulukan. Steam mengehadkan bilangan lesen yang boleh ditambah oleh satu akaun dalam masa singkat.
+• DLC dilangkau apabila anda tidak memiliki permainan yang diperlukannya.
+• Di GOG, menuntut giveaway bermaksud bersetuju menerima e-mel pemasaran daripada kedai itu dan rakan kongsinya. Anda boleh mematikan giveaway.
+• Tersedia dalam 44 bahasa.
+
+Ini ialah projek bebas. Ia tidak bergabung dengan atau disokong oleh Epic Games, Valve, GOG, IndieGala atau Amazon. Terma penggunaan kedai mungkin tidak membenarkan tuntutan automatik; anda menggunakan sambungan ini atas risiko sendiri.

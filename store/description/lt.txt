@@ -1,0 +1,33 @@
+Free Games Unlocker automatiškai papildo jūsų biblioteką tuo, ką Epic Games Store, Fab, Steam, GOG, IndieGala ir Prime Gaming dalija nemokamai. Nebereikia kas savaitę tikrinti šešių parduotuvių ir spaudinėti per kiekvieną pasiūlymą.
+
+Ką jis prideda
+• Epic Games Store: savaitės ir dienos dovanojami žaidimai, visada nieko nekainuojantys žaidimai ir DLC
+• Fab, Unreal Engine ir kitų variklių turinio prekyvietė: riboto laiko pasiūlymai ir visas kitas turinys, kuris nieko nekainuoja
+• Steam: žaidimai ir DLC, kuriuos per dalijimą galima pasilikti, bei free-to-play žaidimai
+• GOG: dalijimai ir visada nieko nekainuojantys žaidimai
+• IndieGala: jos dovanojami žaidimai
+• Prime Gaming: į Amazon Prime narystę įeinantys žaidimai, jei ją turite
+
+Pagal numatytuosius nustatymus pridedama viskas, kas nieko nekainuoja, o laikui bėgant tai gali būti tūkstančiai pavadinimų. Jei norite tik riboto laiko dalijimų, pasirinkite tai nustatymuose.
+
+Kaip jis veikia
+• Naudoja paskyras, prie kurių šioje naršyklėje jau esate prisijungę. Niekada neprašo jūsų slaptažodžio ir jo neskaito.
+• Veikia atsidarius naršyklei, vėliau kas kelias valandas ir prasidėjus naujam dalijimui. Įdiegus atsiveriantis puslapis paaiškina, ką plėtinys naudoja; pirmas vykdymas prasideda jums sutikus.
+• Parduotuvės apdorojamos vienu metu foninėse kortelėse. Vienas mygtukas viską paleidžia arba sustabdo.
+• Kai jūsų reikia prisijungimui, captcha ar licencijos sutarčiai, jis sustoja ir praneša. Captcha užduočių jis nesprendžia.
+
+Saugumas ir privatumas
+• Pinigų neišleidžia: užsakymas pateikiamas tik tada, kai atsiskaitymo suma yra 0 arba nurodyta, kad prekė nieko nekainuoja.
+• Neatrakina mokamo turinio ir neapeina jokios apsaugos. Daro tą patį, ką ir pačių parduotuvių mygtukai.
+• Parduotuvių puslapiuose perskaito, ar esate prisijungę, jūsų paskyros vardą, ką turite, ir produktų bei atsiskaitymo puslapių tekstą. Tai naudojama tik jūsų bibliotekai pildyti ir rezultatui jums parodyti.
+• Nustatymai, istorija ir žurnalas lieka šioje naršyklėje. Kūrėjui niekas nesiunčiama; plėtinys bendrauja tik su pačių parduotuvių svetainėmis.
+
+Verta žinoti
+• Kiekvienai naudojamai parduotuvei reikia paskyros. Fab veikia su Epic Games paskyra, Prime Gaming – su Amazon paskyra, turinčia Prime. Nenaudojamas parduotuves galima išjungti.
+• Veikia tik tada, kai naršyklė atidaryta.
+• Dideli katalogai pridedami po truputį, o dalijimai visada pirmiausia. Steam riboja, kiek licencijų paskyrai galima pridėti per trumpą laiką.
+• DLC praleidžiamas, jei neturite jam reikalingo žaidimo.
+• GOG parduotuvėje atsiimdami dalijamą žaidimą sutinkate gauti parduotuvės ir jos partnerių reklaminius el. laiškus. Dalijimus galima išjungti.
+• Galima naudoti 44 kalbomis.
+
+Tai nepriklausomas projektas. Jis nesusijęs su Epic Games, Valve, GOG, IndieGala ar Amazon ir nėra jų patvirtintas. Parduotuvių naudojimo sąlygos gali neleisti automatinio atsiėmimo; plėtinį naudojate savo rizika.

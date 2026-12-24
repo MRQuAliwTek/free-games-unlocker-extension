@@ -1,9 +1,12 @@
-Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab and Steam give away. No more checking three stores every week and clicking through every offer.
+Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab, Steam, GOG, IndieGala and Prime Gaming give away. No more checking six stores every week and clicking through every offer.
 
 What it adds
 • Epic Games Store: the weekly and daily free games, permanently free titles and DLC
 • Fab, the asset marketplace for Unreal Engine and other engines: limited-time offers and every other asset that costs nothing
 • Steam: games and DLC that are free to keep during a giveaway, and free-to-play titles
+• GOG: giveaways and the games that always cost nothing
+• IndieGala: the games it gives away
+• Prime Gaming: the games included in an Amazon Prime membership, if you have one
 
 By default it adds everything that costs nothing, which can grow to thousands of titles over time. If you only want the limited-time giveaways, choose that in the settings.
 
@@ -20,10 +23,11 @@ Safety and privacy
 • Settings, history and log stay in this browser. Nothing is sent to the developer; the extension only talks to the stores' own sites.
 
 Good to know
-• You need an account for each store you use: Epic Games (also for Fab) and Steam. Stores you don't use can be turned off.
+• You need an account for each store you use. Fab works with the Epic Games account, Prime Gaming with an Amazon account that has Prime. Stores you don't use can be turned off.
 • It only works while the browser is open.
 • Large catalogs are added bit by bit, giveaways always first. Steam limits how many licenses an account can add in a short time.
 • DLC is skipped when you don't own the game it needs.
-• Available in 12 languages.
+• On GOG, claiming a giveaway means agreeing to marketing e-mails from the store and its partners. You can turn giveaways off.
+• Available in 44 languages.
 
-This is an independent project. It is not affiliated with or endorsed by Epic Games or Valve. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.
+This is an independent project. It is not affiliated with or endorsed by Epic Games, Valve, GOG, IndieGala or Amazon. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.

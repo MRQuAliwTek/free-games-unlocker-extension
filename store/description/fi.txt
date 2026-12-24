@@ -1,0 +1,33 @@
+Free Games Unlocker täyttää kirjastosi automaattisesti sillä, mitä Epic Games Store, Fab, Steam, GOG, IndieGala ja Prime Gaming antavat ilmaiseksi. Enää ei tarvitse käydä kuutta kauppaa läpi joka viikko ja klikata jokaista tarjousta erikseen.
+
+Mitä se lisää
+• Epic Games Store: viikoittain ja päivittäin jaettavat pelit sekä aina maksuttomat pelit ja DLC:t
+• Fab, pelisisältöjen kauppapaikka Unreal Engine -moottorille ja muille: rajoitetun ajan tarjoukset ja kaikki muut sisällöt, jotka eivät maksa mitään
+• Steam: pelit ja DLC:t, jotka saa kampanjan aikana pitää omana, sekä free-to-play-pelit
+• GOG: kampanjapelit ja pelit, jotka eivät koskaan maksa mitään
+• IndieGala: sen lahjoittamat pelit
+• Prime Gaming: Amazon Prime -jäsenyyteen kuuluvat pelit, jos sinulla on jäsenyys
+
+Oletuksena se lisää kaiken, mikä ei maksa mitään, ja ajan mittaan nimikkeitä voi kertyä tuhansia. Jos haluat vain rajoitetun ajan tarjoukset, valitse se asetuksissa.
+
+Näin se toimii
+• Se käyttää tilejä, joille olet jo kirjautunut tässä selaimessa. Se ei koskaan kysy salasanaasi eikä lue sitä.
+• Se käynnistyy, kun selain avautuu, sen jälkeen muutaman tunnin välein ja kun uusi lahjakampanja alkaa. Asennuksen jälkeen sivu kertoo, mitä laajennus käyttää; ensimmäinen kierros alkaa, kun hyväksyt.
+• Kaupat käsitellään samaan aikaan taustavälilehdillä. Yksi painike käynnistää tai pysäyttää kaiken.
+• Kun se tarvitsee sinua kirjautumiseen, captcha-tarkistukseen tai käyttöoikeussopimukseen, se pysähtyy ja ilmoittaa sinulle. Se ei ratkaise captcha-tehtäviä.
+
+Turvallisuus ja tietosuoja
+• Se ei käytä rahaa: tilaus tehdään vain, kun kassan loppusumma on 0 tai siellä sanotaan, ettei tuote maksa mitään.
+• Se ei avaa maksullista sisältöä eikä ohita mitään suojauksia. Se tekee sen, minkä kauppojen omat painikkeetkin tekevät.
+• Kauppojen sivuilta se lukee, oletko kirjautunut, tilisi nimen, mitä omistat sekä tuote- ja kassasivujen tekstit. Se käyttää näitä vain kirjastosi täyttämiseen ja tuloksen näyttämiseen sinulle.
+• Asetukset, historia ja loki pysyvät tässä selaimessa. Kehittäjälle ei lähetetä mitään; laajennus on yhteydessä vain kauppojen omiin sivustoihin.
+
+Hyvä tietää
+• Tarvitset tilin jokaiseen käyttämääsi kauppaan. Fab toimii Epic Games -tilillä ja Prime Gaming Amazon-tilillä, jossa on Prime. Kaupat, joita et käytä, voi poistaa käytöstä.
+• Se toimii vain, kun selain on auki.
+• Suuret luettelot lisätään vähitellen, kampanjapelit aina ensin. Steam rajoittaa, montako lisenssiä tilille voi lisätä lyhyessä ajassa.
+• DLC ohitetaan, jos et omista sen vaatimaa peliä.
+• GOGissa kampanjapelin lunastaminen tarkoittaa, että hyväksyt markkinointisähköpostit kaupalta ja sen kumppaneilta. Voit poistaa kampanjapelit käytöstä.
+• Saatavilla 44 kielellä.
+
+Tämä on itsenäinen hanke. Se ei ole sidoksissa yhtiöihin Epic Games, Valve, GOG, IndieGala tai Amazon, eivätkä ne ole hyväksyneet sitä. Kauppojen käyttöehdot eivät välttämättä salli automaattista lunastamista; käytät laajennusta omalla vastuullasi.

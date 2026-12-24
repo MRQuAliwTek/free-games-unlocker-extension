@@ -1,9 +1,12 @@
-Free Games Unlocker füllt deine Bibliothek automatisch mit dem, was Epic Games Store, Fab und Steam verschenken. Du musst nicht mehr jede Woche drei Stores durchsehen und jedes Angebot einzeln anklicken.
+Free Games Unlocker füllt deine Bibliothek automatisch mit dem, was Epic Games Store, Fab, Steam, GOG, IndieGala und Prime Gaming verschenken. Du musst nicht mehr jede Woche sechs Stores durchsehen und jedes Angebot einzeln anklicken.
 
 Was hinzugefügt wird
 • Epic Games Store: die wöchentlichen und täglichen Gratisspiele, dauerhaft kostenlose Titel und DLCs
 • Fab, der Asset-Marktplatz für die Unreal Engine und andere Engines: zeitlich begrenzte Angebote und alle weiteren Assets, die nichts kosten
 • Steam: Spiele und DLCs, die du während einer Aktion kostenlos bekommst und behalten darfst, sowie Free-to-play-Titel
+• GOG: Aktionen und die Spiele, die immer nichts kosten
+• IndieGala: die Spiele, die dort verschenkt werden
+• Prime Gaming: die Spiele, die in einer Amazon-Prime-Mitgliedschaft enthalten sind, wenn du eine hast
 
 Standardmäßig wird alles hinzugefügt, was nichts kostet. Mit der Zeit können das Tausende Titel werden. Wenn du nur die zeitlich begrenzten Aktionen willst, wähle das in den Einstellungen.
 
@@ -20,10 +23,11 @@ Sicherheit und Datenschutz
 • Einstellungen, Verlauf und Protokoll bleiben in diesem Browser. An den Entwickler wird nichts gesendet; die Erweiterung kommuniziert nur mit den Websites der Stores.
 
 Gut zu wissen
-• Du brauchst ein Konto für jeden Store, den du nutzt: Epic Games (gilt auch für Fab) und Steam. Stores, die du nicht nutzt, lassen sich ausschalten.
+• Du brauchst ein Konto für jeden Store, den du nutzt. Fab funktioniert mit dem Epic-Games-Konto, Prime Gaming mit einem Amazon-Konto mit Prime. Stores, die du nicht nutzt, lassen sich ausschalten.
 • Die Erweiterung arbeitet nur, solange der Browser geöffnet ist.
 • Große Kataloge werden nach und nach hinzugefügt, Aktionen immer zuerst. Steam begrenzt, wie viele Lizenzen ein Konto in kurzer Zeit hinzufügen kann.
 • Ein DLC wird übersprungen, wenn dir das nötige Hauptspiel fehlt.
-• Verfügbar in 12 Sprachen.
+• Wer bei GOG eine Aktion abholt, stimmt damit Marketing-E-Mails des Stores und seiner Partner zu. Du kannst die Aktionen abschalten.
+• Verfügbar in 44 Sprachen.
 
-Dies ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Epic Games oder Valve und wird von ihnen nicht unterstützt. Die Nutzungsbedingungen der Stores erlauben automatisches Abholen möglicherweise nicht; du nutzt die Erweiterung auf eigenes Risiko.
+Dies ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Epic Games, Valve, GOG, IndieGala oder Amazon und wird von ihnen nicht unterstützt. Die Nutzungsbedingungen der Stores erlauben automatisches Abholen möglicherweise nicht; du nutzt die Erweiterung auf eigenes Risiko.

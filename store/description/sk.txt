@@ -1,0 +1,33 @@
+Free Games Unlocker sám napĺňa vašu knižnicu tým, čo rozdávajú Epic Games Store, Fab, Steam, GOG, IndieGala a Prime Gaming. Už nemusíte každý týždeň obchádzať šesť obchodov a preklikávať sa cez každú ponuku.
+
+Čo pridáva
+• Epic Games Store: týždenné a denné hry zadarmo, natrvalo bezplatné tituly a DLC
+• Fab, trhovisko s assetmi pre Unreal Engine a ďalšie enginy: časovo obmedzené ponuky a všetky ostatné assety, ktoré nič nestoja
+• Steam: hry a DLC, ktoré si počas rozdávania môžete natrvalo nechať, a tituly typu free-to-play
+• GOG: rozdávania a hry, ktoré nikdy nič nestoja
+• IndieGala: hry, ktoré rozdáva
+• Prime Gaming: hry v cene členstva Amazon Prime, ak ho máte
+
+V predvolenom nastavení pridáva všetko, čo nič nestojí, a to môže časom narásť na tisíce titulov. Ak chcete len časovo obmedzené rozdávania, zvoľte to v nastaveniach.
+
+Ako funguje
+• Používa účty, do ktorých už ste v tomto prehliadači prihlásení. Nikdy si nepýta heslo a nikdy ho nečíta.
+• Spúšťa sa po otvorení prehliadača, potom každých pár hodín a keď sa začne nové rozdávanie. Po inštalácii stránka vysvetlí, čo rozšírenie používa; prvá kontrola sa začne, keď dáte súhlas.
+• Obchody sa spracúvajú súčasne na kartách na pozadí. Jedno tlačidlo všetko spustí alebo zastaví.
+• Keď vás potrebuje pre prihlásenie, captcha alebo licenčnú zmluvu, zastaví sa a upozorní vás. Captcha nerieši.
+
+Bezpečnosť a súkromie
+• Nemíňa peniaze: objednávku zadá len vtedy, keď pokladňa ukazuje celkovú sumu 0 alebo uvádza, že položka nič nestojí.
+• Neodomyká platený obsah a neobchádza žiadnu ochranu. Robí to, čo tlačidlá samotných obchodov.
+• Na stránkach obchodov číta, či ste prihlásení, názov vášho účtu, čo vlastníte, a text stránok produktov a pokladne. Používa to len na napĺňanie knižnice a na zobrazenie výsledku.
+• Nastavenia, história a záznam zostávajú v tomto prehliadači. Vývojárovi sa nič neposiela; rozšírenie komunikuje len so stránkami samotných obchodov.
+
+Dobré vedieť
+• Pre každý používaný obchod potrebujete účet. Fab funguje s účtom Epic Games, Prime Gaming s účtom Amazon, ktorý má Prime. Obchody, ktoré nepoužívate, sa dajú vypnúť.
+• Funguje len vtedy, keď je prehliadač otvorený.
+• Veľké katalógy sa pridávajú postupne, rozdávania vždy ako prvé. Steam obmedzuje, koľko licencií možno na účet pridať za krátky čas.
+• DLC sa preskočí, keď nevlastníte hru, ktorú potrebuje.
+• Na GOG znamená získanie rozdávanej hry súhlas s marketingovými e-mailmi od obchodu a jeho partnerov. Rozdávania môžete vypnúť.
+• K dispozícii v 44 jazykoch.
+
+Toto je nezávislý projekt. Nie je prepojený so spoločnosťami Epic Games, Valve, GOG, IndieGala ani Amazon a nemá ich podporu. Podmienky obchodov nemusia automatické získavanie dovoľovať; rozšírenie používate na vlastné riziko.

@@ -1,0 +1,33 @@
+Free Games Unlocker sam puni vašu biblioteku onime što poklanjaju Epic Games Store, Fab, Steam, GOG, IndieGala i Prime Gaming. Nema više tjednog obilaženja šest trgovina i klikanja kroz svaku ponudu.
+
+Što dodaje
+• Epic Games Store: tjedne i dnevne besplatne igre, trajno besplatne naslove i DLC
+• Fab, tržnica resursa za Unreal Engine i druge pogone: vremenski ograničene ponude i svaki drugi resurs koji ništa ne košta
+• Steam: igre i DLC koje tijekom darivanja možete trajno zadržati te free-to-play naslove
+• GOG: darivanja i igre koje uvijek ništa ne koštaju
+• IndieGala: igre koje poklanja
+• Prime Gaming: igre uključene u članstvo Amazon Prime, ako ga imate
+
+Prema zadanom dodaje sve što ništa ne košta, a to s vremenom može narasti na tisuće naslova. Ako želite samo vremenski ograničena darivanja, odaberite to u postavkama.
+
+Kako radi
+• Koristi račune na koje ste već prijavljeni u ovom pregledniku. Nikada ne traži vašu lozinku i nikada je ne čita.
+• Pokreće se kad se preglednik otvori, zatim svakih nekoliko sati i kad počne novo darivanje. Nakon instalacije stranica objašnjava što proširenje koristi; prva provjera počinje kad pristanete.
+• Trgovine se obrađuju istodobno u karticama u pozadini. Jedan gumb sve pokreće ili zaustavlja.
+• Kad vas treba zbog prijave, captche ili licencnog ugovora, zaustavlja se i obavještava vas. Ne rješava captche.
+
+Sigurnost i privatnost
+• Ne troši novac: narudžbu šalje samo kad naplata pokazuje ukupni iznos 0 ili navodi da stavka ništa ne košta.
+• Ne otključava plaćeni sadržaj i ne zaobilazi nikakvu zaštitu. Radi ono što rade gumbi samih trgovina.
+• Na stranicama trgovina čita jeste li prijavljeni, naziv vašeg računa, što posjedujete te tekst stranica proizvoda i naplate. To koristi samo za punjenje biblioteke i prikaz rezultata.
+• Postavke, povijest i zapisnik ostaju u ovom pregledniku. Programeru se ništa ne šalje; proširenje komunicira samo s web-mjestima samih trgovina.
+
+Dobro je znati
+• Za svaku trgovinu koju koristite treba vam račun. Fab radi s Epic Games računom, Prime Gaming s Amazon računom koji ima Prime. Trgovine koje ne koristite možete isključiti.
+• Radi samo dok je preglednik otvoren.
+• Veliki katalozi dodaju se malo-pomalo, darivanja uvijek prva. Steam ograničava koliko licenci račun može dodati u kratkom vremenu.
+• DLC se preskače ako nemate igru koja mu je potrebna.
+• Na GOG-u preuzimanje poklonjene igre znači pristanak na promotivne e-poruke trgovine i njezinih partnera. Darivanja možete isključiti.
+• Dostupno na 44 jezika.
+
+Ovo je neovisan projekt. Nije povezan s tvrtkama Epic Games, Valve, GOG, IndieGala ni Amazon niti ga one podržavaju. Uvjeti korištenja trgovina možda ne dopuštaju automatsko preuzimanje; proširenje koristite na vlastitu odgovornost.

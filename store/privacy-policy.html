@@ -57,16 +57,16 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 
 <article id="english" lang="en">
 <h1>Privacy policy</h1>
-<p class="date">Last updated: <time datetime="2026-12-22">December 22, 2026</time></p>
-<p class="lead">Free Games Unlocker is a browser extension with one purpose: adding free games and other free content from the Epic Games Store, Fab and Steam to your own libraries. This page explains what information it handles to do that.</p>
+<p class="date">Last updated: <time datetime="2026-12-24">December 24, 2026</time></p>
+<p class="lead">Free Games Unlocker is a browser extension with one purpose: adding free games and other free content from the Epic Games Store, Fab, Steam, GOG, IndieGala and Prime Gaming to your own libraries. This page explains what information it handles to do that.</p>
 
 <section class="short">
 <h2>In short</h2>
 <ul>
-<li>It opens no store page and sends nothing until you give your consent on the page that opens after installation.</li>
+<li>It opens no store page and sends nothing until you give your consent on the page that opens after installation. A store that a later version adds waits for your consent, too.</li>
 <li>The developer receives nothing from you. There is no server behind the extension, no analytics and no advertising.</li>
 <li>What the extension remembers is kept in the browser on your device, not on a server.</li>
-<li>It communicates only with the three stores and uses the sign-in you already have there.</li>
+<li>It communicates only with these six stores and uses the sign-in you already have there.</li>
 <li>It never asks for passwords or payment details and never enters them.</li>
 </ul>
 </section>
@@ -75,12 +75,13 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <table>
 <thead><tr><th scope="col">Information</th><th scope="col">Why it is needed</th></tr></thead>
 <tbody>
-<tr><th scope="row">Whether you are signed in to a store, and the account name shown on the Epic Games Store and Steam pages</th><td>To know whether it can add anything, and to show you which account it uses. Fab answers this check with your Fab profile, and the Steam page contains your account number; the extension uses them only to see that you are signed in and does not save them.</td></tr>
+<tr><th scope="row">Whether you are signed in to a store, and the account name shown on the Epic Games Store, Steam and GOG pages</th><td>To know whether it can add anything, and to show you which account it uses. Fab answers this check with your Fab profile, the Steam page contains your account number, and GOG’s answer contains other account data, such as your e-mail address; the extension uses them only to see that you are signed in and does not save them.</td></tr>
 <tr><th scope="row">Free games and content in the stores, with prices, end dates and pictures</th><td>To find what can be added and to show it to you.</td></tr>
-<tr><th scope="row">What is already in your library: on Steam the list of everything you own, on the Epic Games Store and Fab only whether the free items it found are yours</th><td>To skip what you already have. Steam’s answer also contains other account data, such as your wishlist; the extension uses only the list of what you own and does not save the answer.</td></tr>
-<tr><th scope="row">The visible text and buttons of product and checkout pages</th><td>To press the right button, to place an order only when the page shows a total of 0 or says that the item is free, and to notice when a captcha, a PIN or an agreement needs you. It accepts agreements for you only if you turn that on in the settings.</td></tr>
-<tr><th scope="row">The form token that Fab and Steam expect with requests: Fab keeps it in a cookie, on Steam it is the page’s session ID</th><td>To send the same request as the store’s own button. It is not a password or a security code, goes back to that store only and is not saved.</td></tr>
-<tr><th scope="row">The language of your browser</th><td>To choose the language of the extension and your store country. You can change both in the settings.</td></tr>
+<tr><th scope="row">What is already in your library: on Steam and GOG the list of everything you own, on the Epic Games Store and Fab only whether the free items it found are yours, on Prime Gaming which of its games you have claimed</th><td>To skip what you already have. Steam’s answer also contains other account data, such as your wishlist; the extension uses only the lists of what you own and does not save the answers.</td></tr>
+<tr><th scope="row">Whether your Amazon account has a Prime membership, which games it can claim, and the codes that some of them come with</th><td>To claim only what your membership includes, and to show you a code until you have redeemed it.</td></tr>
+<tr><th scope="row">The visible text and buttons of product and checkout pages, and on GOG the contents and the total of the order that the extension creates</th><td>To press the right button, to place an order only when the page shows a total of 0 or says that the item is free, and to notice when a captcha, a PIN or an agreement needs you. An order on GOG is completed only when GOG calls it free and its total is 0. The extension accepts the agreements of a checkout page for you only if you turn that on in the settings.</td></tr>
+<tr><th scope="row">The technical tokens that the stores expect with requests: Fab keeps its token in a cookie, on Steam it is the page’s session ID, on GOG the page’s access token, on IndieGala and Prime Gaming a hidden field of the page</th><td>To send the same request as the store’s own button. They are not passwords or security codes, go back to that store only and are not saved.</td></tr>
+<tr><th scope="row">The language of your browser, and the country and currency that GOG has set for you</th><td>To choose the language of the extension and your country for the Epic Games Store, and to ask GOG for the games that are free where you are. You can change the language and the country for the Epic Games Store in the settings.</td></tr>
 <tr><th scope="row">When a browser window opens, and how many are open</th><td>To start a check when you open the browser. It does not look at which pages are open.</td></tr>
 </tbody>
 </table>
@@ -89,9 +90,10 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <h2>What it saves on your device</h2>
 <p>The extension saves the following in your browser’s extension storage. It is not synchronised with other devices.</p>
 <ul>
-<li>your settings, and when you agreed</li>
+<li>your settings, and when and for which stores you agreed</li>
 <li>the free items it has handled or found in your library: name, item number, result, time and, if something went wrong, a short reason</li>
-<li>lists of current free items, how many items were added, how far a scan has got, the times of past runs and of recent Steam license requests, and which tabs it has open</li>
+<li>lists of current free items, how many items were added, how far a scan has got, the times of past runs and of recent Steam license requests, whether your Amazon account has a Prime membership, and which tabs it has open</li>
+<li>the codes that you receive for games from Prime Gaming, until you mark them as done</li>
 <li>open notices: which store needs you, why and for which item</li>
 <li>an activity log with the last 300 entries</li>
 </ul>
@@ -99,16 +101,18 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <p>All of this stays there until you delete it (see “Your choices”). Old log entries are dropped automatically.</p>
 
 <h2>What it sends, and to whom</h2>
-<p>Requests go only to the stores: to Epic Games for the Epic Games Store and Fab, and to Valve for Steam. All of them are encrypted (HTTPS). They name the items to look up, check or add. Requests to the Epic Games Store also contain your store country. Fab searches contain the channel you chose in the settings, if any, and the address of Fab’s checkout page contains the name of your operating system, as Fab’s own links do. Your browser adds your sign-in cookies for that store, as it does when you use the site yourself.</p>
-<p>To do this, the extension opens the stores’ own pages in tabs. What those pages do with your data is described in the stores’ own privacy policies: <a href="https://legal.epicgames.com/epicgames/privacy-policy">Epic Games</a> (Epic Games Store and Fab) and <a href="https://store.steampowered.com/privacy_agreement/">Valve</a> (Steam).</p>
-<p>When you open the extension’s window, it loads the pictures of the games listed there from the stores’ own picture servers at <code>epicgames.com</code>, <code>fab.com</code> and <code>steamstatic.com</code> (Steam). Like every page you open, such a request shows your IP address and which browser you use, and your browser may add the cookies of that site. Until you give your consent, the list is empty and no picture is loaded.</p>
+<p>Requests go only to the stores: to Epic Games for the Epic Games Store and Fab, to Valve for Steam, to GOG, to IndieGala, and to Amazon for Prime Gaming. All of them are encrypted (HTTPS). They name the items to look up, check, add or order. Requests to the Epic Games Store and GOG also contain your store country, and those to GOG your currency. Fab searches contain the channel you chose in the settings, if any, and the address of Fab’s checkout page contains the name of your operating system, as Fab’s own links do. Your browser adds your sign-in cookies for that store, as it does when you use the site yourself.</p>
+<p>To do this, the extension opens the stores’ own pages in tabs. What those pages do with your data is described in the stores’ own privacy policies: <a href="https://legal.epicgames.com/epicgames/privacy-policy">Epic Games</a> (Epic Games Store and Fab), <a href="https://store.steampowered.com/privacy_agreement/">Valve</a> (Steam), <a href="https://support.gog.com/hc/articles/212632109-Privacy-Policy?product=gog">GOG</a>, <a href="https://www.indiegala.com/privacy-policy">IndieGala</a> and <a href="https://www.amazon.com/privacy">Amazon</a> (Prime Gaming).</p>
+<p>On GOG, claiming a giveaway means agreeing to marketing e-mails from GOG and its partners; GOG asks this of everyone who claims one. You can turn the giveaways on GOG off in the settings, or unsubscribe in your GOG account. GOG confirms every order by e-mail, free ones included.</p>
+<p>Some Prime games go to your account at another store. Amazon sends them there only if you have linked the two accounts yourself; the extension links no accounts and starts no trial. Other games come as a code. The “Redeem” button next to a saved code opens the page where you use it; for GOG, the code is part of that page’s address.</p>
+<p>When you open the extension’s window, it loads the pictures of the games listed there from the stores’ own picture servers at <code>epicgames.com</code>, <code>fab.com</code>, <code>steamstatic.com</code> (Steam), <code>gog-statics.com</code> (GOG), <code>indiegalacdn.com</code> (IndieGala) and <code>media-amazon.com</code> (Prime Gaming). Like every page you open, such a request shows your IP address and which browser you use, and your browser may add the cookies of that site. Until you give your consent, the list is empty and no picture is loaded.</p>
 <p>Nothing is sent to the developer. Nothing is sold or given to advertisers, data brokers or anyone else.</p>
 
 <h2>Your choices</h2>
 <ul>
 <li><strong>See it.</strong> “Export data (JSON)” in the settings saves everything the extension has stored to a file on your device.</li>
-<li><strong>Delete it.</strong> The buttons in the settings delete the item history of each store and the log. The rest, such as the counters and the times of past runs, is deleted when you remove the extension from the browser.</li>
-<li><strong>Limit it.</strong> You can switch off each store and the automatic runs in the settings. Once you sign out of a store, the extension can no longer use your account there.</li>
+<li><strong>Delete it.</strong> In the settings, “Reset history” deletes the item history of a store and “Clear the log” deletes the log. “Done” next to a saved code deletes that code. The rest, such as the counters and the times of past runs, is deleted when you remove the extension from the browser.</li>
+<li><strong>Limit it.</strong> You can switch off each store, the giveaways on GOG and the automatic runs in the settings. Once you sign out of a store, the extension can no longer use your account there.</li>
 </ul>
 
 <h2>Permissions</h2>
@@ -122,6 +126,9 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <tr><th scope="row"><code>store.epicgames.com</code>, <code>www.epicgames.com</code>, <code>store-site-backend-static.ak.epicgames.com</code>, <code>payment-website-pci.ol.epicgames.com</code></th><td>The Epic Games Store: its pages, its sign-in page, its list of free games and its checkout.</td></tr>
 <tr><th scope="row"><code>www.fab.com</code></th><td>Fab: finding free content and adding it to your library.</td></tr>
 <tr><th scope="row"><code>store.steampowered.com</code></th><td>Steam: finding free games and adding them to your library.</td></tr>
+<tr><th scope="row"><code>www.gog.com</code></th><td>GOG: finding its giveaway and the permanently free games and adding them to your library.</td></tr>
+<tr><th scope="row"><code>freebies.indiegala.com</code></th><td>IndieGala: finding the games on its freebies page and adding them to your library.</td></tr>
+<tr><th scope="row"><code>luna.amazon.com</code>, <code>luna.amazon.ca</code>, <code>luna.amazon.co.uk</code>, <code>luna.amazon.com.be</code>, <code>luna.amazon.com.br</code>, <code>luna.amazon.de</code>, <code>luna.amazon.es</code>, <code>luna.amazon.fr</code>, <code>luna.amazon.it</code>, <code>luna.amazon.nl</code>, <code>luna.amazon.pl</code>, <code>luna.amazon.se</code></th><td>Prime Gaming: finding the games of your membership and claiming them. Amazon uses a separate address for some countries.</td></tr>
 </tbody>
 </table>
 
@@ -130,21 +137,21 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 
 <h2>Changes and contact</h2>
 <p>If a later version handles information differently, this page is updated and gets a new date. For questions, use the contact address on the extension’s page in the store where you installed it, or open an issue in the project’s GitHub repository. Issues are public, so leave personal details out.</p>
-<p class="small">Free Games Unlocker is an independent extension. It is not affiliated with Epic Games or Valve.</p>
+<p class="small">Free Games Unlocker is an independent extension. It is not affiliated with Epic Games, Valve, GOG, IndieGala or Amazon.</p>
 </article>
 
 <article id="turkce" lang="tr">
 <h1>Gizlilik politikası</h1>
-<p class="date">Son güncelleme: <time datetime="2026-12-22">22 Aralık 2026</time></p>
-<p class="lead">Free Games Unlocker tek amacı olan bir tarayıcı eklentisidir: Epic Games Store, Fab ve Steam’deki ücretsiz oyunları ve diğer ücretsiz içerikleri senin kütüphanelerine ekler. Bu sayfa, bunu yaparken hangi bilgileri işlediğini anlatır.</p>
+<p class="date">Son güncelleme: <time datetime="2026-12-24">24 Aralık 2026</time></p>
+<p class="lead">Free Games Unlocker tek amacı olan bir tarayıcı eklentisidir: Epic Games Store, Fab, Steam, GOG, IndieGala ve Prime Gaming’deki ücretsiz oyunları ve diğer ücretsiz içerikleri senin kütüphanelerine ekler. Bu sayfa, bunu yaparken hangi bilgileri işlediğini anlatır.</p>
 
 <section class="short">
 <h2>Kısaca</h2>
 <ul>
-<li>Kurulumdan sonra açılan sayfada sen onay verene kadar hiçbir mağaza sayfası açmaz ve hiçbir şey göndermez.</li>
+<li>Kurulumdan sonra açılan sayfada sen onay verene kadar hiçbir mağaza sayfası açmaz ve hiçbir şey göndermez. Sonraki bir sürümle eklenen mağaza da onayını bekler.</li>
 <li>Geliştiriciye senden hiçbir bilgi gitmez. Eklentinin arkasında bir sunucu, analiz aracı ya da reklam yoktur.</li>
 <li>Eklentinin hatırladığı her şey bir sunucuda değil, cihazındaki tarayıcıda tutulur.</li>
-<li>Yalnızca üç mağazayla iletişim kurar ve orada zaten açık olan oturumunu kullanır.</li>
+<li>Yalnızca bu altı mağazayla iletişim kurar ve orada zaten açık olan oturumunu kullanır.</li>
 <li>Senden hiçbir zaman parola ya da ödeme bilgisi istemez, bunları kendisi de girmez.</li>
 </ul>
 </section>
@@ -153,12 +160,13 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <table>
 <thead><tr><th scope="col">Bilgi</th><th scope="col">Neden gerekli</th></tr></thead>
 <tbody>
-<tr><th scope="row">Bir mağazada oturumunun açık olup olmadığı ve Epic Games Store ile Steam sayfalarında görünen hesap adın</th><td>Bir şey ekleyip ekleyemeyeceğini bilmek ve hangi hesabı kullandığını sana göstermek için. Fab bu sorguya Fab profilinle yanıt verir, Steam sayfasında da hesap numaran bulunur; eklenti bunları yalnızca oturumunun açık olduğunu anlamak için kullanır ve kaydetmez.</td></tr>
+<tr><th scope="row">Bir mağazada oturumunun açık olup olmadığı ve Epic Games Store, Steam ve GOG sayfalarında görünen hesap adın</th><td>Bir şey ekleyip ekleyemeyeceğini bilmek ve hangi hesabı kullandığını sana göstermek için. Fab bu sorguya Fab profilinle yanıt verir, Steam sayfasında hesap numaran, GOG’un yanıtında da e-posta adresin gibi başka hesap bilgileri bulunur; eklenti bunları yalnızca oturumunun açık olduğunu anlamak için kullanır ve kaydetmez.</td></tr>
 <tr><th scope="row">Mağazalardaki ücretsiz oyunlar ve içerikler; fiyatları, bitiş tarihleri ve resimleriyle</th><td>Eklenebilecekleri bulmak ve sana göstermek için.</td></tr>
-<tr><th scope="row">Kütüphanende zaten olanlar: Steam’de sahip olduğun her şeyin listesi, Epic Games Store ve Fab’da yalnızca bulduğu ücretsiz öğelerin sende olup olmadığı</th><td>Sende olanları atlamak için. Steam’in yanıtında istek listen gibi başka hesap bilgileri de bulunur; eklenti yalnızca sahip olduklarının listesini kullanır ve yanıtı kaydetmez.</td></tr>
-<tr><th scope="row">Ürün ve ödeme sayfalarının görünen metni ve düğmeleri</th><td>Doğru düğmeye basmak, yalnızca sayfadaki toplam 0 ise ya da sayfa ürünün ücretsiz olduğunu belirtiyorsa sipariş vermek ve captcha, PIN ya da sözleşme için sana ihtiyaç duyulduğunu fark etmek için. Sözleşmeleri senin yerine yalnızca bunu ayarlardan açarsan kabul eder.</td></tr>
-<tr><th scope="row">Fab ile Steam’in isteklerde beklediği form anahtarı: Fab bunu bir çerezde tutar, Steam’de sayfanın oturum kimliğidir</th><td>Mağazanın kendi düğmesinin gönderdiği isteği göndermek için. Bu bir parola ya da güvenlik kodu değildir, yalnızca o mağazaya geri gider ve kaydedilmez.</td></tr>
-<tr><th scope="row">Tarayıcının dili</th><td>Eklentinin dilini ve mağaza ülkeni belirlemek için. İkisini de ayarlardan değiştirebilirsin.</td></tr>
+<tr><th scope="row">Kütüphanende zaten olanlar: Steam ve GOG’da sahip olduğun her şeyin listesi, Epic Games Store ve Fab’da yalnızca bulduğu ücretsiz öğelerin sende olup olmadığı, Prime Gaming’de hangi oyunları aldığın</th><td>Sende olanları atlamak için. Steam’in yanıtında istek listen gibi başka hesap bilgileri de bulunur; eklenti yalnızca sahip olduklarının listelerini kullanır ve yanıtları kaydetmez.</td></tr>
+<tr><th scope="row">Amazon hesabında Prime üyeliği olup olmadığı, bu hesapla hangi oyunların alınabildiği ve bazı oyunlarla gelen kodlar</th><td>Yalnızca üyeliğine dahil olanları almak ve bir kodu sen kullanana kadar sana göstermek için.</td></tr>
+<tr><th scope="row">Ürün ve ödeme sayfalarının görünen metni ve düğmeleri; GOG’da ayrıca eklentinin oluşturduğu siparişin içeriği ve toplamı</th><td>Doğru düğmeye basmak, yalnızca sayfadaki toplam 0 ise ya da sayfa ürünün ücretsiz olduğunu belirtiyorsa sipariş vermek ve captcha, PIN ya da sözleşme için sana ihtiyaç duyulduğunu fark etmek için. GOG’daki sipariş yalnızca GOG onu ücretsiz sayıyorsa ve toplamı 0 ise tamamlanır. Eklenti, ödeme sayfasındaki sözleşmeleri senin yerine yalnızca bunu ayarlardan açarsan kabul eder.</td></tr>
+<tr><th scope="row">Mağazaların isteklerde beklediği teknik anahtarlar: Fab kendi anahtarını bir çerezde tutar; bu, Steam’de sayfanın oturum kimliği, GOG’da sayfanın erişim anahtarı, IndieGala ve Prime Gaming’de sayfadaki gizli bir alandır</th><td>Mağazanın kendi düğmesinin gönderdiği isteği göndermek için. Bunlar parola ya da güvenlik kodu değildir, yalnızca o mağazaya geri gider ve kaydedilmez.</td></tr>
+<tr><th scope="row">Tarayıcının dili ve GOG’un senin için belirlediği ülke ile para birimi</th><td>Eklentinin dilini ve Epic Games Store için ülkeni belirlemek, GOG’dan da bulunduğun yerde ücretsiz olan oyunları istemek için. Dili ve Epic Games Store ülkesini ayarlardan değiştirebilirsin.</td></tr>
 <tr><th scope="row">Bir tarayıcı penceresinin açıldığı ve kaç pencerenin açık olduğu</th><td>Tarayıcıyı açtığında kontrolü başlatmak için. Hangi sayfaların açık olduğuna bakmaz.</td></tr>
 </tbody>
 </table>
@@ -167,9 +175,10 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <h2>Cihazına neleri kaydeder</h2>
 <p>Eklenti şunları tarayıcının eklentilere ayırdığı depolama alanına kaydeder. Bunlar başka cihazlarla eşitlenmez.</p>
 <ul>
-<li>ayarların ve ne zaman onay verdiğin</li>
+<li>ayarların, ne zaman ve hangi mağazalar için onay verdiğin</li>
 <li>işlediği ya da kütüphanende bulduğu ücretsiz öğeler: ad, öğe numarası, sonuç, zaman ve bir sorun çıktıysa kısa nedeni</li>
-<li>güncel ücretsiz öğelerin listeleri, kaç öğe eklendiği, taramanın nerede kaldığı, geçmiş çalışmaların ve son Steam lisans isteklerinin zamanları ve hangi sekmeleri açık tuttuğu</li>
+<li>güncel ücretsiz öğelerin listeleri, kaç öğe eklendiği, taramanın nerede kaldığı, geçmiş çalışmaların ve son Steam lisans isteklerinin zamanları, Amazon hesabında Prime üyeliği olup olmadığı ve hangi sekmeleri açık tuttuğu</li>
+<li>Prime Gaming’den oyunlar için aldığın kodlar; sen kullandığını işaretleyene kadar</li>
 <li>açık uyarılar: hangi mağazanın sana neden ve hangi öğe için ihtiyaç duyduğu</li>
 <li>son 300 kaydı tutan bir etkinlik günlüğü</li>
 </ul>
@@ -177,16 +186,18 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <p>Bunların hepsi sen silene kadar orada kalır (“Seçeneklerin” bölümüne bak). Günlüğün eski kayıtları kendiliğinden silinir.</p>
 
 <h2>Neyi, kime gönderir</h2>
-<p>İstekler yalnızca mağazalara gider: Epic Games Store ve Fab için Epic Games’e, Steam için Valve’a. Hepsi şifrelidir (HTTPS). İsteklerde bakılacak, kontrol edilecek ya da eklenecek öğeler yer alır. Epic Games Store’a giden isteklerde mağaza ülken de bulunur. Fab aramalarında, ayarlarda bir kanal seçtiysen o da yer alır; Fab’ın ödeme sayfasının adresi, Fab’ın kendi bağlantılarında olduğu gibi işletim sisteminin adını içerir. Tarayıcın, siteyi kendin kullandığında olduğu gibi o mağazanın oturum çerezlerini ekler.</p>
-<p>Eklenti bunun için mağazaların kendi sayfalarını sekmelerde açar. Bu sayfaların verilerinle ne yaptığı mağazaların kendi gizlilik politikalarında yazar: <a href="https://legal.epicgames.com/epicgames/privacy-policy">Epic Games</a> (Epic Games Store ve Fab) ve <a href="https://store.steampowered.com/privacy_agreement/">Valve</a> (Steam).</p>
-<p>Eklentinin penceresini açtığında, orada listelenen oyunların resimlerini mağazaların <code>epicgames.com</code>, <code>fab.com</code> ve <code>steamstatic.com</code> (Steam) adreslerindeki kendi resim sunucularından yükler. Açtığın her sayfada olduğu gibi böyle bir istekte IP adresin ve hangi tarayıcıyı kullandığın görünür; tarayıcın o sitenin çerezlerini ekleyebilir. Sen onay verene kadar liste boştur ve hiçbir resim yüklenmez.</p>
+<p>İstekler yalnızca mağazalara gider: Epic Games Store ve Fab için Epic Games’e, Steam için Valve’a, GOG’a, IndieGala’ya ve Prime Gaming için Amazon’a. Hepsi şifrelidir (HTTPS). İsteklerde bakılacak, kontrol edilecek, eklenecek ya da sipariş edilecek öğeler yer alır. Epic Games Store ve GOG’a giden isteklerde mağaza ülken, GOG’a gidenlerde para birimin de bulunur. Fab aramalarında, ayarlarda bir kanal seçtiysen o da yer alır; Fab’ın ödeme sayfasının adresi, Fab’ın kendi bağlantılarında olduğu gibi işletim sisteminin adını içerir. Tarayıcın, siteyi kendin kullandığında olduğu gibi o mağazanın oturum çerezlerini ekler.</p>
+<p>Eklenti bunun için mağazaların kendi sayfalarını sekmelerde açar. Bu sayfaların verilerinle ne yaptığı mağazaların kendi gizlilik politikalarında yazar: <a href="https://legal.epicgames.com/epicgames/privacy-policy">Epic Games</a> (Epic Games Store ve Fab), <a href="https://store.steampowered.com/privacy_agreement/">Valve</a> (Steam), <a href="https://support.gog.com/hc/articles/212632109-Privacy-Policy?product=gog">GOG</a>, <a href="https://www.indiegala.com/privacy-policy">IndieGala</a> ve <a href="https://www.amazon.com/privacy">Amazon</a> (Prime Gaming).</p>
+<p>GOG’da kampanya oyunu almak, GOG’un ve ortaklarının tanıtım e-postalarını kabul etmek demektir; GOG bunu oyunu alan herkesten ister. GOG kampanyalarını ayarlardan kapatabilir ya da e-posta aboneliğini GOG hesabından iptal edebilirsin. GOG, ücretsiz olanlar dahil her siparişi e-postayla onaylar.</p>
+<p>Bazı Prime oyunları başka bir mağazadaki hesabına gider. Amazon bunları yalnızca iki hesabı kendin bağladıysan oraya gönderir; eklenti hesap bağlamaz ve deneme üyeliği başlatmaz. Bazı oyunlar da kod olarak gelir. Kayıtlı bir kodun yanındaki “Kodu kullan” düğmesi, kodu kullanacağın sayfayı açar; GOG’da kod bu sayfanın adresinde yer alır.</p>
+<p>Eklentinin penceresini açtığında, orada listelenen oyunların resimlerini mağazaların <code>epicgames.com</code>, <code>fab.com</code>, <code>steamstatic.com</code> (Steam), <code>gog-statics.com</code> (GOG), <code>indiegalacdn.com</code> (IndieGala) ve <code>media-amazon.com</code> (Prime Gaming) adreslerindeki kendi resim sunucularından yükler. Açtığın her sayfada olduğu gibi böyle bir istekte IP adresin ve hangi tarayıcıyı kullandığın görünür; tarayıcın o sitenin çerezlerini ekleyebilir. Sen onay verene kadar liste boştur ve hiçbir resim yüklenmez.</p>
 <p>Geliştiriciye hiçbir şey gönderilmez. Hiçbir bilgi satılmaz; reklamcılara, veri simsarlarına ya da başkalarına verilmez.</p>
 
 <h2>Seçeneklerin</h2>
 <ul>
 <li><strong>Gör.</strong> Ayarlardaki “Verileri dışa aktar (JSON)” düğmesi, eklentinin kaydettiği her şeyi cihazında bir dosyaya yazar.</li>
-<li><strong>Sil.</strong> Ayarlardaki düğmeler her mağazanın öğe geçmişini ve günlüğü siler. Sayaçlar ve geçmiş çalışmaların zamanları gibi geri kalanlar, eklentiyi tarayıcıdan kaldırdığında silinir.</li>
-<li><strong>Sınırla.</strong> Ayarlardan her mağazayı ve otomatik çalışmayı kapatabilirsin. Bir mağazadan çıkış yaptığında eklenti oradaki hesabını artık kullanamaz.</li>
+<li><strong>Sil.</strong> Ayarlardaki “Geçmişi sıfırla” bir mağazanın öğe geçmişini, “Günlüğü temizle” de günlüğü siler. Kayıtlı bir kodun yanındaki “Kullandım” o kodu siler. Sayaçlar ve geçmiş çalışmaların zamanları gibi geri kalanlar, eklentiyi tarayıcıdan kaldırdığında silinir.</li>
+<li><strong>Sınırla.</strong> Ayarlardan her mağazayı, GOG kampanyalarını ve otomatik çalışmayı kapatabilirsin. Bir mağazadan çıkış yaptığında eklenti oradaki hesabını artık kullanamaz.</li>
 </ul>
 
 <h2>İzinler</h2>
@@ -200,6 +211,9 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 <tr><th scope="row"><code>store.epicgames.com</code>, <code>www.epicgames.com</code>, <code>store-site-backend-static.ak.epicgames.com</code>, <code>payment-website-pci.ol.epicgames.com</code></th><td>Epic Games Store: sayfaları, giriş sayfası, ücretsiz oyun listesi ve ödeme sayfası.</td></tr>
 <tr><th scope="row"><code>www.fab.com</code></th><td>Fab: ücretsiz içerikleri bulup kütüphanene ekler.</td></tr>
 <tr><th scope="row"><code>store.steampowered.com</code></th><td>Steam: ücretsiz oyunları bulup kütüphanene ekler.</td></tr>
+<tr><th scope="row"><code>www.gog.com</code></th><td>GOG: kampanya oyununu ve kalıcı olarak ücretsiz oyunları bulup kütüphanene ekler.</td></tr>
+<tr><th scope="row"><code>freebies.indiegala.com</code></th><td>IndieGala: ücretsiz oyunlar sayfasındaki oyunları bulup kütüphanene ekler.</td></tr>
+<tr><th scope="row"><code>luna.amazon.com</code>, <code>luna.amazon.ca</code>, <code>luna.amazon.co.uk</code>, <code>luna.amazon.com.be</code>, <code>luna.amazon.com.br</code>, <code>luna.amazon.de</code>, <code>luna.amazon.es</code>, <code>luna.amazon.fr</code>, <code>luna.amazon.it</code>, <code>luna.amazon.nl</code>, <code>luna.amazon.pl</code>, <code>luna.amazon.se</code></th><td>Prime Gaming: üyeliğinle gelen oyunları bulup alır. Amazon bazı ülkeler için ayrı bir adres kullanır.</td></tr>
 </tbody>
 </table>
 
@@ -208,7 +222,7 @@ article+article{border-top:1px solid var(--line);margin-top:76px}
 
 <h2>Değişiklikler ve iletişim</h2>
 <p>Sonraki bir sürüm bilgileri farklı işlerse bu sayfa güncellenir ve tarihi değişir. Soruların için eklentiyi yüklediğin mağazadaki sayfasında yazan iletişim adresini kullan ya da projenin GitHub deposunda bir kayıt (issue) aç. Bu kayıtlar herkese açıktır; kişisel bilgilerini yazma.</p>
-<p class="small">Free Games Unlocker bağımsız bir eklentidir. Epic Games veya Valve ile bağlantısı yoktur.</p>
+<p class="small">Free Games Unlocker bağımsız bir eklentidir. Epic Games, Valve, GOG, IndieGala veya Amazon ile bağlantısı yoktur.</p>
 </article>
 
 </main>

@@ -1,0 +1,33 @@
+Free Games Unlocker vult je bibliotheek automatisch met wat de Epic Games Store, Fab, Steam, GOG, IndieGala en Prime Gaming weggeven. Niet meer elke week zes winkels langsgaan en elke aanbieding aanklikken.
+
+Wat er wordt toegevoegd
+• Epic Games Store: de wekelijkse en dagelijkse gratis games, blijvend gratis titels en DLC
+• Fab, de marktplaats voor assets voor Unreal Engine en andere engines: tijdelijke aanbiedingen en alle andere assets die niets kosten
+• Steam: games en DLC die je tijdens een weggeefactie mag houden, en free-to-play-titels
+• GOG: weggeefacties en de games die altijd niets kosten
+• IndieGala: de games die daar worden weggegeven
+• Prime Gaming: de games die bij een Amazon Prime-lidmaatschap horen, als je dat hebt
+
+Standaard wordt alles toegevoegd wat niets kost, en dat kan na verloop van tijd oplopen tot duizenden titels. Wil je alleen de tijdelijke weggeefacties, kies dat dan in de instellingen.
+
+Hoe het werkt
+• De extensie gebruikt de accounts waarmee je in deze browser al bent ingelogd. Ze vraagt nooit om je wachtwoord en leest het nooit.
+• Ze draait wanneer de browser opent, daarna om de paar uur en wanneer een nieuwe weggeefactie begint. Na de installatie legt een pagina uit wat de extensie gebruikt; de eerste ronde begint als je akkoord gaat.
+• De winkels worden tegelijk afgehandeld in tabbladen op de achtergrond. Met één knop start of stop je alles.
+• Als je nodig bent om in te loggen, voor een captcha of voor een licentieovereenkomst, stopt ze en krijg je een melding. Captcha's lost ze niet op.
+
+Veiligheid en privacy
+• Er wordt geen geld uitgegeven: een bestelling wordt alleen geplaatst als de kassa een totaal van 0 toont of zegt dat het item niets kost.
+• Er wordt geen betaalde inhoud ontgrendeld en geen beveiliging omzeild. De extensie doet wat de knoppen van de winkels zelf ook doen.
+• Op de winkelpagina's leest ze of je ingelogd bent, je accountnaam, wat je hebt en de tekst van product- en afrekenpagina's. Dit wordt alleen gebruikt om je bibliotheek te vullen en je het resultaat te tonen.
+• Instellingen, geschiedenis en log blijven in deze browser. Er wordt niets naar de ontwikkelaar gestuurd; de extensie communiceert alleen met de sites van de winkels zelf.
+
+Goed om te weten
+• Voor elke winkel die je gebruikt heb je een account nodig. Fab werkt met het Epic Games-account, Prime Gaming met een Amazon-account met Prime. Winkels die je niet gebruikt kun je uitzetten.
+• De extensie werkt alleen zolang de browser open is.
+• Grote catalogi worden beetje bij beetje toegevoegd, weggeefacties altijd eerst. Steam beperkt hoeveel licenties een account in korte tijd kan toevoegen.
+• DLC wordt overgeslagen als je de benodigde game niet hebt.
+• Bij GOG betekent een weggeefactie claimen dat je akkoord gaat met marketingmails van de winkel en zijn partners. Je kunt de weggeefacties uitzetten.
+• Beschikbaar in 44 talen.
+
+Dit is een onafhankelijk project. Het is niet verbonden aan of goedgekeurd door Epic Games, Valve, GOG, IndieGala of Amazon. De gebruiksvoorwaarden van de winkels staan automatisch claimen mogelijk niet toe; je gebruikt de extensie op eigen risico.

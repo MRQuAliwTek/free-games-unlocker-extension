@@ -1,9 +1,12 @@
-Free Games Unlocker; Epic Games Store, Fab ve Steam'in ücretsiz dağıttığı içerikleri otomatik olarak kütüphanene ekler. Artık her hafta üç mağazayı kontrol edip her teklifi tek tek almana gerek yok.
+Free Games Unlocker; Epic Games Store, Fab, Steam, GOG, IndieGala ve Prime Gaming'in ücretsiz dağıttığı içerikleri otomatik olarak kütüphanene ekler. Artık her hafta altı mağazayı kontrol edip her teklifi tek tek almana gerek yok.
 
 Neleri ekler
 • Epic Games Store: haftalık ve günlük ücretsiz oyunlar, kalıcı olarak ücretsiz oyunlar ve DLC'ler
 • Fab (Unreal Engine ve diğer motorlar için varlık pazaryeri): sınırlı süreli teklifler ve fiyatı 0 olan diğer tüm varlıklar
 • Steam: kampanya sırasında ücretsiz alıp sonsuza dek sahip olduğun oyunlar ve DLC'ler, ayrıca free-to-play oyunlar
+• GOG: kampanya oyunları ve fiyatı hep 0 olan oyunlar
+• IndieGala: dağıttığı oyunlar
+• Prime Gaming: varsa Amazon Prime üyeliğine dahil olan oyunlar
 
 Varsayılan ayarda fiyatı 0 olan her şeyi ekler; bu, zamanla binlerce içerik demek olabilir. Yalnızca sınırlı süreli kampanyaları istiyorsan ayarlardan bunu seç.
 
@@ -20,10 +23,11 @@ Güvenlik ve gizlilik
 • Ayarlar, geçmiş ve günlük bu tarayıcıda kalır. Geliştiriciye hiçbir şey gönderilmez; eklenti yalnızca mağazaların kendi siteleriyle konuşur.
 
 Bilmen gerekenler
-• Kullandığın her mağaza için hesap gerekir: Epic Games (Fab için de geçerlidir) ve Steam. Kullanmadığın mağazaları kapatabilirsin.
+• Kullandığın her mağaza için hesap gerekir. Fab, Epic Games hesabıyla; Prime Gaming, Prime üyeliği olan bir Amazon hesabıyla çalışır. Kullanmadığın mağazaları kapatabilirsin.
 • Yalnızca tarayıcı açıkken çalışır.
 • Büyük kataloglar azar azar eklenir, kampanyalar her zaman önce gelir. Steam, bir hesabın kısa sürede ekleyebileceği lisans sayısını sınırlar.
 • Gerekli ana oyun sende yoksa DLC atlanır.
-• 12 dilde kullanılabilir.
+• GOG'da kampanya oyunu almak, mağazanın ve ortaklarının tanıtım e-postalarını kabul etmek demektir. Kampanyaları kapatabilirsin.
+• 44 dilde kullanılabilir.
 
-Bu bağımsız bir projedir. Epic Games veya Valve ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Mağazaların kullanım koşulları otomatik alıma izin vermeyebilir; kullanım riski sana aittir.
+Bu bağımsız bir projedir. Epic Games, Valve, GOG, IndieGala veya Amazon ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Mağazaların kullanım koşulları otomatik alıma izin vermeyebilir; kullanım riski sana aittir.

@@ -1,9 +1,12 @@
-Free Games Unlocker riempie automaticamente la tua libreria con ciò che Epic Games Store, Fab e Steam regalano. Non devi più controllare tre store ogni settimana e cliccare su ogni offerta.
+Free Games Unlocker riempie automaticamente la tua libreria con ciò che Epic Games Store, Fab, Steam, GOG, IndieGala e Prime Gaming regalano. Non devi più controllare sei store ogni settimana e cliccare su ogni offerta.
 
 Cosa aggiunge
 • Epic Games Store: i giochi gratis settimanali e giornalieri, oltre ai titoli e ai DLC sempre gratuiti
 • Fab, il marketplace di asset per Unreal Engine e altri motori: le offerte a tempo limitato e tutti gli altri asset che non costano nulla
 • Steam: giochi e DLC regalati durante una promozione e tuoi per sempre, oltre ai titoli free-to-play
+• GOG: le promozioni e i giochi che non costano mai nulla
+• IndieGala: i giochi che regala
+• Prime Gaming: i giochi inclusi in un abbonamento Amazon Prime, se ne hai uno
 
 Per impostazione predefinita aggiunge tutto ciò che non costa nulla: con il tempo possono diventare migliaia di titoli. Se vuoi solo le promozioni a tempo limitato, sceglilo nelle impostazioni.
 
@@ -20,10 +23,11 @@ Sicurezza e privacy
 • Impostazioni, cronologia e registro restano in questo browser. Nulla viene inviato allo sviluppatore; l’estensione comunica solo con i siti degli store.
 
 Buono a sapersi
-• Serve un account per ogni store che usi: Epic Games (valido anche per Fab) e Steam. Gli store che non usi si possono disattivare.
+• Serve un account per ogni store che usi. Fab funziona con l’account Epic Games, Prime Gaming con un account Amazon che ha Prime. Gli store che non usi si possono disattivare.
 • Funziona solo mentre il browser è aperto.
 • I cataloghi grandi vengono aggiunti un po’ alla volta, sempre con le promozioni per prime. Steam limita quante licenze un account può aggiungere in poco tempo.
 • Un DLC viene saltato se non possiedi il gioco base necessario.
-• Disponibile in 12 lingue.
+• Su GOG, ottenere una promozione significa accettare le e-mail di marketing dello store e dei suoi partner. Puoi disattivare le promozioni.
+• Disponibile in 44 lingue.
 
-Questo è un progetto indipendente. Non è affiliato a Epic Games o Valve né approvato da loro. I termini d’uso degli store potrebbero non consentire il riscatto automatico; usi l’estensione a tuo rischio.
+Questo è un progetto indipendente. Non è affiliato a Epic Games, Valve, GOG, IndieGala o Amazon né approvato da loro. I termini d’uso degli store potrebbero non consentire il riscatto automatico; usi l’estensione a tuo rischio.

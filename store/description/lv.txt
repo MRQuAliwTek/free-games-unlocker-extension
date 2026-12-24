@@ -1,0 +1,33 @@
+Free Games Unlocker automātiski papildina jūsu bibliotēku ar to, ko Epic Games Store, Fab, Steam, GOG, IndieGala un Prime Gaming dala bez maksas. Vairs nav katru nedēļu jāpārbauda seši veikali un jāizklikšķina katrs piedāvājums.
+
+Ko tas pievieno
+• Epic Games Store: nedēļas un dienas dāvanu spēles, pastāvīgi neko nemaksājošas spēles un DLC
+• Fab, Unreal Engine un citu dzinēju satura tirgus: ierobežota laika piedāvājumi un viss pārējais saturs, kas neko nemaksā
+• Steam: spēles un DLC, ko dāvināšanas laikā var paturēt, kā arī free-to-play spēles
+• GOG: dāvināšanas un spēles, kas nekad neko nemaksā
+• IndieGala: tās dāvinātās spēles
+• Prime Gaming: Amazon Prime abonementā iekļautās spēles, ja jums tāds ir
+
+Pēc noklusējuma tiek pievienots viss, kas neko nemaksā, un laika gaitā tie var būt tūkstošiem nosaukumu. Ja vēlaties tikai ierobežota laika dāvināšanas, izvēlieties to iestatījumos.
+
+Kā tas darbojas
+• Tas izmanto kontus, kuros šajā pārlūkā jau esat pierakstījies. Tas nekad neprasa jūsu paroli un to nelasa.
+• Tas darbojas, kad atveras pārlūks, pēc tam ik pēc dažām stundām un kad sākas jauna dāvināšana. Pēc instalēšanas lapa paskaidro, ko paplašinājums izmanto; pirmā pārbaude sākas, kad piekrītat.
+• Veikali tiek apstrādāti vienlaikus fona cilnēs. Viena poga visu palaiž vai aptur.
+• Kad jūs vajag pierakstīšanai, captcha vai licences līgumam, tas apstājas un paziņo. Captcha uzdevumus tas nerisina.
+
+Drošība un privātums
+• Tas netērē naudu: pasūtījumu veic tikai tad, kad norēķinu summa ir 0 vai norādīts, ka prece neko nemaksā.
+• Tas neatbloķē maksas saturu un neapiet nekādu aizsardzību. Tas dara to pašu, ko veikalu pašu pogas.
+• Veikalu lapās tas nolasa, vai esat pierakstījies, jūsu konta vārdu, kas jums pieder, kā arī produktu un norēķinu lapu tekstu. Tas to izmanto tikai, lai papildinātu jūsu bibliotēku un parādītu jums rezultātu.
+• Iestatījumi, vēsture un žurnāls paliek šajā pārlūkā. Izstrādātājam nekas netiek sūtīts; paplašinājums sazinās tikai ar pašu veikalu vietnēm.
+
+Noderīgi zināt
+• Katram izmantotajam veikalam vajag kontu. Fab darbojas ar Epic Games kontu, Prime Gaming ar Amazon kontu, kuram ir Prime. Neizmantotos veikalus var izslēgt.
+• Tas darbojas tikai tad, kad pārlūks ir atvērts.
+• Lielus katalogus pievieno pa daļām, dāvināšanas vienmēr vispirms. Steam ierobežo, cik licenču kontam var pievienot īsā laikā.
+• DLC izlaiž, ja jums nepieder tam vajadzīgā spēle.
+• Veikalā GOG, saņemot dāvināto spēli, jūs piekrītat veikala un tā partneru mārketinga e-pastiem. Dāvināšanas var izslēgt.
+• Pieejams 44 valodās.
+
+Šis ir neatkarīgs projekts. Tas nav saistīts ar Epic Games, Valve, GOG, IndieGala vai Amazon, un tie to nav apstiprinājuši. Veikalu lietošanas noteikumi var neatļaut automātisku saņemšanu; paplašinājumu lietojat uz savu atbildību.

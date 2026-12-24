@@ -1,0 +1,33 @@
+Free Games Unlocker tự động lấp đầy thư viện của bạn bằng những gì Epic Games Store, Fab, Steam, GOG, IndieGala và Prime Gaming tặng. Không còn phải ghé sáu cửa hàng mỗi tuần và bấm qua từng ưu đãi.
+
+Những gì được thêm
+• Epic Games Store: trò chơi miễn phí hàng tuần và hàng ngày, các tựa và DLC miễn phí vĩnh viễn
+• Fab, chợ tài nguyên cho Unreal Engine và các engine khác: ưu đãi có thời hạn và mọi tài nguyên khác không tốn tiền
+• Steam: trò chơi và DLC được giữ vĩnh viễn trong đợt tặng, cùng các tựa free-to-play
+• GOG: các đợt tặng và những trò chơi luôn không tốn tiền
+• IndieGala: các trò chơi được tặng tại đây
+• Prime Gaming: các trò chơi đi kèm gói thành viên Amazon Prime, nếu bạn có
+
+Theo mặc định, tiện ích thêm mọi thứ không tốn tiền, và theo thời gian có thể lên tới hàng nghìn tựa. Nếu bạn chỉ muốn các đợt tặng có thời hạn, hãy chọn như vậy trong cài đặt.
+
+Cách hoạt động
+• Tiện ích dùng các tài khoản bạn đã đăng nhập sẵn trong trình duyệt này. Nó không bao giờ hỏi mật khẩu và không bao giờ đọc mật khẩu.
+• Tiện ích chạy khi trình duyệt mở, sau đó vài giờ một lần, và khi có đợt tặng mới. Sau khi cài đặt, một trang giải thích tiện ích sử dụng những gì; lượt chạy đầu tiên bắt đầu khi bạn đồng ý.
+• Các cửa hàng được xử lý cùng lúc trong tab nền. Một nút để chạy hoặc dừng tất cả.
+• Khi cần bạn đăng nhập, giải captcha hay chấp nhận thỏa thuận cấp phép, tiện ích sẽ dừng và báo cho bạn. Tiện ích không giải captcha.
+
+An toàn và quyền riêng tư
+• Tiện ích không tiêu tiền: đơn hàng chỉ được đặt khi trang thanh toán hiện tổng là 0 hoặc cho biết món đó không tốn tiền.
+• Tiện ích không mở khóa nội dung trả phí và không vượt qua lớp bảo vệ nào. Nó chỉ làm đúng những gì các nút của cửa hàng vẫn làm.
+• Trên trang cửa hàng, tiện ích đọc xem bạn đã đăng nhập chưa, tên tài khoản, những gì bạn sở hữu, cùng nội dung trang sản phẩm và trang thanh toán. Thông tin này chỉ dùng để lấp đầy thư viện và cho bạn xem kết quả.
+• Cài đặt, lịch sử và nhật ký nằm lại trong trình duyệt này. Không gửi gì cho nhà phát triển; tiện ích chỉ liên lạc với trang của chính các cửa hàng.
+
+Nên biết
+• Bạn cần tài khoản cho mỗi cửa hàng sử dụng. Fab dùng tài khoản Epic Games, Prime Gaming dùng tài khoản Amazon có Prime. Có thể tắt cửa hàng bạn không dùng.
+• Tiện ích chỉ hoạt động khi trình duyệt đang mở.
+• Danh mục lớn được thêm dần từng chút, đợt tặng luôn được ưu tiên trước. Steam giới hạn số giấy phép mà một tài khoản có thể thêm trong thời gian ngắn.
+• DLC bị bỏ qua khi bạn không sở hữu trò chơi mà nó cần.
+• Trên GOG, nhận đợt tặng nghĩa là đồng ý nhận e-mail tiếp thị từ cửa hàng và đối tác của họ. Bạn có thể tắt các đợt tặng.
+• Có sẵn bằng 44 ngôn ngữ.
+
+Đây là dự án độc lập. Dự án không liên kết với và không được Epic Games, Valve, GOG, IndieGala hay Amazon bảo trợ. Điều khoản sử dụng của các cửa hàng có thể không cho phép nhận tự động; bạn tự chịu rủi ro khi dùng tiện ích.

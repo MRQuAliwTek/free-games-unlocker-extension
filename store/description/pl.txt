@@ -1,9 +1,12 @@
-Free Games Unlocker automatycznie zapełnia twoją bibliotekę tym, co rozdają Epic Games Store, Fab i Steam. Nie musisz już co tydzień sprawdzać trzech sklepów i klikać każdej oferty.
+Free Games Unlocker automatycznie zapełnia twoją bibliotekę tym, co rozdają Epic Games Store, Fab, Steam, GOG, IndieGala i Prime Gaming. Nie musisz już co tydzień sprawdzać sześciu sklepów i klikać każdej oferty.
 
 Co jest dodawane
 • Epic Games Store: cotygodniowe i codzienne darmowe gry oraz gry i DLC darmowe na stałe
 • Fab, sklep z assetami do Unreal Engine i innych silników: oferty czasowe i wszystkie pozostałe assety, które nic nie kosztują
 • Steam: gry i DLC rozdawane podczas promocji, które zostają u ciebie na zawsze, oraz gry free-to-play
+• GOG: rozdania i gry, które zawsze nic nie kosztują
+• IndieGala: gry, które tam są rozdawane
+• Prime Gaming: gry dołączone do członkostwa Amazon Prime, jeśli je masz
 
 Domyślnie dodawane jest wszystko, co nic nie kosztuje. Z czasem mogą to być tysiące pozycji. Jeśli chcesz tylko czasowych rozdań, wybierz to w ustawieniach.
 
@@ -20,10 +23,11 @@ Bezpieczeństwo i prywatność
 • Ustawienia, historia i dziennik zostają w tej przeglądarce. Nic nie jest wysyłane do twórcy; rozszerzenie łączy się tylko ze stronami samych sklepów.
 
 Warto wiedzieć
-• Potrzebujesz konta w każdym sklepie, z którego korzystasz: Epic Games (działa też w Fab) i Steam. Sklepy, z których nie korzystasz, możesz wyłączyć.
+• Potrzebujesz konta w każdym sklepie, z którego korzystasz. Fab działa na koncie Epic Games, a Prime Gaming na koncie Amazon z Prime. Sklepy, z których nie korzystasz, możesz wyłączyć.
 • Działa tylko wtedy, gdy przeglądarka jest otwarta.
 • Duże katalogi są dodawane stopniowo, a rozdania zawsze najpierw. Steam ogranicza liczbę licencji, które konto może dodać w krótkim czasie.
 • DLC jest pomijane, jeśli nie masz potrzebnej gry podstawowej.
-• Dostępne w 12 językach.
+• W GOG odebranie rozdania oznacza zgodę na e-maile marketingowe od sklepu i jego partnerów. Rozdania możesz wyłączyć.
+• Dostępne w 44 językach.
 
-To niezależny projekt. Nie jest powiązany z Epic Games ani z Valve i nie ma ich poparcia. Regulaminy sklepów mogą nie zezwalać na automatyczne odbieranie; korzystasz z rozszerzenia na własne ryzyko.
+To niezależny projekt. Nie jest powiązany z Epic Games, Valve, GOG, IndieGala ani Amazon i nie ma ich poparcia. Regulaminy sklepów mogą nie zezwalać na automatyczne odbieranie; korzystasz z rozszerzenia na własne ryzyko.

@@ -1,9 +1,12 @@
-Free Games Unlocker llena automáticamente tu biblioteca con lo que regalan la Epic Games Store, Fab y Steam. Ya no tienes que revisar tres tiendas cada semana ni hacer clic en cada oferta.
+Free Games Unlocker llena automáticamente tu biblioteca con lo que regalan la Epic Games Store, Fab, Steam, GOG, IndieGala y Prime Gaming. Ya no tienes que revisar seis tiendas cada semana ni hacer clic en cada oferta.
 
 Qué añade
 • Epic Games Store: los juegos gratis semanales y diarios, además de los títulos y DLC siempre gratuitos
 • Fab, el mercado de assets para Unreal Engine y otros motores: ofertas por tiempo limitado y todos los demás assets que no cuestan nada
 • Steam: juegos y DLC que se regalan durante una promoción y que te quedas para siempre, además de títulos free-to-play
+• GOG: promociones y los juegos que nunca cuestan nada
+• IndieGala: los juegos que regala
+• Prime Gaming: los juegos incluidos en una suscripción a Amazon Prime, si tienes una
 
 De forma predeterminada añade todo lo que no cuesta nada, lo que con el tiempo puede sumar miles de títulos. Si solo quieres las promociones por tiempo limitado, elígelo en la configuración.
 
@@ -20,10 +23,11 @@ Seguridad y privacidad
 • La configuración, el historial y el registro se quedan en este navegador. No se envía nada al desarrollador; la extensión solo se comunica con los sitios de las propias tiendas.
 
 Conviene saber
-• Necesitas una cuenta en cada tienda que uses: Epic Games (también sirve para Fab) y Steam. Las tiendas que no uses se pueden desactivar.
+• Necesitas una cuenta en cada tienda que uses. Fab funciona con la cuenta de Epic Games y Prime Gaming con una cuenta de Amazon que tenga Prime. Las tiendas que no uses se pueden desactivar.
 • Solo funciona mientras el navegador está abierto.
 • Los catálogos grandes se añaden poco a poco, siempre con las promociones primero. Steam limita cuántas licencias puede añadir una cuenta en poco tiempo.
 • Un DLC se omite si no tienes el juego base que necesita.
-• Disponible en 12 idiomas.
+• En GOG, conseguir una promoción significa aceptar correos publicitarios de la tienda y de sus socios. Puedes desactivar las promociones.
+• Disponible en 44 idiomas.
 
-Este es un proyecto independiente. No está afiliado a Epic Games ni a Valve, ni cuenta con su respaldo. Es posible que las condiciones de uso de las tiendas no permitan reclamar contenido automáticamente; usas la extensión bajo tu propia responsabilidad.
+Este es un proyecto independiente. No está afiliado a Epic Games, Valve, GOG, IndieGala ni Amazon, ni cuenta con su respaldo. Es posible que las condiciones de uso de las tiendas no permitan reclamar contenido automáticamente; usas la extensión bajo tu propia responsabilidad.

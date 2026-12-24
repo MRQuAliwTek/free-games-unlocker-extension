@@ -1,0 +1,33 @@
+Free Games Unlocker fyller automatisk biblioteket ditt med det Epic Games Store, Fab, Steam, GOG, IndieGala og Prime Gaming gir bort. Slutt å sjekke seks butikker hver uke og klikke deg gjennom hvert eneste tilbud.
+
+Dette legges til
+• Epic Games Store: de ukentlige og daglige gratisspillene, titler som alltid er gratis, og DLC
+• Fab, markedsplassen for assets til Unreal Engine og andre motorer: tidsbegrensede tilbud og alle andre assets som ikke koster noe
+• Steam: spill og DLC du får beholde etter en giveaway, og free-to-play-titler
+• GOG: giveaways og spillene som aldri koster noe
+• IndieGala: spillene som gis bort
+• Prime Gaming: spillene som følger med et Amazon Prime-medlemskap, hvis du har det
+
+Som standard legges alt som ikke koster noe til, og det kan med tiden bli tusenvis av titler. Vil du bare ha de tidsbegrensede giveawayene, velger du det i innstillingene.
+
+Slik virker det
+• Utvidelsen bruker kontoene du allerede er logget inn på i denne nettleseren. Den ber aldri om passordet ditt og leser det aldri.
+• Den kjører når nettleseren åpnes, deretter med noen timers mellomrom og når en ny giveaway starter. Etter installasjonen forklarer en side hva utvidelsen bruker; den første kjøringen begynner når du godtar.
+• Butikkene håndteres samtidig i bakgrunnsfaner. Én knapp starter eller stopper alt.
+• Når den trenger deg til en innlogging, en captcha eller en lisensavtale, stopper den og varsler deg. Den løser ikke captchaer.
+
+Sikkerhet og personvern
+• Den bruker ingen penger: en bestilling legges bare inn når kassen viser totalsum 0 eller sier at elementet ikke koster noe.
+• Den låser ikke opp betalt innhold og omgår ingen beskyttelse. Den gjør det butikkenes egne knapper gjør.
+• På butikksidene leser den om du er logget inn, kontonavnet ditt, hva du eier og teksten på produkt- og betalingssider. Dette brukes bare til å fylle biblioteket ditt og vise deg resultatet.
+• Innstillinger, historikk og logg blir i denne nettleseren. Ingenting sendes til utvikleren; utvidelsen kommuniserer bare med butikkenes egne nettsteder.
+
+Greit å vite
+• Du trenger en konto for hver butikk du bruker. Fab fungerer med Epic Games-kontoen, Prime Gaming med en Amazon-konto som har Prime. Butikker du ikke bruker, kan slås av.
+• Den virker bare mens nettleseren er åpen.
+• Store kataloger legges til litt etter litt, alltid med giveaways først. Steam begrenser hvor mange lisenser en konto kan legge til på kort tid.
+• DLC hoppes over når du ikke eier spillet det krever.
+• På GOG betyr det å hente en giveaway at du samtykker til markedsføring på e-post fra butikken og partnerne deres. Du kan slå av giveaways.
+• Tilgjengelig på 44 språk.
+
+Dette er et uavhengig prosjekt. Det er ikke tilknyttet eller godkjent av Epic Games, Valve, GOG, IndieGala eller Amazon. Butikkenes bruksvilkår tillater kanskje ikke automatisk henting; du bruker utvidelsen på eget ansvar.

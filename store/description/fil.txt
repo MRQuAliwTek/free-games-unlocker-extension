@@ -1,0 +1,33 @@
+Awtomatikong pinupuno ng Free Games Unlocker ang library mo ng mga ipinamimigay ng Epic Games Store, Fab, Steam, GOG, IndieGala at Prime Gaming. Hindi mo na kailangang silipin ang anim na store linggu-linggo at i-click ang bawat offer.
+
+Ano ang idinadagdag nito
+• Epic Games Store: ang mga lingguhan at araw-araw na libreng laro, mga permanenteng libreng title at DLC
+• Fab, ang asset marketplace para sa Unreal Engine at iba pang engine: mga offer na limitado ang panahon at lahat ng iba pang asset na walang bayad
+• Steam: mga laro at DLC na sa iyo na habambuhay kapag kinuha habang may giveaway, at mga free-to-play na title
+• GOG: mga giveaway at ang mga larong laging walang bayad
+• IndieGala: ang mga larong ipinamimigay nito
+• Prime Gaming: ang mga larong kasama sa Amazon Prime membership, kung mayroon ka
+
+Bilang default, idinadagdag nito ang lahat ng walang bayad, na puwedeng umabot sa libu-libong title sa katagalan. Kung mga giveaway na limitado ang panahon lang ang gusto mo, piliin iyon sa mga setting.
+
+Paano ito gumagana
+• Ginagamit nito ang mga account kung saan naka-sign in ka na sa browser na ito. Hindi nito kailanman hinihingi o binabasa ang password mo.
+• Tumatakbo ito kapag nagbukas ang browser, kada ilang oras pagkatapos noon, at kapag may nagsimulang bagong giveaway. Pagka-install, may page na nagpapaliwanag kung ano ang ginagamit ng extension; magsisimula ang unang run kapag pumayag ka.
+• Sabay-sabay na inaasikaso ang mga store sa mga tab sa background. Isang button lang ang magsisimula o hihinto sa lahat.
+• Kapag kailangan ka para sa sign-in, captcha o license agreement, humihinto ito at inaabisuhan ka. Hindi ito sumasagot ng captcha.
+
+Kaligtasan at privacy
+• Wala itong ginagastos na pera: naglalagay lang ito ng order kapag 0 ang kabuuan sa checkout o nakasaad na walang bayad ang item.
+• Hindi ito nagbubukas ng bayad na content at hindi lumalampas sa anumang proteksyon. Ginagawa lang nito ang ginagawa ng mga button ng mismong mga store.
+• Sa mga page ng store, binabasa nito kung naka-sign in ka, ang pangalan ng account mo, ang mga pag-aari mo, at ang text ng mga page ng produkto at checkout. Ginagamit lang ito para punuin ang library mo at ipakita sa iyo ang resulta.
+• Nananatili sa browser na ito ang mga setting, history at log. Walang ipinapadala sa developer; sa mga site lang ng mismong mga store nakikipag-ugnayan ang extension.
+
+Mabuting malaman
+• Kailangan mo ng account sa bawat store na gagamitin mo. Gumagana ang Fab gamit ang Epic Games account, at ang Prime Gaming gamit ang Amazon account na may Prime. Puwedeng i-off ang mga store na hindi mo ginagamit.
+• Gumagana lang ito habang nakabukas ang browser.
+• Unti-unting idinadagdag ang malalaking catalog, laging inuuna ang mga giveaway. Nililimitahan ng Steam kung ilang lisensya ang maidadagdag ng isang account sa maikling panahon.
+• Nilalaktawan ang DLC kapag wala ka ng larong kailangan nito.
+• Sa GOG, ang pagkuha ng giveaway ay pagpayag na makatanggap ng marketing e-mail mula sa store at sa mga partner nito. Puwede mong i-off ang mga giveaway.
+• Available sa 44 na wika.
+
+Isa itong independiyenteng proyekto. Hindi ito kaanib o ineendorso ng Epic Games, Valve, GOG, IndieGala o Amazon. Maaaring hindi pinapayagan ng mga tuntunin ng paggamit ng mga store ang awtomatikong pagkuha; ikaw ang mananagot sa paggamit mo ng extension.

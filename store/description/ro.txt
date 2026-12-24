@@ -1,0 +1,33 @@
+Free Games Unlocker îți umple automat biblioteca cu ce oferă Epic Games Store, Fab, Steam, GOG, IndieGala și Prime Gaming. Nu mai trebuie să verifici șase magazine în fiecare săptămână și să dai clic prin fiecare ofertă.
+
+Ce adaugă
+• Epic Games Store: jocurile gratuite săptămânale și zilnice, titluri permanent gratuite și DLC-uri
+• Fab, magazinul de resurse pentru Unreal Engine și alte motoare: oferte pe timp limitat și orice altă resursă care nu costă nimic
+• Steam: jocuri și DLC-uri pe care le poți păstra fără bani în timpul unui giveaway, plus titluri free-to-play
+• GOG: giveaway-uri și jocurile care nu costă niciodată nimic
+• IndieGala: jocurile pe care le dăruiește
+• Prime Gaming: jocurile incluse în abonamentul Amazon Prime, dacă ai unul
+
+În mod implicit adaugă tot ce nu costă nimic, iar în timp se pot aduna mii de titluri. Dacă vrei doar giveaway-urile pe timp limitat, alege asta în setări.
+
+Cum funcționează
+• Folosește conturile la care ești deja conectat în acest browser. Nu îți cere niciodată parola și nu o citește.
+• Rulează când se deschide browserul, apoi la fiecare câteva ore și când începe un giveaway nou. După instalare, o pagină explică ce folosește extensia; prima rulare începe după ce îți dai acordul.
+• Magazinele sunt parcurse în același timp, în file din fundal. Un singur buton pornește sau oprește totul.
+• Când are nevoie de tine pentru conectare, captcha sau un acord de licență, se oprește și te anunță. Nu rezolvă captcha.
+
+Siguranță și confidențialitate
+• Nu cheltuiește bani: o comandă se plasează doar când pagina de comandă arată un total de 0 sau spune că articolul nu costă nimic.
+• Nu deblochează conținut cu plată și nu ocolește nicio protecție. Face ce fac butoanele magazinelor.
+• Pe paginile magazinelor citește dacă te-ai conectat, numele contului, ce deții și textul paginilor de produs și de comandă. Folosește toate acestea doar ca să îți umple biblioteca și să îți arate rezultatul.
+• Setările, istoricul și jurnalul rămân în acest browser. Nimic nu se trimite dezvoltatorului; extensia comunică doar cu site-urile magazinelor.
+
+Bine de știut
+• Ai nevoie de un cont pentru fiecare magazin pe care îl folosești. Fab merge cu contul Epic Games, iar Prime Gaming cu un cont Amazon care are Prime. Magazinele pe care nu le folosești pot fi dezactivate.
+• Funcționează doar cât timp browserul este deschis.
+• Cataloagele mari se adaugă puțin câte puțin, iar giveaway-urile au mereu prioritate. Steam limitează câte licențe poate adăuga un cont într-un timp scurt.
+• Un DLC este omis când nu ai jocul de care are nevoie.
+• Pe GOG, revendicarea unui giveaway înseamnă că accepți să primești e-mailuri de marketing de la magazin și partenerii săi. Poți dezactiva giveaway-urile.
+• Disponibil în 44 de limbi.
+
+Acesta este un proiect independent. Nu este afiliat și nici aprobat de Epic Games, Valve, GOG, IndieGala sau Amazon. Termenii de utilizare ai magazinelor pot să nu permită revendicarea automată; folosești extensia pe propriul risc.

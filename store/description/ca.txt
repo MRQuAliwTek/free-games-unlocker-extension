@@ -1,0 +1,33 @@
+Free Games Unlocker omple automàticament la teva biblioteca amb el que regalen Epic Games Store, Fab, Steam, GOG, IndieGala i Prime Gaming. S'ha acabat mirar sis botigues cada setmana i clicar oferta per oferta.
+
+Què afegeix
+• Epic Games Store: els jocs gratis setmanals i diaris, els títols gratuïts per sempre i DLC
+• Fab, el mercat de recursos per a Unreal Engine i altres motors: les ofertes per temps limitat i qualsevol altre recurs que no costi res
+• Steam: jocs i DLC que són teus per sempre si els aconsegueixes durant un regal, i els títols free-to-play
+• GOG: els regals i els jocs que mai no costen res
+• IndieGala: els jocs que regala
+• Prime Gaming: els jocs inclosos amb la subscripció a Amazon Prime, si en tens
+
+Per defecte afegeix tot el que no costa res, cosa que amb el temps pot arribar a milers de títols. Si només vols els regals per temps limitat, tria-ho a la configuració.
+
+Com funciona
+• Fa servir els comptes en què ja has iniciat la sessió en aquest navegador. No et demana mai la contrasenya ni la llegeix mai.
+• S'executa quan s'obre el navegador, després cada poques hores i quan comença un nou regal. En instal·lar-la, una pàgina explica què fa servir l'extensió; la primera execució comença quan ho acceptes.
+• Les botigues es gestionen alhora en pestanyes en segon pla. Un sol botó ho inicia o ho atura tot.
+• Quan et necessita per iniciar la sessió, per un captcha o per un acord de llicència, s'atura i t'avisa. No resol captchas.
+
+Seguretat i privadesa
+• No gasta diners: només fa una comanda quan la pàgina de pagament mostra un total de 0 o diu que l'article no costa res.
+• No desbloqueja contingut de pagament ni se salta cap protecció. Fa el que fan els botons de les mateixes botigues.
+• A les pàgines de les botigues llegeix si has iniciat la sessió, el nom del compte, què tens i el text de les pàgines de producte i de pagament. Només ho fa servir per omplir la teva biblioteca i mostrar-te el resultat.
+• La configuració, l'historial i el registre es queden en aquest navegador. No s'envia res al desenvolupador; l'extensió només es comunica amb els llocs web de les botigues.
+
+Cal saber
+• Necessites un compte a cada botiga que facis servir. Fab funciona amb el compte d'Epic Games, i Prime Gaming amb un compte d'Amazon amb Prime. Les botigues que no facis servir es poden desactivar.
+• Només funciona mentre el navegador està obert.
+• Els catàlegs grans s'afegeixen a poc a poc, sempre primer els regals. Steam limita quantes llicències pot afegir un compte en poc temps.
+• Els DLC s'ometen si no tens el joc que necessiten.
+• A GOG, aconseguir un regal vol dir acceptar correus comercials de la botiga i els seus socis. Pots desactivar els regals.
+• Disponible en 44 idiomes.
+
+Aquest és un projecte independent. No està afiliat ni avalat per Epic Games, Valve, GOG, IndieGala ni Amazon. És possible que les condicions d'ús de les botigues no permetin l'obtenció automàtica; fas servir l'extensió sota la teva responsabilitat.

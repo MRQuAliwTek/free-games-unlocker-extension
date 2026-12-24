@@ -1,9 +1,12 @@
-O Free Games Unlocker enche sua biblioteca automaticamente com o que a Epic Games Store, a Fab e o Steam dão de graça. Você não precisa mais conferir três lojas toda semana nem clicar em cada oferta.
+O Free Games Unlocker enche sua biblioteca automaticamente com o que a Epic Games Store, a Fab, o Steam, a GOG, a IndieGala e o Prime Gaming dão de graça. Você não precisa mais conferir seis lojas toda semana nem clicar em cada oferta.
 
 O que é adicionado
 • Epic Games Store: os jogos grátis semanais e diários, além dos títulos e DLCs sempre gratuitos
 • Fab, o mercado de assets para Unreal Engine e outros motores: ofertas por tempo limitado e todos os outros assets que não custam nada
 • Steam: jogos e DLCs distribuídos de graça durante uma promoção e que ficam com você para sempre, além de títulos free-to-play
+• GOG: promoções e os jogos que nunca custam nada
+• IndieGala: os jogos que ela distribui
+• Prime Gaming: os jogos incluídos na assinatura Amazon Prime, se você tiver uma
 
 Por padrão, adiciona tudo o que não custa nada, o que com o tempo pode somar milhares de títulos. Se você só quer as promoções por tempo limitado, escolha isso nas configurações.
 
@@ -20,10 +23,11 @@ Segurança e privacidade
 • As configurações, o histórico e o registro ficam neste navegador. Nada é enviado ao desenvolvedor; a extensão só se comunica com os sites das próprias lojas.
 
 Bom saber
-• Você precisa de uma conta em cada loja que usar: Epic Games (vale também para a Fab) e Steam. As lojas que você não usa podem ser desativadas.
+• Você precisa de uma conta em cada loja que usar. A Fab funciona com a conta da Epic Games; o Prime Gaming, com uma conta Amazon que tenha Prime. As lojas que você não usa podem ser desativadas.
 • Só funciona enquanto o navegador está aberto.
 • Os catálogos grandes são adicionados aos poucos, sempre com as promoções primeiro. O Steam limita quantas licenças uma conta pode adicionar em pouco tempo.
 • Um DLC é ignorado se você não tem o jogo base necessário.
-• Disponível em 12 idiomas.
+• Na GOG, pegar uma promoção significa aceitar e-mails de marketing da loja e dos parceiros dela. Você pode desativar as promoções.
+• Disponível em 44 idiomas.
 
-Este é um projeto independente. Não é afiliado à Epic Games nem à Valve e não tem o apoio delas. Os termos de uso das lojas podem não permitir o resgate automático; você usa a extensão por sua conta e risco.
+Este é um projeto independente. Não é afiliado à Epic Games, à Valve, à GOG, à IndieGala nem à Amazon e não tem o apoio dessas empresas. Os termos de uso das lojas podem não permitir o resgate automático; você usa a extensão por sua conta e risco.

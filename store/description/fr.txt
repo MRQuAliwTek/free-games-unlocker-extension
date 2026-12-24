@@ -1,9 +1,12 @@
-Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’Epic Games Store, Fab et Steam offrent. Plus besoin de parcourir trois boutiques chaque semaine ni de cliquer sur chaque offre.
+Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’Epic Games Store, Fab, Steam, GOG, IndieGala et Prime Gaming offrent. Plus besoin de parcourir six boutiques chaque semaine ni de cliquer sur chaque offre.
 
 Ce qui est ajouté
 • Epic Games Store : les jeux gratuits de la semaine et du jour, ainsi que les titres et DLC gratuits en permanence
 • Fab, la place de marché d’assets pour Unreal Engine et d’autres moteurs : les offres à durée limitée et tous les autres assets qui ne coûtent rien
 • Steam : les jeux et DLC offerts pendant une promotion et que vous gardez ensuite, ainsi que les titres free-to-play
+• GOG : les offres à durée limitée et les jeux qui ne coûtent jamais rien
+• IndieGala : les jeux que la boutique offre
+• Prime Gaming : les jeux inclus dans un abonnement Amazon Prime, si vous en avez un
 
 Par défaut, tout ce qui ne coûte rien est ajouté, ce qui peut représenter des milliers de titres avec le temps. Si vous ne voulez que les offres à durée limitée, choisissez cette option dans les paramètres.
 
@@ -20,10 +23,11 @@ Sécurité et confidentialité
 • Les paramètres, l’historique et le journal restent dans ce navigateur. Rien n’est envoyé au développeur ; l’extension ne communique qu’avec les sites des boutiques.
 
 Bon à savoir
-• Il vous faut un compte pour chaque boutique utilisée : Epic Games (valable aussi pour Fab) et Steam. Vous pouvez désactiver les boutiques que vous n’utilisez pas.
+• Il vous faut un compte pour chaque boutique utilisée. Fab fonctionne avec le compte Epic Games, Prime Gaming avec un compte Amazon disposant de Prime. Vous pouvez désactiver les boutiques que vous n’utilisez pas.
 • L’extension ne fonctionne que lorsque le navigateur est ouvert.
 • Les grands catalogues sont ajoutés petit à petit, les offres à durée limitée toujours en premier. Steam limite le nombre de licences qu’un compte peut ajouter en peu de temps.
 • Un DLC est ignoré si vous ne possédez pas le jeu de base nécessaire.
-• Disponible en 12 langues.
+• Sur GOG, récupérer une offre signifie accepter les e-mails publicitaires de la boutique et de ses partenaires. Vous pouvez désactiver les offres.
+• Disponible en 44 langues.
 
-Ce projet est indépendant. Il n’est ni affilié à Epic Games ou à Valve, ni approuvé par ces sociétés. Les conditions d’utilisation des boutiques peuvent ne pas autoriser la récupération automatique ; vous utilisez l’extension à vos propres risques.
+Ce projet est indépendant. Il n’est ni affilié à Epic Games, Valve, GOG, IndieGala ou Amazon, ni approuvé par ces sociétés. Les conditions d’utilisation des boutiques peuvent ne pas autoriser la récupération automatique ; vous utilisez l’extension à vos propres risques.

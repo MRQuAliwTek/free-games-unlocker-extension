@@ -1,9 +1,12 @@
-Free Games Unlocker 会自动把 Epic Games Store、Fab 和 Steam 免费赠送的内容添加到你的库中。你不必再每周查看三家商店，也不用逐个点击领取。
+Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGala 和 Prime Gaming 免费赠送的内容添加到你的库中。你不必再每周查看六家商店，也不用逐个点击领取。
 
 会添加什么
 • Epic Games Store：每周和每日的免费游戏、永久免费的游戏和 DLC
 • Fab（面向虚幻引擎等引擎的素材市场）：限时免费素材，以及其他所有价格为 0 的素材
 • Steam：活动期间领取后可永久保留的游戏和 DLC，以及免费开玩的游戏
+• GOG：赠送活动，以及一直无需花钱的游戏
+• IndieGala：它赠送的游戏
+• Prime Gaming：Amazon Prime 会员包含的游戏（如果你有会员）
 
 默认会添加以上所有内容，时间一长可能多达数千项。如果只想要限时赠送的内容，可以在设置中选择。
 
@@ -20,10 +23,11 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab 和 Steam 免费赠送�
 • 设置、历史记录和日志都保留在此浏览器中。不会向开发者发送任何内容，扩展只与商店自己的网站通信。
 
 须知
-• 使用哪家商店，就需要哪家的账户：Epic Games（Fab 也通用）和 Steam。不用的商店可以关闭。
+• 使用哪家商店，就需要哪家的账户。Fab 使用 Epic Games 账户，Prime Gaming 使用带 Prime 会员的 Amazon 账户。不用的商店可以关闭。
 • 只有在浏览器打开时才会工作。
 • 庞大的目录会逐步添加，限时活动始终优先。Steam 限制账户在短时间内可添加的许可数量。
 • 如果你没有所需的本体游戏，对应的 DLC 会被跳过。
-• 支持 12 种语言。
+• 在 GOG 上领取赠送内容，即表示同意接收该商店及其合作伙伴的营销邮件。你可以关闭赠送领取。
+• 支持 44 种语言。
 
-这是一个独立项目，与 Epic Games 和 Valve 没有关联，也未获得其认可。商店的使用条款可能不允许自动领取；使用本扩展的风险由你自行承担。
+这是一个独立项目，与 Epic Games、Valve、GOG、IndieGala 和 Amazon 没有关联，也未获得其认可。商店的使用条款可能不允许自动领取；使用本扩展的风险由你自行承担。

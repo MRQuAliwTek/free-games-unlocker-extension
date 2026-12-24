@@ -1,0 +1,33 @@
+A Free Games Unlocker automatikusan megtölti a könyvtáradat azzal, amit az Epic Games Store, a Fab, a Steam, a GOG, az IndieGala és a Prime Gaming ingyen ad. Nem kell többé hetente hat áruházat végignézni és minden ajánlaton átkattintani magad.
+
+Mit ad hozzá
+• Epic Games Store: a heti és napi ajándékjátékok, az állandóan díjmentes címek és DLC-k
+• Fab, az Unreal Engine és más motorok eszközpiactere: időkorlátos ajánlatok és minden más, ami nem kerül semmibe
+• Steam: az akció alatt megtartható játékok és DLC-k, valamint a free-to-play címek
+• GOG: ajándékakciók és a soha semmibe nem kerülő játékok
+• IndieGala: az általa ajándékba adott játékok
+• Prime Gaming: az Amazon Prime-tagsággal járó játékok, ha van ilyened
+
+Alapból mindent hozzáad, ami nem kerül semmibe, és ez idővel több ezer cím is lehet. Ha csak az időkorlátos akciókat szeretnéd, ezt választhatod a beállításokban.
+
+Hogyan működik
+• Azokat a fiókokat használja, amelyekbe ebben a böngészőben már be vagy jelentkezve. Soha nem kéri és nem olvassa a jelszavadat.
+• A böngésző megnyitásakor fut, utána néhány óránként, és amikor új ajándékakció indul. Telepítés után egy oldal elmagyarázza, mit használ a bővítmény; az első futás akkor kezdődik, amikor elfogadod.
+• Az áruházakat egyszerre, háttérlapokon kezeli. Egyetlen gomb indít vagy állít le mindent.
+• Ha bejelentkezés, captcha vagy licencszerződés miatt szükség van rád, megáll és értesít. Captchát nem old meg.
+
+Biztonság és adatvédelem
+• Nem költ pénzt: csak akkor ad le rendelést, ha a pénztár 0 végösszeget mutat, vagy azt írja, hogy a tétel nem kerül semmibe.
+• Nem old fel fizetős tartalmat, és nem kerül meg semmilyen védelmet. Azt teszi, amit az áruházak saját gombjai.
+• Az áruházak oldalain beolvassa, hogy be vagy-e jelentkezve, a fiókod nevét, mid van meg, valamint a termék- és pénztároldalak szövegét. Ezt csak a könyvtárad feltöltésére és az eredmény megjelenítésére használja.
+• A beállítások, az előzmények és a napló ebben a böngészőben maradnak. A fejlesztőhöz semmi sem kerül; a bővítmény csak az áruházak saját oldalaival kommunikál.
+
+Jó tudni
+• Minden használt áruházhoz fiók kell. A Fab az Epic Games-fiókkal működik, a Prime Gaming pedig egy Prime-mal rendelkező Amazon-fiókkal. A nem használt áruházak kikapcsolhatók.
+• Csak nyitott böngésző mellett működik.
+• A nagy katalógusok apránként kerülnek be, az ajándékakciók mindig elsőként. A Steam korlátozza, hány licenc adható egy fiókhoz rövid idő alatt.
+• A DLC kimarad, ha nincs meg a hozzá szükséges játék.
+• A GOG áruházban egy ajándékakció beváltása azzal jár, hogy hozzájárulsz az áruház és partnerei marketing e-mailjeihez. Az akciók kikapcsolhatók.
+• 44 nyelven érhető el.
+
+Ez egy független projekt. Nem áll kapcsolatban az Epic Games, a Valve, a GOG, az IndieGala vagy az Amazon céggel, és egyikük sem hagyta jóvá. Az áruházak felhasználási feltételei talán nem engedik az automatikus beváltást; a bővítményt saját felelősségedre használod.
