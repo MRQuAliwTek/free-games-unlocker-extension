@@ -4,7 +4,7 @@
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · **Polski** · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
 
-Free Games Unlocker automatycznie zapełnia twoją bibliotekę tym, co rozdają Epic Games Store, Fab, Steam, GOG, IndieGala i Prime Gaming. Nie musisz już co tydzień sprawdzać sześciu sklepów i klikać każdej oferty.
+Free Games Unlocker automatycznie zapełnia twoją bibliotekę tym, co rozdają Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming i itch.io. Nie musisz już co tydzień sprawdzać siedmiu sklepów i klikać każdej oferty.
 
 <p align="center">
   <img src="../store/screenshots/pl/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker automatycznie zapełnia twoją bibliotekę tym, co rozdają 
 - **GOG**: rozdania i gry, które zawsze nic nie kosztują
 - **IndieGala**: gry, które tam są rozdawane
 - **Prime Gaming**: gry dołączone do członkostwa Amazon Prime, jeśli je masz
+- **itch.io**: płatne gry z rabatem 100%, które twórca pozwala zatrzymać
 
 Domyślnie dodawane jest wszystko, co nic nie kosztuje. Z czasem mogą to być tysiące pozycji. Jeśli chcesz tylko czasowych rozdań, wybierz to w ustawieniach.
 
@@ -29,13 +30,14 @@ Domyślnie dodawane jest wszystko, co nic nie kosztuje. Z czasem mogą to być t
 - Rozszerzenie korzysta z kont zalogowanych już w tej przeglądarce. Nigdy nie prosi o hasło i go nie odczytuje.
 - Uruchamia się po otwarciu przeglądarki, potem co kilka godzin i gdy zaczyna się nowe rozdanie. Po instalacji otwiera się strona z informacją, z czego korzysta rozszerzenie; pierwsze uruchomienie następuje po wyrażeniu zgody.
 - Sklepy są obsługiwane jednocześnie w kartach w tle. Jeden przycisk uruchamia lub zatrzymuje wszystko.
+- Z Humble Bundle rozszerzenie niczego nie dodaje, tylko daje znać, gdy jakaś gra jest tam rozdawana; odbierasz ją samodzielnie. Na początku jest to wyłączone, bo strona nie zezwala na narzędzia automatyczne.
 
 ## Instalacja
 
 1. Pobierz to repozytorium (**Code → Download ZIP**) i rozpakuj je do folderu, który zachowasz. Przeglądarka wczytuje z niego rozszerzenie, więc później go nie przenoś ani nie usuwaj.
 2. Otwórz `chrome://extensions` (w Edge `edge://extensions`) i włącz **Tryb dewelopera**.
 3. Kliknij **Załaduj rozpakowane** i wskaż folder, w którym jest `manifest.json`.
-4. W tej samej przeglądarce zaloguj się do sklepów, z których korzystasz: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home).
+4. W tej samej przeglądarce zaloguj się do sklepów, z których korzystasz: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login).
 5. Strona ustawień otworzy się sama i wyjaśni, z czego korzysta rozszerzenie. Kliknij **Zgadzam się, uruchom**, a zacznie się pierwsze uruchomienie.
 
 Rozszerzenie działa w Chrome, Edge i innych przeglądarkach Chromium od wersji 116. Nazwy przycisków mogą się nieco różnić zależnie od przeglądarki.
@@ -63,12 +65,13 @@ Rozszerzenie nie rozwiązuje captchy i nie wpisuje haseł. Zatrzymuje się, poka
 | Fab odmawia dodania (401) | Dodaj raz ręcznie dowolną darmową treść na fab.com, aby zaakceptować warunki. |
 | Gra z Prime wymaga połączonego konta | Otwórz stronę gry i połącz raz swoje konto w tamtym sklepie z kontem Amazon. Następne uruchomienie odbierze grę. |
 | Gra z Prime przychodzi z kodem | Okno rozszerzenia pokazuje kod. Kliknij **Zrealizuj**, wpisz kod w tamtym sklepie, a potem kliknij **Gotowe**. |
+| Na Humble Bundle jest rozdawana gra (jeśli masz ten sklep włączony) | Otwórz stronę i odbierz ją tam; rozszerzenie zostawia to tobie. |
 
 ### Ustawienia
 
 | Ustawienie | Domyślnie | Opis |
 |---|---|---|
-| Co pobierać? | Pobieraj wszystkie darmowe gry | Wybór dotyczy wszystkich sklepów. IndieGala i Prime Gaming mają tylko rozdania, więc tam obie opcje działają tak samo. |
+| Co pobierać? | Pobieraj wszystkie darmowe gry | Wybór ma znaczenie dla Epic, Fab, Steam i GOG. W pozostałych sklepach chodzi tylko o rozdania, więc tam obie opcje działają tak samo. |
 | Uruchamiaj po otwarciu przeglądarki | Wł. | Uruchamia wszystkie platformy razem kilka sekund po otwarciu przeglądarki (lub jej pierwszego okna). |
 | Odstęp sprawdzania (godziny) | 4 | Uruchamia się też samo, gdy zaczyna się nowe rozdanie. Platformy działają jednocześnie w osobnych kartach. |
 | Pokazuj karty robocze na pierwszym planie | Wył. | Domyślnie otwierają się w tle. Włącz, aby obserwować, co się dzieje. |
@@ -78,6 +81,8 @@ Rozszerzenie nie rozwiązuje captchy i nie wpisuje haseł. Zatrzymuje się, poka
 | Fab: Kanał | Wszystkie (każdy silnik / format) | Wybierz, jeśli chcesz darmowe treści tylko dla określonego silnika / formatu. |
 | Steam: Maksymalna liczba licencji na uruchomienie | 20 | Steam pozwala kontu dodać około 30 darmowych licencji na 1,5 godziny; rozszerzenie nie przekracza w tym czasie 25 i czeka 1 godzinę, gdy osiągnie limit. |
 | GOG: Odbieraj rozdania | Wł. | GOG oczekuje czegoś w zamian: kto odbiera rozdanie, zgadza się na e-maile marketingowe od GOG i jego partnerów. Z e-maili możesz zrezygnować na swoim koncie GOG. |
+| itch.io: Zasoby, narzędzia, komiksy i inne | Wył. | Dodaje też zasoby do gier, narzędzia, komiksy, książki i ścieżki dźwiękowe. Gdy wyłączone, tylko gry. |
+| Humble Bundle | Wył. | Na początku wyłączone, bo ta strona nie zezwala na narzędzia automatyczne; włączenie to twoja decyzja. Rozszerzenie zagląda wtedy raz dziennie na stronę sklepu i daje znać, gdy jakaś gra jest za darmo. Odbierasz ją samodzielnie. |
 
 ## Bezpieczeństwo i prywatność
 
@@ -95,11 +100,12 @@ Szczegóły są w [polityce prywatności](../PRIVACY.md) (po angielsku).
 - Duże katalogi są dodawane stopniowo, a rozdania zawsze najpierw. Steam ogranicza liczbę licencji, które konto może dodać w krótkim czasie.
 - DLC jest pomijane, jeśli nie masz potrzebnej gry podstawowej.
 - W GOG odebranie rozdania oznacza zgodę na e-maile marketingowe od sklepu i jego partnerów. Rozdania możesz wyłączyć.
+- To, co na itch.io jest zawsze darmowe, można tylko pobrać, a nie dodać do biblioteki.
 
 ## Licencja
 
 [GPL-3.0](../LICENSE)
 
-To niezależny projekt. Nie jest powiązany z Epic Games, Valve, GOG, IndieGala ani Amazon i nie ma ich poparcia. Regulaminy sklepów mogą nie zezwalać na automatyczne odbieranie; korzystasz z rozszerzenia na własne ryzyko.
+To niezależny projekt. Nie jest powiązany z Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ani Humble Bundle i nie ma ich poparcia. Regulaminy sklepów mogą nie zezwalać na automatyczne odbieranie; korzystasz z rozszerzenia na własne ryzyko.
 
 Informacje dla programistów są w [angielskim README](../README.md#development).

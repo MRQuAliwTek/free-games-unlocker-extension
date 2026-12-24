@@ -4,7 +4,7 @@
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **简体中文**
 
-Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGala 和 Prime Gaming 免费赠送的内容添加到你的库中。你不必再每周查看六家商店，也不用逐个点击领取。
+Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGala、Prime Gaming 和 itch.io 免费赠送的内容添加到你的库中。你不必再每周查看七家商店，也不用逐个点击领取。
 
 <p align="center">
   <img src="../store/screenshots/zh_CN/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 - **GOG**：赠送活动，以及一直无需花钱的游戏
 - **IndieGala**：它赠送的游戏
 - **Prime Gaming**：Amazon Prime 会员包含的游戏（如果你有会员）
+- **itch.io**：享有 100% 折扣、且开发者允许保留的付费游戏
 
 默认会添加以上所有内容，时间一长可能多达数千项。如果只想要限时赠送的内容，可以在设置中选择。
 
@@ -29,13 +30,14 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 - 使用你已在此浏览器中登录的账户。绝不会索要或读取你的密码。
 - 打开浏览器时运行，之后每隔几小时运行一次，新的赠送活动开始时也会运行。安装后会打开一个页面，说明扩展使用哪些信息；你同意后才会开始首次运行。
 - 各商店在后台标签页中同时处理。一个按钮即可全部开始或全部停止。
+- 扩展不会添加 Humble Bundle 的任何内容，只在那里赠送游戏时告诉你，由你自己领取。该网站不允许使用自动工具，所以此功能起初是关闭的。
 
 ## 安装
 
 1. 下载本仓库（**Code → Download ZIP**），解压到一个会一直保留的文件夹。浏览器从该文件夹加载扩展，之后请不要移动或删除它。
 2. 打开 `chrome://extensions`（Edge 中为 `edge://extensions`），开启**开发者模式**。
 3. 点击**加载未打包的扩展程序**，选择包含 `manifest.json` 的文件夹。
-4. 在同一浏览器中登录你使用的商店：[Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home)
+4. 在同一浏览器中登录你使用的商店：[Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login)
 5. 设置页面会自动打开，说明扩展会使用哪些信息。点击**同意并开始**，首次运行就会开始。
 
 适用于 Chrome、Edge 和其他 Chromium 浏览器（116 及以上版本）。按钮名称在不同浏览器中可能略有不同。
@@ -63,12 +65,13 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 | Fab 拒绝添加（401） | 在 fab.com 上手动添加一次任意免费内容，以同意其条款。 |
 | Prime 游戏需要关联账户 | 打开游戏页面，将你在该商店的账户与 Amazon 关联一次。下次运行时会领取游戏。 |
 | Prime 游戏附带兑换码 | 扩展窗口会显示兑换码。点击**兑换**，在该商店输入兑换码，然后点击**完成**。 |
+| Humble Bundle 正在赠送游戏（如果你开启了它） | 打开页面自己领取；扩展不会代为领取。 |
 
 ### 设置
 
 | 设置 | 默认 | 说明 |
 |---|---|---|
-| 领取什么？ | 领取所有免费游戏 | 此选择适用于所有商店。IndieGala 和 Prime Gaming 只有赠送活动，因此两个选项在这两家效果相同。 |
+| 领取什么？ | 领取所有免费游戏 | 此选择对 Epic、Fab、Steam 和 GOG 有影响。其他商店只涉及赠送活动，因此两个选项在那里效果相同。 |
 | 打开浏览器时运行 | 开启 | 在浏览器（或其第一个窗口）打开几秒钟后，同时启动所有平台。 |
 | 检查间隔（小时） | 4 | 新的免费活动开始时也会自动运行。各平台会在不同的标签页中同时运行。 |
 | 将工作标签页置于前台 | 关闭 | 默认在后台打开。开启后可以查看运行过程。 |
@@ -78,6 +81,8 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 | Fab: 频道 | 全部（任何引擎 / 格式） | 如果只想要特定引擎 / 格式的免费内容，请选择一个。 |
 | Steam: 每次运行最多许可数 | 20 | Steam 允许每个账户每 1.5 小时添加约 30 个免费许可；扩展在这段时间内不超过 25 个，达到上限时会等待 1 小时。 |
 | GOG: 领取赠送内容 | 开启 | 作为交换，GOG 要求：领取赠送内容即表示同意接收 GOG 及其合作伙伴的营销邮件。你可以在 GOG 账户中退订。 |
+| itch.io: 素材、工具、漫画等 | 关闭 | 同时添加游戏素材、工具、漫画、书籍和原声音乐。关闭时只添加游戏。 |
+| Humble Bundle | 关闭 | 起初是关闭的，因为该网站不允许使用自动工具；是否开启由你决定。开启后，扩展每天查看一次商店页面，有游戏免费时会告诉你，由你自己领取。 |
 
 ## 安全与隐私
 
@@ -95,11 +100,12 @@ Free Games Unlocker 会自动把 Epic Games Store、Fab、Steam、GOG、IndieGal
 - 庞大的目录会逐步添加，限时活动始终优先。Steam 限制账户在短时间内可添加的许可数量。
 - 如果你没有所需的本体游戏，对应的 DLC 会被跳过。
 - 在 GOG 上领取赠送内容，即表示同意接收该商店及其合作伙伴的营销邮件。你可以关闭赠送领取。
+- itch.io 上始终免费的内容只能下载，不能添加到库中。
 
 ## 许可证
 
 [GPL-3.0](../LICENSE)
 
-这是一个独立项目，与 Epic Games、Valve、GOG、IndieGala 和 Amazon 没有关联，也未获得其认可。商店的使用条款可能不允许自动领取；使用本扩展的风险由你自行承担。
+这是一个独立项目，与 Epic Games、Valve、GOG、IndieGala、Amazon、itch.io 和 Humble Bundle 没有关联，也未获得其认可。商店的使用条款可能不允许自动领取；使用本扩展的风险由你自行承担。
 
 开发说明见[英文 README](../README.md#development)。

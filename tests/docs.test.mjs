@@ -48,7 +48,7 @@ test('the readmes use the real names of the buttons and settings', () => {
     const t = textsOf(code);
     for (const key of ['consent.agree', 'popup.startAll', 'popup.stopAll', 'popup.run', 'popup.stop', 'popup.pause', 'popup.redeem', 'popup.codeDone']) assert.ok(text.includes(`**${t[key]}**`), `${file}: ${key}`);
     for (const key of ['opt.modeTitle', 'opt.runOnStartup', 'opt.interval', 'opt.showTabs', 'opt.autoAccept']) assert.ok(text.includes(`| ${t[key]} |`), `${file}: ${key}`);
-    for (const key of ['opt.epicAddons', 'opt.epicMax', 'opt.fabChannel', 'opt.steamMax', 'opt.gogGiveaways']) assert.ok(text.includes(`: ${t[key]} |`), `${file}: ${key}`);
+    for (const key of ['opt.epicAddons', 'opt.epicMax', 'opt.fabChannel', 'opt.steamMax', 'opt.gogGiveaways', 'opt.itchOthers']) assert.ok(text.includes(`: ${t[key]} |`), `${file}: ${key}`);
   }
 });
 

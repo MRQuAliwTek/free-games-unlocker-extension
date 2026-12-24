@@ -4,7 +4,7 @@
 
 [English](../README.md) · **Türkçe** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
 
-Free Games Unlocker; Epic Games Store, Fab, Steam, GOG, IndieGala ve Prime Gaming'in ücretsiz dağıttığı içerikleri otomatik olarak kütüphanene ekler. Artık her hafta altı mağazayı kontrol edip her teklifi tek tek almana gerek yok.
+Free Games Unlocker; Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming ve itch.io'nun ücretsiz dağıttığı içerikleri otomatik olarak kütüphanene ekler. Artık her hafta yedi mağazayı kontrol edip her teklifi tek tek almana gerek yok.
 
 <p align="center">
   <img src="../store/screenshots/tr/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker; Epic Games Store, Fab, Steam, GOG, IndieGala ve Prime Gamin
 - **GOG**: kampanya oyunları ve fiyatı hep 0 olan oyunlar
 - **IndieGala**: dağıttığı oyunlar
 - **Prime Gaming**: varsa Amazon Prime üyeliğine dahil olan oyunlar
+- **itch.io**: geliştiricisi kütüphanende tutmana izin veriyorsa, %100 indirimli paralı oyunlar
 
 Varsayılan ayarda fiyatı 0 olan her şeyi ekler; bu, zamanla binlerce içerik demek olabilir. Yalnızca sınırlı süreli kampanyaları istiyorsan ayarlardan bunu seç.
 
@@ -29,13 +30,14 @@ Varsayılan ayarda fiyatı 0 olan her şeyi ekler; bu, zamanla binlerce içerik 
 - Bu tarayıcıda zaten giriş yaptığın hesapları kullanır. Şifreni hiçbir zaman istemez ve okumaz.
 - Tarayıcı açılınca, sonra birkaç saatte bir ve yeni bir kampanya başladığında çalışır. Kurulumdan sonra açılan sayfa, eklentinin neleri kullandığını anlatır; ilk çalışma sen onaylayınca başlar.
 - Mağazalar arka plan sekmelerinde aynı anda işlenir. Tek düğme hepsini başlatır ya da durdurur.
+- Eklenti Humble Bundle'dan bir şey eklemez; orada bir oyun dağıtıldığında yalnızca haber verir, oyunu kendin alırsın. Site otomatik araçlara izin vermediği için bu, başlangıçta kapalıdır.
 
 ## Kurulum
 
 1. Bu depoyu indir (**Code → Download ZIP**) ve kalıcı bir klasöre çıkar. Tarayıcı eklentiyi bu klasörden yükler; klasörü sonradan taşıma ya da silme.
 2. `chrome://extensions` sayfasını aç (Edge’de `edge://extensions`) ve **Geliştirici modu** seçeneğini etkinleştir.
 3. **Paketlenmemiş öğe yükle** düğmesine tıkla ve içinde `manifest.json` olan klasörü seç.
-4. Kullandığın mağazalarda aynı tarayıcıda oturum aç: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home).
+4. Kullandığın mağazalarda aynı tarayıcıda oturum aç: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login).
 5. Ayarlar sayfası kendiliğinden açılır ve eklentinin neleri kullandığını anlatır. **Onayla ve başlat** düğmesine bastığında ilk çalışma başlar.
 
 Chrome, Edge ve diğer Chromium tarayıcılarında 116. sürümden itibaren çalışır. Düğme adları tarayıcıya göre biraz değişebilir.
@@ -63,12 +65,13 @@ Eklenti captcha çözmez ve parola girmez. Durur, simgesinde **!** gösterir ve 
 | Fab öğe eklemeyi reddediyor (401) | Kullanım şartlarını kabul etmek için fab.com’da herhangi bir ücretsiz öğeyi bir kez elle ekle. |
 | Bir Prime oyunu için hesap bağlamak gerekiyor | Oyunun sayfasını aç ve o mağazadaki hesabını bir kez Amazon'a bağla. Oyun sonraki çalışmada alınır. |
 | Bir Prime oyunu kodla geliyor | Kod eklentinin penceresinde görünür. **Kodu kullan** düğmesine bas, kodu o mağazada gir, sonra **Kullandım** düğmesine bas. |
+| Humble Bundle'da bir oyun dağıtılıyor (açtıysan) | Sayfayı açıp oyunu oradan al; eklenti bu adımı sana bırakır. |
 
 ### Ayarlar
 
 | Ayar | Varsayılan | Açıklama |
 |---|---|---|
-| Neler alınsın? | Bütün ücretsiz oyunları al | Seçim tüm mağazalar için geçerlidir. IndieGala ve Prime Gaming’de yalnızca kampanyalar bulunduğundan orada iki seçim de aynı işi yapar. |
+| Neler alınsın? | Bütün ücretsiz oyunları al | Seçim Epic, Fab, Steam ve GOG için önemlidir. Diğer mağazalarda yalnızca kampanyalar söz konusu olduğundan orada iki seçim de aynı işi yapar. |
 | Tarayıcı açılınca çalıştır | Açık | Tarayıcı (ya da ilk penceresi) açıldıktan birkaç saniye sonra tüm platformları birlikte başlatır. |
 | Kontrol sıklığı (saat) | 4 | Ayrıca yeni kampanya başladığında kendiliğinden çalışır. Platformlar ayrı sekmelerde aynı anda çalışır. |
 | Çalışma sekmelerini öne getir | Kapalı | Varsayılan olarak arka planda açılırlar. Ne olduğunu izlemek istersen aç. |
@@ -78,6 +81,8 @@ Eklenti captcha çözmez ve parola girmez. Durur, simgesinde **!** gösterir ve 
 | Fab: Kanal | Tümü (her motor / format) | Yalnızca belirli bir motor/format için ücretsiz içerikleri almak istersen seç. |
 | Steam: Çalışma başına en fazla lisans | 20 | Steam bir hesaba yaklaşık 1,5 saatte en fazla 30 ücretsiz lisans ekletiyor; eklenti bu sürede 25’i geçmez, sınıra takılırsa 1 saat bekler. |
 | GOG: Kampanya oyunlarını al | Açık | GOG bunun karşılığında şunu ister: Kampanya oyunu alan kişi, GOG’un ve ortaklarının tanıtım e-postalarını kabul eder. Aboneliği GOG hesabından iptal edebilirsin. |
+| itch.io: Varlıklar, araçlar, çizgi romanlar ve diğerleri | Kapalı | Oyun varlıklarını, araçları, çizgi romanları, kitapları ve oyun müziklerini de ekler. Kapalıyken yalnızca oyunlar eklenir. |
+| Humble Bundle | Kapalı | Bu site otomatik araçlara izin vermediği için başlangıçta kapalıdır; açmak senin kararındır. Açarsan eklenti mağaza sayfasına günde bir kez bakar ve bir oyun ücretsiz olduğunda haber verir. Oyunu kendin alırsın. |
 
 ## Güvenlik ve gizlilik
 
@@ -95,11 +100,12 @@ Ayrıntılar [gizlilik politikasında](PRIVACY.tr.md).
 - Büyük kataloglar azar azar eklenir, kampanyalar her zaman önce gelir. Steam, bir hesabın kısa sürede ekleyebileceği lisans sayısını sınırlar.
 - Gerekli ana oyun sende yoksa DLC atlanır.
 - GOG'da kampanya oyunu almak, mağazanın ve ortaklarının tanıtım e-postalarını kabul etmek demektir. Kampanyaları kapatabilirsin.
+- itch.io'da hep ücretsiz olanlar yalnızca indirilebilir, kütüphaneye eklenemez.
 
 ## Lisans
 
 [GPL-3.0](../LICENSE)
 
-Bu bağımsız bir projedir. Epic Games, Valve, GOG, IndieGala veya Amazon ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Mağazaların kullanım koşulları otomatik alıma izin vermeyebilir; kullanım riski sana aittir.
+Bu bağımsız bir projedir. Epic Games, Valve, GOG, IndieGala, Amazon, itch.io veya Humble Bundle ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Mağazaların kullanım koşulları otomatik alıma izin vermeyebilir; kullanım riski sana aittir.
 
 Geliştirme notları [İngilizce README](../README.md#development) içindedir.

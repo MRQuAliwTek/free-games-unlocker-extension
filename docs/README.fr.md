@@ -4,7 +4,7 @@
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
 
-Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’Epic Games Store, Fab, Steam, GOG, IndieGala et Prime Gaming offrent. Plus besoin de parcourir six boutiques chaque semaine ni de cliquer sur chaque offre.
+Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming et itch.io offrent. Plus besoin de parcourir sept boutiques chaque semaine ni de cliquer sur chaque offre.
 
 <p align="center">
   <img src="../store/screenshots/fr/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker remplit automatiquement votre bibliothèque avec ce que l’
 - **GOG** : les offres à durée limitée et les jeux qui ne coûtent jamais rien
 - **IndieGala** : les jeux que la boutique offre
 - **Prime Gaming** : les jeux inclus dans un abonnement Amazon Prime, si vous en avez un
+- **itch.io** : les jeux payants remisés à 100 % que le développeur permet de garder
 
 Par défaut, tout ce qui ne coûte rien est ajouté, ce qui peut représenter des milliers de titres avec le temps. Si vous ne voulez que les offres à durée limitée, choisissez cette option dans les paramètres.
 
@@ -29,13 +30,14 @@ Par défaut, tout ce qui ne coûte rien est ajouté, ce qui peut représenter de
 - L’extension utilise les comptes auxquels vous êtes déjà connecté dans ce navigateur. Elle ne demande jamais votre mot de passe et ne le lit pas.
 - Elle s’exécute à l’ouverture du navigateur, puis à intervalles de quelques heures, et quand une nouvelle offre commence. Après l’installation, une page explique ce que l’extension utilise ; la première exécution démarre quand vous donnez votre accord.
 - Les boutiques sont traitées en même temps dans des onglets en arrière-plan. Un seul bouton lance ou arrête tout.
+- L’extension n’ajoute rien depuis Humble Bundle : elle vous prévient seulement quand un jeu y est offert, et vous le récupérez vous-même. C’est désactivé au départ, car le site n’autorise pas les outils automatiques.
 
 ## Installation
 
 1. Téléchargez ce dépôt (**Code → Download ZIP**) et décompressez-le dans un dossier que vous garderez. Le navigateur charge l’extension depuis ce dossier : ne le déplacez pas et ne le supprimez pas ensuite.
 2. Ouvrez `chrome://extensions` (dans Edge, `edge://extensions`) et activez le **Mode développeur**.
 3. Cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier qui contient `manifest.json`.
-4. Dans le même navigateur, connectez-vous aux boutiques que vous utilisez : [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home).
+4. Dans le même navigateur, connectez-vous aux boutiques que vous utilisez : [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login).
 5. La page des paramètres s’ouvre toute seule et explique ce que l’extension utilise. Cliquez sur **Accepter et lancer** et la première exécution commence.
 
 L’extension fonctionne dans Chrome, Edge et les autres navigateurs Chromium à partir de la version 116. Le nom des boutons peut varier un peu d’un navigateur à l’autre.
@@ -63,12 +65,13 @@ L’extension ne résout pas les captchas et ne saisit aucun mot de passe. Elle 
 | Fab refuse l’ajout (401) | Ajoutez une fois à la main n’importe quel contenu gratuit sur fab.com pour accepter les conditions. |
 | Un jeu Prime nécessite un compte associé | Ouvrez la page du jeu et associez une fois à Amazon votre compte dans cette boutique. La prochaine exécution récupère le jeu. |
 | Un jeu Prime est fourni avec un code | La fenêtre de l’extension affiche le code. Cliquez sur **Utiliser**, saisissez-le dans cette boutique, puis cliquez sur **Terminé**. |
+| Un jeu est offert sur Humble Bundle (si vous l’avez activé) | Ouvrez la page pour le récupérer vous-même ; l’extension ne le fait pas à votre place. |
 
 ### Paramètres
 
 | Paramètre | Par défaut | Description |
 |---|---|---|
-| Que récupérer ? | Récupérer tous les jeux gratuits | Le choix s’applique à toutes les boutiques. IndieGala et Prime Gaming n’ont que des offres, les deux choix y font donc la même chose. |
+| Que récupérer ? | Récupérer tous les jeux gratuits | Le choix compte pour Epic, Fab, Steam et GOG. Dans les autres boutiques, il ne s’agit que d’offres, les deux choix y font donc la même chose. |
 | Lancer à l’ouverture du navigateur | Activé | Lance toutes les plateformes ensemble quelques secondes après l’ouverture du navigateur (ou de sa première fenêtre). |
 | Intervalle de vérification (heures) | 4 | Elle s’exécute aussi d’elle-même quand une nouvelle offre commence. Les plateformes s’exécutent en même temps dans des onglets séparés. |
 | Afficher les onglets de travail au premier plan | Désactivé | Ils s’ouvrent en arrière-plan par défaut. Activez pour observer ce qui se passe. |
@@ -78,6 +81,8 @@ L’extension ne résout pas les captchas et ne saisit aucun mot de passe. Elle 
 | Fab: Canal | Tous (chaque moteur / format) | Choisissez-en un si vous ne voulez que les contenus gratuits d’un moteur ou format précis. |
 | Steam: Nombre maximal de licences par exécution | 20 | Steam permet à un compte d’ajouter environ 30 licences gratuites par 1,5 heure ; l’extension reste à 25 au maximum sur cette période et attend 1 heure si elle atteint la limite. |
 | GOG: Récupérer les offres | Activé | GOG demande ceci en échange : en récupérant une offre gratuite, on accepte les e-mails publicitaires de GOG et de ses partenaires. Vous pouvez vous désabonner dans votre compte GOG. |
+| itch.io: Ressources, outils, BD et plus | Désactivé | Ajoute aussi des ressources de jeu, des outils, des BD, des livres et des bandes-son. Désactivé : uniquement les jeux. |
+| Humble Bundle | Désactivé | Désactivé au départ, car ce site n’autorise pas les outils automatiques ; l’activer est votre décision. L’extension regarde alors la page de la boutique une fois par jour et vous prévient quand un jeu est gratuit. Vous le récupérez vous-même. |
 
 ## Sécurité et confidentialité
 
@@ -95,11 +100,12 @@ Les détails sont dans la [politique de confidentialité](../PRIVACY.md) (en ang
 - Les grands catalogues sont ajoutés petit à petit, les offres à durée limitée toujours en premier. Steam limite le nombre de licences qu’un compte peut ajouter en peu de temps.
 - Un DLC est ignoré si vous ne possédez pas le jeu de base nécessaire.
 - Sur GOG, récupérer une offre signifie accepter les e-mails publicitaires de la boutique et de ses partenaires. Vous pouvez désactiver les offres.
+- Ce qui est toujours gratuit sur itch.io peut seulement être téléchargé, pas ajouté à la bibliothèque.
 
 ## Licence
 
 [GPL-3.0](../LICENSE)
 
-Ce projet est indépendant. Il n’est ni affilié à Epic Games, Valve, GOG, IndieGala ou Amazon, ni approuvé par ces sociétés. Les conditions d’utilisation des boutiques peuvent ne pas autoriser la récupération automatique ; vous utilisez l’extension à vos propres risques.
+Ce projet est indépendant. Il n’est ni affilié à Epic Games, Valve, GOG, IndieGala, Amazon, itch.io ou Humble Bundle, ni approuvé par ces sociétés. Les conditions d’utilisation des boutiques peuvent ne pas autoriser la récupération automatique ; vous utilisez l’extension à vos propres risques.
 
 Les notes de développement se trouvent dans le [README anglais](../README.md#development).

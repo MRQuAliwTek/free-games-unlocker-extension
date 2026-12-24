@@ -4,7 +4,7 @@
 
 **English** · [Türkçe](docs/README.tr.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Italiano](docs/README.it.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Русский](docs/README.ru.md) · [Polski](docs/README.pl.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [简体中文](docs/README.zh-CN.md)
 
-Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab, Steam, GOG, IndieGala and Prime Gaming give away. No more checking six stores every week and clicking through every offer.
+Free Games Unlocker automatically fills your library with what the Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming and itch.io give away. No more checking seven stores every week and clicking through every offer.
 
 <p align="center">
   <img src="store/screenshots/en/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker automatically fills your library with what the Epic Games St
 - **GOG**: giveaways and the games that always cost nothing
 - **IndieGala**: the games it gives away
 - **Prime Gaming**: the games included in an Amazon Prime membership, if you have one
+- **itch.io**: paid games with a 100% discount that the developer lets you keep
 
 By default it adds everything that costs nothing, which can grow to thousands of titles over time. If you only want the limited-time giveaways, choose that in the settings.
 
@@ -29,13 +30,14 @@ By default it adds everything that costs nothing, which can grow to thousands of
 - It uses the accounts you are already signed in to in this browser. It never asks for your password and never reads it.
 - It runs when the browser opens, every few hours after that, and when a new giveaway starts. After installation, a page explains what the extension uses; the first run begins when you agree.
 - The stores are handled at the same time in background tabs. One button starts or stops everything.
+- On Humble Bundle the extension adds nothing; it only tells you when a game is given away there, and you claim it yourself. This is off at first, because the site does not allow automatic tools.
 
 ## Installation
 
 1. Download this repository (**Code → Download ZIP**) and unpack it into a folder you will keep. The browser loads the extension from there, so don't move or delete it afterwards.
 2. Open `chrome://extensions` (in Edge `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder that contains `manifest.json`.
-4. Sign in to the stores you use in the same browser: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home).
+4. Sign in to the stores you use in the same browser: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login).
 5. The settings page opens by itself and explains what the extension uses. Press **Agree and start** and the first run begins.
 
 It runs in Chrome, Edge and other Chromium browsers from version 116. Button names can differ a little between browsers.
@@ -63,12 +65,13 @@ The extension does not solve captchas and does not enter passwords. It stops, sh
 | Fab refuses to add items (401) | Add any free item once by hand on fab.com to accept the terms. |
 | A Prime game needs a linked account | Open the game's page and link your account at that store with Amazon once. The next run claims the game. |
 | A Prime game comes with a code | The extension's window shows the code. Press **Redeem** and enter it at that store, then press **Done**. |
+| A game is given away on Humble Bundle (if you turned it on) | Open the page and claim it there; the extension leaves that to you. |
 
 ### Settings
 
 | Setting | Default | What it does |
 |---|---|---|
-| What to claim? | Claim every free game | The choice applies to all stores. IndieGala and Prime Gaming only have giveaways, so both choices do the same there. |
+| What to claim? | Claim every free game | The choice matters for Epic, Fab, Steam and GOG. The other stores are only about giveaways, so both choices do the same there. |
 | Run when the browser opens | On | Starts all platforms together a few seconds after the browser (or its first window) opens. |
 | Check interval (hours) | 4 | It also runs by itself when a new giveaway starts. The platforms run at the same time in separate tabs. |
 | Bring work tabs to the front | Off | They open in the background by default. Turn on to watch what happens. |
@@ -78,6 +81,8 @@ The extension does not solve captchas and does not enter passwords. It stops, sh
 | Fab: Channel | All (every engine / format) | Pick one if you only want free items for a specific engine / format. |
 | Steam: Most licenses per run | 20 | Steam lets an account add about 30 free licenses per 1.5 hours; the extension stays at 25 or below in that time and waits 1 hour if it hits the limit. |
 | GOG: Claim giveaways | On | GOG asks for this in return: whoever claims a giveaway agrees to marketing e-mails from GOG and its partners. You can unsubscribe in your GOG account. |
+| itch.io: Assets, tools, comics and more | Off | Adds game assets, tools, comics, books and soundtracks too. When off, only games. |
+| Humble Bundle | Off | Off at first, because this site does not allow automatic tools; turning it on is your decision. The extension then looks at the store page once a day and tells you when a game is free. You claim it yourself. |
 
 ## Safety and privacy
 
@@ -95,6 +100,7 @@ The details are in the [privacy policy](PRIVACY.md).
 - Large catalogs are added bit by bit, giveaways always first. Steam limits how many licenses an account can add in a short time.
 - DLC is skipped when you don't own the game it needs.
 - On GOG, claiming a giveaway means agreeing to marketing e-mails from the store and its partners. You can turn giveaways off.
+- What is always free on itch.io can only be downloaded, not added to your library.
 
 ## Development
 
@@ -138,6 +144,10 @@ docs/              translations of this page and of the privacy policy
 
 **Prime Gaming.** Works in a luna.amazon.com tab. A game is claimed with the request of the “Get game” button, and only when the account may take it at no cost. Some games go straight to the library of another store, others come as a code, which stays in the popup until it is marked as done. The extension starts no trial and links no accounts.
 
+**itch.io.** Works in an itch.io tab. The games come from the site's own feeds of what is on sale, up to 40 pages per run, and the scan continues where the last run stopped. Only games with a 100% discount count. They are added with the “claim” form of their download page. If the developer does not offer that form, the game can only be downloaded, so it is skipped.
+
+**Humble Bundle.** Off by default, because the [rules for automated tools](https://www.humblebundle.com/robots.txt) of the site forbid them. If you turn it on, the extension opens the store page once a day, looks for games with a price of 0 and sends a notification. It claims nothing.
+
 The checkout script only works in tabs that the extension opened itself. It does not touch a checkout page you open.
 
 ### Languages
@@ -159,4 +169,4 @@ A language needs these four things, and `npm test` says what is missing:
 
 [GPL-3.0](LICENSE)
 
-This is an independent project. It is not affiliated with or endorsed by Epic Games, Valve, GOG, IndieGala or Amazon. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.
+This is an independent project. It is not affiliated with or endorsed by Epic Games, Valve, GOG, IndieGala, Amazon, itch.io or Humble Bundle. The stores' terms of use may not allow automatic claiming; you use the extension at your own risk.

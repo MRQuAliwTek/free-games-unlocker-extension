@@ -4,7 +4,7 @@
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · **Italiano** · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
 
-Free Games Unlocker riempie automaticamente la tua libreria con ciò che Epic Games Store, Fab, Steam, GOG, IndieGala e Prime Gaming regalano. Non devi più controllare sei store ogni settimana e cliccare su ogni offerta.
+Free Games Unlocker riempie automaticamente la tua libreria con ciò che Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming e itch.io regalano. Non devi più controllare sette store ogni settimana e cliccare su ogni offerta.
 
 <p align="center">
   <img src="../store/screenshots/it/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker riempie automaticamente la tua libreria con ciò che Epic Ga
 - **GOG**: le promozioni e i giochi che non costano mai nulla
 - **IndieGala**: i giochi che regala
 - **Prime Gaming**: i giochi inclusi in un abbonamento Amazon Prime, se ne hai uno
+- **itch.io**: giochi a pagamento con uno sconto del 100% che lo sviluppatore ti lascia tenere
 
 Per impostazione predefinita aggiunge tutto ciò che non costa nulla: con il tempo possono diventare migliaia di titoli. Se vuoi solo le promozioni a tempo limitato, sceglilo nelle impostazioni.
 
@@ -29,13 +30,14 @@ Per impostazione predefinita aggiunge tutto ciò che non costa nulla: con il tem
 - L’estensione usa gli account con cui hai già effettuato l’accesso in questo browser. Non chiede mai la tua password e non la legge.
 - Viene eseguita all’apertura del browser, poi ogni poche ore e quando inizia una nuova promozione. Dopo l’installazione, una pagina spiega che cosa usa l’estensione; la prima esecuzione parte quando accetti.
 - Gli store vengono gestiti contemporaneamente in schede in background. Un solo pulsante avvia o ferma tutto.
+- Da Humble Bundle l’estensione non aggiunge nulla: ti avvisa soltanto quando lì viene regalato un gioco, e lo riscatti tu. All’inizio è disattivato, perché il sito non consente strumenti automatici.
 
 ## Installazione
 
 1. Scarica questo repository (**Code → Download ZIP**) ed estrailo in una cartella che terrai. Il browser carica l’estensione da lì, quindi in seguito non spostarla e non eliminarla.
 2. Apri `chrome://extensions` (in Edge `edge://extensions`) e attiva la **Modalità sviluppatore**.
 3. Fai clic su **Carica estensione non pacchettizzata** e scegli la cartella che contiene `manifest.json`.
-4. Nello stesso browser accedi agli store che usi: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home).
+4. Nello stesso browser accedi agli store che usi: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login).
 5. La pagina delle impostazioni si apre da sola e spiega che cosa usa l’estensione. Premi **Accetta e avvia** e parte la prima esecuzione.
 
 Funziona in Chrome, Edge e negli altri browser Chromium a partire dalla versione 116. I nomi dei pulsanti possono variare leggermente da un browser all’altro.
@@ -63,12 +65,13 @@ L’estensione non risolve i captcha e non inserisce password. Si ferma, mostra 
 | Fab rifiuta l’aggiunta (401) | Aggiungi una volta a mano un contenuto gratuito qualsiasi su fab.com per accettare i termini. |
 | Un gioco Prime richiede un account collegato | Apri la pagina del gioco e collega una volta il tuo account di quello store ad Amazon. L’esecuzione successiva ottiene il gioco. |
 | Un gioco Prime arriva con un codice | La finestra dell’estensione mostra il codice. Premi **Riscatta**, inseriscilo in quello store, poi premi **Fatto**. |
+| Humble Bundle regala un gioco (se l’hai attivato) | Apri la pagina e riscattalo lì; l’estensione lascia a te questo passo. |
 
 ### Impostazioni
 
 | Impostazione | Predefinito | Descrizione |
 |---|---|---|
-| Cosa ottenere? | Ottieni tutti i giochi gratuiti | La scelta vale per tutti gli store. IndieGala e Prime Gaming hanno solo promozioni, quindi lì le due scelte hanno lo stesso effetto. |
+| Cosa ottenere? | Ottieni tutti i giochi gratuiti | La scelta conta per Epic, Fab, Steam e GOG. Negli altri store si tratta solo di promozioni, quindi lì le due scelte hanno lo stesso effetto. |
 | Esegui all’apertura del browser | Attivato | Avvia tutte le piattaforme insieme pochi secondi dopo l’apertura del browser (o della sua prima finestra). |
 | Intervallo di controllo (ore) | 4 | Viene eseguita anche da sola quando inizia una nuova promozione. Le piattaforme vengono eseguite contemporaneamente in schede separate. |
 | Porta in primo piano le schede di lavoro | Disattivato | Per impostazione predefinita si aprono in background. Attiva per vedere cosa succede. |
@@ -78,6 +81,8 @@ L’estensione non risolve i captcha e non inserisce password. Si ferma, mostra 
 | Fab: Canale | Tutti (ogni motore / formato) | Scegline uno se vuoi solo contenuti gratuiti per un motore o formato specifico. |
 | Steam: Numero massimo di licenze per esecuzione | 20 | Steam permette a un account di aggiungere circa 30 licenze gratuite ogni 1,5 ore; l’estensione resta entro 25 in quel periodo e attende 1 ora se raggiunge il limite. |
 | GOG: Ottieni le promozioni | Attivato | GOG chiede in cambio questo: chi ottiene una promozione accetta le e-mail di marketing di GOG e dei suoi partner. Puoi annullare l’iscrizione nel tuo account GOG. |
+| itch.io: Risorse, strumenti, fumetti e altro | Disattivato | Aggiunge anche risorse per giochi, strumenti, fumetti, libri e colonne sonore. Se è disattivato, solo giochi. |
+| Humble Bundle | Disattivato | Disattivato all’inizio, perché questo sito non consente strumenti automatici; attivarlo è una tua decisione. L’estensione guarda poi la pagina dello store una volta al giorno e ti avvisa quando un gioco è gratis. A riscattarlo ci pensi tu. |
 
 ## Sicurezza e privacy
 
@@ -95,11 +100,12 @@ I dettagli sono nell’[informativa sulla privacy](../PRIVACY.md) (in inglese).
 - I cataloghi grandi vengono aggiunti un po’ alla volta, sempre con le promozioni per prime. Steam limita quante licenze un account può aggiungere in poco tempo.
 - Un DLC viene saltato se non possiedi il gioco base necessario.
 - Su GOG, ottenere una promozione significa accettare le e-mail di marketing dello store e dei suoi partner. Puoi disattivare le promozioni.
+- Ciò che è sempre gratuito su itch.io si può solo scaricare, non aggiungere alla libreria.
 
 ## Licenza
 
 [GPL-3.0](../LICENSE)
 
-Questo è un progetto indipendente. Non è affiliato a Epic Games, Valve, GOG, IndieGala o Amazon né approvato da loro. I termini d’uso degli store potrebbero non consentire il riscatto automatico; usi l’estensione a tuo rischio.
+Questo è un progetto indipendente. Non è affiliato a Epic Games, Valve, GOG, IndieGala, Amazon, itch.io o Humble Bundle né approvato da loro. I termini d’uso degli store potrebbero non consentire il riscatto automatico; usi l’estensione a tuo rischio.
 
 Le note per lo sviluppo sono nel [README in inglese](../README.md#development).

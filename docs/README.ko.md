@@ -4,7 +4,7 @@
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · **한국어** · [简体中文](README.zh-CN.md)
 
-Free Games Unlocker는 Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming이 무료로 나눠 주는 콘텐츠를 자동으로 라이브러리에 추가합니다. 매주 여섯 스토어를 확인하며 하나씩 받을 필요가 없습니다.
+Free Games Unlocker는 Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming, itch.io가 무료로 나눠 주는 콘텐츠를 자동으로 라이브러리에 추가합니다. 매주 일곱 스토어를 확인하며 하나씩 받을 필요가 없습니다.
 
 <p align="center">
   <img src="../store/screenshots/ko/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker는 Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gamin
 - **GOG**: 기간 한정 배포와 언제나 비용이 들지 않는 게임
 - **IndieGala**: IndieGala가 나눠 주는 게임
 - **Prime Gaming**: Amazon Prime 멤버십에 포함된 게임(멤버십이 있는 경우)
+- **itch.io**: 100% 할인 중인 유료 게임(개발자가 소장을 허용한 경우)
 
 기본 설정에서는 이 항목을 모두 추가하므로 시간이 지나면 수천 개가 될 수 있습니다. 기간 한정 배포만 원하면 설정에서 선택하세요.
 
@@ -29,13 +30,14 @@ Free Games Unlocker는 Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gamin
 - 이 브라우저에 이미 로그인된 계정을 사용합니다. 비밀번호를 묻지도, 읽지도 않습니다.
 - 브라우저를 열 때, 그 후 몇 시간마다, 그리고 새 배포 행사가 시작될 때 실행됩니다. 설치 후 열리는 페이지에서 무엇을 사용하는지 설명하며, 동의하면 첫 실행이 시작됩니다.
 - 여러 스토어를 백그라운드 탭에서 동시에 처리합니다. 버튼 하나로 모두 시작하거나 중지할 수 있습니다.
+- Humble Bundle에서는 아무것도 추가하지 않습니다. 게임을 나눠 줄 때 알려 주기만 하며, 받기는 직접 해야 합니다. 사이트가 자동화 도구를 허용하지 않아 처음에는 꺼져 있습니다.
 
 ## 설치
 
 1. 이 저장소를 내려받아(**Code → Download ZIP**) 계속 보관할 폴더에 압축을 풉니다. 브라우저가 이 폴더에서 확장 프로그램을 불러오므로 나중에 옮기거나 지우지 마세요.
 2. `chrome://extensions`(Edge에서는 `edge://extensions`)를 열고 **개발자 모드**를 켭니다.
 3. **압축해제된 확장 프로그램 로드**를 클릭하고 `manifest.json`이 있는 폴더를 선택합니다.
-4. 같은 브라우저에서 사용하는 스토어에 로그인합니다: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home)
+4. 같은 브라우저에서 사용하는 스토어에 로그인합니다: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login)
 5. 설정 페이지가 자동으로 열리고 확장 프로그램이 무엇을 사용하는지 설명합니다. **동의하고 시작**을 누르면 첫 실행이 시작됩니다.
 
 Chrome, Edge 및 기타 Chromium 브라우저 116 버전부터 작동합니다. 버튼 이름은 브라우저마다 조금 다를 수 있습니다.
@@ -63,12 +65,13 @@ Chrome, Edge 및 기타 Chromium 브라우저 116 버전부터 작동합니다. 
 | Fab에서 추가를 거부함(401) | fab.com에서 무료 콘텐츠를 한 번 직접 추가해 약관에 동의하세요. |
 | 계정 연결이 필요한 Prime 게임 | 게임 페이지를 열고 해당 스토어 계정을 Amazon과 한 번 연결하세요. 다음 실행에서 게임을 받습니다. |
 | 코드가 함께 제공되는 Prime 게임 | 확장 프로그램 창에 코드가 표시됩니다. **코드 사용** 버튼을 눌러 해당 스토어에 입력한 다음 **완료** 버튼을 누르세요. |
+| Humble Bundle에서 게임을 나눠 주고 있음(켜 둔 경우) | 페이지를 열어 직접 받으세요. 이 단계는 확장 프로그램이 대신하지 않습니다. |
 
 ### 설정
 
 | 설정 | 기본값 | 설명 |
 |---|---|---|
-| 무엇을 받을까요? | 모든 무료 게임 받기 | 이 선택은 모든 스토어에 적용됩니다. IndieGala와 Prime Gaming에는 무료 배포만 있어 두 선택의 결과가 같습니다. |
+| 무엇을 받을까요? | 모든 무료 게임 받기 | 이 선택은 Epic, Fab, Steam, GOG에 영향을 줍니다. 다른 스토어는 무료 배포만 다루므로 두 선택의 결과가 같습니다. |
 | 브라우저를 열 때 실행 | 켜짐 | 브라우저(또는 첫 창)가 열리고 몇 초 후 모든 플랫폼을 함께 시작합니다. |
 | 확인 간격 (시간) | 4 | 새 무료 배포가 시작될 때도 자동으로 실행됩니다. 플랫폼들은 별도의 탭에서 동시에 실행됩니다. |
 | 작업 탭을 앞으로 가져오기 | 꺼짐 | 기본적으로 백그라운드에서 열립니다. 진행 상황을 보려면 켜세요. |
@@ -78,6 +81,8 @@ Chrome, Edge 및 기타 Chromium 브라우저 116 버전부터 작동합니다. 
 | Fab: 채널 | 전체 (모든 엔진 / 형식) | 특정 엔진 / 형식의 무료 콘텐츠만 원하면 선택하세요. |
 | Steam: 실행당 최대 라이선스 수 | 20 | Steam은 계정당 1.5시간에 약 30개의 무료 라이선스를 추가하도록 허용합니다. 확장 프로그램은 그 시간 동안 25개를 넘지 않으며, 한도에 도달하면 1시간 기다립니다. |
 | GOG: 무료 배포 받기 | 켜짐 | GOG는 그 대가로 다음을 요구합니다: 무료 배포를 받는 사람은 GOG와 그 파트너의 마케팅 이메일 수신에 동의하게 됩니다. GOG 계정에서 수신을 거부할 수 있습니다. |
+| itch.io: 에셋, 도구, 만화 등 | 꺼짐 | 게임 에셋, 도구, 만화, 책, 사운드트랙도 추가합니다. 끄면 게임만 추가합니다. |
+| Humble Bundle | 꺼짐 | 이 사이트는 자동화 도구를 허용하지 않아 처음에는 꺼져 있으며, 켤지는 직접 결정하세요. 켜면 확장 프로그램이 하루에 한 번 스토어 페이지를 확인하고 무료 게임이 있으면 알려 줍니다. 받기는 직접 해야 합니다. |
 
 ## 안전과 개인정보
 
@@ -95,11 +100,12 @@ Chrome, Edge 및 기타 Chromium 브라우저 116 버전부터 작동합니다. 
 - 큰 카탈로그는 조금씩 추가되며 기간 한정 배포가 항상 먼저입니다. Steam은 한 계정이 짧은 시간에 추가할 수 있는 라이선스 수를 제한합니다.
 - 필요한 본편이 없는 DLC는 건너뜁니다.
 - GOG에서 배포를 받으면 스토어와 그 파트너의 마케팅 이메일 수신에 동의하게 됩니다. 배포 받기는 끌 수 있습니다.
+- itch.io에서 항상 무료인 것은 내려받을 수만 있고 라이브러리에 추가할 수 없습니다.
 
 ## 라이선스
 
 [GPL-3.0](../LICENSE)
 
-독립적인 프로젝트입니다. Epic Games, Valve, GOG, IndieGala, Amazon과 제휴 관계가 없으며 이들 회사의 승인을 받지 않았습니다. 스토어 이용 약관에서 자동 수령을 허용하지 않을 수 있으며, 사용에 따른 책임은 본인에게 있습니다.
+독립적인 프로젝트입니다. Epic Games, Valve, GOG, IndieGala, Amazon, itch.io, Humble Bundle과 제휴 관계가 없으며 이들 회사의 승인을 받지 않았습니다. 스토어 이용 약관에서 자동 수령을 허용하지 않을 수 있으며, 사용에 따른 책임은 본인에게 있습니다.
 
 개발 관련 내용은 [영어 README](../README.md#development)에 있습니다.

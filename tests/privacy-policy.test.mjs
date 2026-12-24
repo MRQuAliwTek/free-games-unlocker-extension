@@ -21,7 +21,7 @@ const part = (id) => {
 const parts = { english: part('english'), turkce: part('turkce') };
 
 test('the policy names every permission, address and picture server, and no other', () => {
-  const hosts = manifest.host_permissions.map((p) => new URL(p.replace('/*', '/')).host);
+  const hosts = manifest.host_permissions.map((p) => new URL(p.replace(/\/\*$/, '/')).host);
   const wanted = [...manifest.permissions, ...hosts, ...Object.values(PICTURE_DOMAINS)].sort();
   for (const [id, text] of Object.entries(parts)) {
     const named = [...text.matchAll(/<code>([^<]+)<\/code>/g)].map((m) => m[1]).sort();

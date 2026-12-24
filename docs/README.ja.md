@@ -4,7 +4,7 @@
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · **日本語** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
 
-Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Prime Gaming が無料で配布しているものを自動でライブラリに追加します。毎週 6 つのストアを確認して、ひとつずつ受け取る必要はもうありません。
+Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Prime Gaming・itch.io が無料で配布しているものを自動でライブラリに追加します。毎週 7 つのストアを確認して、ひとつずつ受け取る必要はもうありません。
 
 <p align="center">
   <img src="../store/screenshots/ja/1-one-button.png" width="49%" alt="">
@@ -21,6 +21,7 @@ Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Pri
 - **GOG**: 期間限定の配布と、いつでも費用がかからないゲーム
 - **IndieGala**: 配布されているゲーム
 - **Prime Gaming**: Amazon Prime 会員特典に含まれるゲーム (会員の場合)
+- **itch.io**: 100% 割引になっている有料ゲーム (開発者がライブラリへの追加を認めている場合)
 
 初期設定ではこれらをすべて追加するため、時間とともに数千タイトルになることもあります。期間限定の配布だけが欲しい場合は、設定で選べます。
 
@@ -29,13 +30,14 @@ Free Games Unlocker は、Epic Games Store・Fab・Steam・GOG・IndieGala・Pri
 - このブラウザーでログイン済みのアカウントを使います。パスワードを尋ねることも、読み取ることもありません。
 - ブラウザーを開いたとき、その後は数時間ごと、そして新しい配布が始まったときに実行されます。インストール後に開くページで、何を使うかを説明します。同意すると最初の実行が始まります。
 - 各ストアはバックグラウンドのタブで同時に処理されます。ボタンひとつで、すべてを開始・停止できます。
+- Humble Bundle からは何も追加しません。ゲームが配布されているときにお知らせするだけで、受け取りはご自身で行います。サイトが自動ツールを認めていないため、最初はオフです。
 
 ## インストール
 
 1. このリポジトリをダウンロードし (**Code → Download ZIP**)、残しておくフォルダーに展開します。ブラウザーはこのフォルダーから拡張機能を読み込むため、あとで移動したり削除したりしないでください。
 2. `chrome://extensions` (Edge では `edge://extensions`) を開き、**デベロッパー モード**をオンにします。
 3. **パッケージ化されていない拡張機能を読み込む**をクリックし、`manifest.json` があるフォルダーを選びます。
-4. 同じブラウザーで、使うストアにログインします: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home)
+4. 同じブラウザーで、使うストアにログインします: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home), [itch.io](https://itch.io/login)
 5. 設定ページが自動で開き、拡張機能が何を使うかを説明します。**同意して開始**を押すと最初の実行が始まります。
 
 Chrome、Edge、その他の Chromium 系ブラウザー (バージョン 116 以降) で動作します。ボタンの名前はブラウザーによって少し異なる場合があります。
@@ -63,12 +65,13 @@ Chrome、Edge、その他の Chromium 系ブラウザー (バージョン 116 �
 | Fab が追加を拒否する (401) | 利用規約に同意するため、fab.com で無料コンテンツを一度手動で追加してください。 |
 | Prime のゲームでアカウントの連携が必要 | ゲームのページを開き、そのストアのアカウントを一度 Amazon と連携してください。次回の実行でゲームを受け取ります。 |
 | Prime のゲームにコードが付いている | 拡張機能のウィンドウにコードが表示されます。**引き換える**を押してそのストアで入力し、そのあと**完了**を押してください。 |
+| Humble Bundle でゲームが配布されている (オンにしている場合) | ページを開いて、そこで受け取ってください。この操作は拡張機能では行いません。 |
 
 ### 設定
 
 | 設定 | 既定値 | 説明 |
 |---|---|---|
-| 何を取得しますか? | すべての無料ゲームを取得 | この選択はすべてのストアに適用されます。IndieGala と Prime Gaming には無料配布しかないため、どちらを選んでも同じです。 |
+| 何を取得しますか? | すべての無料ゲームを取得 | この選択が関係するのは Epic、Fab、Steam、GOG です。ほかのストアは無料配布だけが対象なので、どちらを選んでも同じです。 |
 | ブラウザーを開いたときに実行 | オン | ブラウザー (または最初のウィンドウ) が開いてから数秒後に、すべてのプラットフォームを一緒に開始します。 |
 | 確認の間隔 (時間) | 4 | 新しい配布が始まったときにも自動で実行します。各プラットフォームは別々のタブで同時に動きます。 |
 | 作業用タブを前面に表示 | オフ | 既定ではバックグラウンドで開きます。動作を見たい場合はオンにしてください。 |
@@ -78,6 +81,8 @@ Chrome、Edge、その他の Chromium 系ブラウザー (バージョン 116 �
 | Fab: チャンネル | すべて (あらゆるエンジン / 形式) | 特定のエンジンや形式の無料コンテンツだけが欲しい場合に選びます。 |
 | Steam: 1 回の実行でのライセンスの上限 | 20 | Steam ではアカウントごとに 1.5 時間あたり約 30 件の無料ライセンスを追加できます。拡張機能はその間 25 件以内に抑え、上限に達した場合は 1 時間待ちます。 |
 | GOG: 無料配布を受け取る | オン | GOG は引き換えに次のことを求めます: 無料配布を受け取る人は、GOG とそのパートナーからのマーケティングメールに同意することになります。GOG アカウントで配信を停止できます。 |
+| itch.io: アセット、ツール、コミックなど | オフ | ゲームアセット、ツール、コミック、書籍、サウンドトラックも追加します。オフの場合はゲームのみです。 |
+| Humble Bundle | オフ | このサイトは自動ツールを認めていないため、最初はオフです。オンにするかどうかはご自身で判断してください。オンにすると、拡張機能が 1 日 1 回ストアのページを確認し、無料のゲームがあればお知らせします。受け取りはご自身で行います。 |
 
 ## 安全とプライバシー
 
@@ -95,11 +100,12 @@ Chrome、Edge、その他の Chromium 系ブラウザー (バージョン 116 �
 - 大きなカタログは少しずつ追加され、期間限定の配布が常に優先されます。Steam は、アカウントが短時間に追加できるライセンスの数を制限しています。
 - 必要な本編を持っていない DLC はスキップされます。
 - GOG では、配布を受け取るとストアとそのパートナーからのマーケティングメールに同意することになります。配布はオフにできます。
+- itch.io で常に無料のものはダウンロードできるだけで、ライブラリには追加できません。
 
 ## ライセンス
 
 [GPL-3.0](../LICENSE)
 
-これは独立したプロジェクトです。Epic Games、Valve、GOG、IndieGala、Amazon とは提携しておらず、各社の承認も受けていません。ストアの利用規約で自動取得が認められていない場合があります。ご利用は自己責任でお願いします。
+これは独立したプロジェクトです。Epic Games、Valve、GOG、IndieGala、Amazon、itch.io、Humble Bundle とは提携しておらず、各社の承認も受けていません。ストアの利用規約で自動取得が認められていない場合があります。ご利用は自己責任でお願いします。
 
 開発に関する情報は[英語の README](../README.md#development) にあります。
