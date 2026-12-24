@@ -37,8 +37,10 @@ async function look(api) {
   return page.loaded ? offersOf(api, page) : page;
 }
 
+export const store = { home: PRIME.HOME, login: PRIME.HOME, hosts: PRIME.HOSTS, look };
+
 export const runPrime = (ctx) =>
-  visitStore(ctx, { home: PRIME.HOME, look }, async (site, summary) => {
+  visitStore(ctx, store, async (site, summary) => {
     const { loggedIn, member, games } = site.info;
     await write('prime:giveaways', { fetchedAt: Date.now(), member: loggedIn ? member : null, items: games.map(({ key, title, url, image, store, endDate }) => ({ key, title, url, image, store, endDate })) });
     if (!loggedIn) return endStep(ctx, 'login');

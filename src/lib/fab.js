@@ -7,7 +7,7 @@
 import { FAB } from './constants.js';
 import { addLog, countClaimed, read, write, update, clearAttention } from './storage.js';
 import { execInTab, navigate, tabWhere } from './browser.js';
-import { askUser, requireLogin, requireCheck } from './attention.js';
+import { askUser, checkoutWorks, endStep, requireAccount } from './attention.js';
 import { visitStore } from './site.js';
 import { fabConfigSnippet, fabListingCta } from './page-functions.js';
 import { startCheckoutJob, checkoutJobOfTab } from './checkout.js';
@@ -59,8 +59,10 @@ async function look(api) {
   return { loaded: me.ok || signedOut || me.status === 404, loggedIn: !signedOut, status: me.status, error: me.error };
 }
 
+export const store = { home: FAB.HOME, login: FAB.LOGIN_PAGE, look };
+
 export const runFab = (ctx) =>
-  visitStore(ctx, { home: FAB.HOME, look }, async (site, summary) => {
+  visitStore(ctx, store, async (site, summary) => {
     const s = ctx.settings.fab;
     const allFree = ctx.settings.claimMode === 'all';
 
@@ -112,10 +114,7 @@ export const runFab = (ctx) =>
       await addLog('warn', 'fab', t('fab.bladeFailed', { status: blade.status }));
     }
 
-    if (!site.info.loggedIn) {
-      await requireLogin(ctx, 'attn.fab.login');
-      return 'login';
-    }
+    if (!site.info.loggedIn) return endStep(ctx, 'login');
 
     let budget = s.maxClaimsPerRun;
     let checkoutsLeft = FAB.MAX_CHECKOUTS_PER_RUN;
@@ -159,15 +158,13 @@ export const runFab = (ctx) =>
       const out = new Map();
       for (const part of chunk(uids, PAGE_SIZE)) {
         const r = await request(buildStatesUrl(part));
-        if (r.status === 401 || r.status === 403) {
-          stop = 'auth';
-          await requireLogin(ctx, 'attn.fab.session');
-          return null;
-        }
         const map = r.ok ? parseStates(r.json) : null;
         if (!map) {
-          stop = 'states';
-          await addLog('warn', 'fab', t('fab.statesFailed', { status: r.status }));
+          if (await site.hasEnded()) stop = await endStep(ctx, 'auth');
+          else {
+            stop = 'states';
+            await addLog('warn', 'fab', t('fab.statesFailed', { status: r.status }));
+          }
           return null;
         }
         for (const [k, v] of map) out.set(k, v);
@@ -204,17 +201,9 @@ export const runFab = (ctx) =>
         await askUser(ctx, { kind: 'terms', key: 'attn.fab.terms' });
         return 'stopped';
       }
-      if (k.kind === 'auth') {
-        stop = 'auth';
-        await askUser(ctx, { kind: 'login', key: 'attn.fab.auth', params: { detail: addResultText(k) || 'HTTP 403' } });
-        return 'stopped';
-      }
-      if (k.kind === 'challenge') {
-        stop = 'challenge';
-        await requireCheck(ctx);
-        return 'stopped';
-      }
-      return null;
+      const why = await endStep(ctx, k.kind);
+      if (why) stop = why;
+      return why ? 'stopped' : null;
     };
 
     const fail = async (c, message) => {
@@ -280,14 +269,14 @@ export const runFab = (ctx) =>
 
     // Checkout results that end the item (or the whole Fab step).
     const stopFor = async (c, res) => {
-      if (res.status !== 'needs_user_timeout') await clearAttention('fab', ['captcha', 'pin', 'agreement']);
+      if (!['needs_user_timeout', 'login_required'].includes(res.status)) await checkoutWorks('fab');
       if (res.status === 'tab_closed' || res.status === 'cancelled') {
         stop = res.status;
         return 'stopped';
       }
       if (res.status === 'login_required') {
         stop = 'auth';
-        await requireLogin(ctx, 'attn.fab.checkoutLogin');
+        await requireAccount(ctx, 'attn.fab.checkoutLogin');
         return 'stopped';
       }
       if (res.status === 'needs_user_timeout') {

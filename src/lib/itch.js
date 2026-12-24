@@ -15,10 +15,14 @@ import { t } from './i18n.js';
 
 const MAX_ERRORS = 3; // in a row
 
-const look = (api) => readPage(api, ITCH.HOME, parseHeader);
+export const store = {
+  home: ITCH.HOME,
+  login: ITCH.LOGIN_PAGE,
+  look: (api) => readPage(api, ITCH.HOME, parseHeader),
+};
 
 export const runItch = (ctx) =>
-  visitStore(ctx, { home: ITCH.HOME, look }, async (site, summary) => {
+  visitStore(ctx, store, async (site, summary) => {
     const max = ctx.settings.itch.maxClaimsPerRun;
     const { loggedIn, accountName } = site.info;
     await setAccountName('itch', accountName);
@@ -41,10 +45,7 @@ export const runItch = (ctx) =>
       else if (answer.kind === 'owned') await ledger.owned(game);
       else if (answer.kind === 'download') await ledger.note(game, ST.UNAVAILABLE); // free, but nothing to keep
       else await ledger.failed(game, answer.message || t('common.notConfirmed', { name: PLATFORM_NAMES.itch }));
-      if (errors === MAX_ERRORS) {
-        await addLog('warn', 'itch', t('log.tooManyErrors', { name: PLATFORM_NAMES.itch }));
-        return 'errors';
-      }
+      if (errors === MAX_ERRORS) return endStep(ctx, 'errors');
       await ctx.sleep(jitter(2500, 5000));
     }
     const left = open(games).length;

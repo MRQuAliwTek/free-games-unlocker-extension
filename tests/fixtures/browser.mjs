@@ -1,50 +1,80 @@
 // Stand-ins for the browser and for the stores. The real modules of the
 // extension run against them. As in the browser, only plain data gets into the
-// storage and into the scripts of a page, and only the text of those scripts.
+// storage and into the scripts of a page, and only the text of those scripts,
+// and the extension knows nothing about the pages of other sites.
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { readFileSync } from 'node:fs';
 
 const plain = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
 
-// Pauses are over at once, and the clock is put forward instead. What limits the
-// time that something may take is left as it is, but no test has to wait for it.
-const { setTimeout: wait, setInterval: repeat } = globalThis;
+// Pauses are over at once, and the clock is put forward instead, which is also
+// when the things are done that come round regularly. What limits the time that
+// something may take is left as it is, but no test has to wait for it.
+const { setTimeout: wait, clearTimeout: stop } = globalThis;
 const now = Date.now;
 let skipped = 0;
-export const skip = (ms) => (skipped += ms);
 Date.now = () => now() + skipped;
+const regular = new Set();
+export function skip(ms) {
+  skipped += ms;
+  for (const task of [...regular].filter(({ at }) => Date.now() >= at)) {
+    task.at = Date.now() + task.ms;
+    task.fn();
+  }
+}
+globalThis.setInterval = (fn, ms) => {
+  const task = { fn, ms, at: Date.now() + ms };
+  regular.add(task);
+  return task;
+};
+globalThis.clearInterval = (task) => regular.delete(task);
 globalThis.setTimeout = (fn, ms = 0, ...args) => {
   if (ms >= 30e3) return wait(fn, ms, ...args).unref();
-  return wait(() => {
+  return setImmediate(() => {
     skip(ms);
     fn(...args);
-  }, 0);
+  });
 };
-globalThis.setInterval = (fn) => repeat(fn, 5);
+globalThis.clearTimeout = (timer) => {
+  clearImmediate(timer);
+  stop(timer);
+};
 export async function until(check) {
   const limit = now() + 10e3;
   while (!(await check())) {
     if (now() > limit) throw new Error(`still waiting for: ${check}`);
-    await new Promise((r) => wait(r, 5));
+    await new Promise((r) => setImmediate(r));
   }
 }
 
-function area() {
+function area(name) {
+  const change = (keys, to) => {
+    const changes = {};
+    for (const key of keys) {
+      const { [key]: oldValue } = self.data;
+      if (key in to) self.data[key] = to[key];
+      else delete self.data[key];
+      if (JSON.stringify(oldValue) !== JSON.stringify(to[key])) changes[key] = plain({ oldValue, newValue: to[key] });
+    }
+    if (Object.keys(changes).length) chrome.storage.onChanged.fire(changes, name);
+  };
   const self = {
     data: {},
     get: async (keys) => plain(keys === null ? self.data : Object.fromEntries([keys].flat().filter((k) => k in self.data).map((k) => [k, self.data[k]]))),
-    set: async (values) => void Object.assign(self.data, plain(values)),
-    remove: async (keys) => [keys].flat().forEach((k) => delete self.data[k]),
+    set: async (values) => change(Object.keys(values), plain(values)),
+    remove: async (keys) => change([keys].flat(), {}),
   };
   return self;
 }
-export const local = area();
-export const session = area();
+export const local = area('local');
+export const session = area('session');
 
 function event() {
   const listeners = new Set();
   return {
     addListener: (fn) => listeners.add(fn),
     removeListener: (fn) => listeners.delete(fn),
+    hasListeners: () => listeners.size > 0,
     fire: (...args) => Promise.all([...listeners].map((fn) => fn(...args))),
   };
 }
@@ -56,42 +86,56 @@ export const browser = {
   groups: new Map(),
   alarms: new Map(),
   rules: new Map(), // the rules that change the headers of requests
+  notifications: new Map(), // that can be seen
 };
 let nextId = 1;
+
+const manifest = JSON.parse(readFileSync(new URL('../../manifest.json', import.meta.url), 'utf8'));
+const OWN_PAGES = manifest.host_permissions.map((pattern) => new RegExp(`^${pattern.replaceAll('.', '\\.').replace('*\\.', '([^/]+\\.)?').replace(/\*$/, '')}`));
+const mayRead = (url) => OWN_PAGES.some((page) => page.test(url));
+// A tab as the extension gets to see it.
+const seen = ({ url, ...tab }) => ({ ...tab, ...(mayRead(url) && { url }) });
 
 const find = (what, id) => {
   if (!browser[what].has(id)) throw new Error(`No ${what} with id: ${id}.`);
   return browser[what].get(id);
 };
+// A page loads in a tab -> when everybody is done with that
+export function load(id, url) {
+  const tab = Object.assign(find('tabs', id), { url: stores.leadsTo(url), status: 'complete', failed: false });
+  const tell = (status) => chrome.tabs.onUpdated.fire(id, { status }, seen(tab));
+  tell('loading');
+  stores.arrived(tab); // it may close itself, never be done, or have failed
+  return browser.tabs.has(id) && tab.status === 'complete' && tell('complete');
+}
 function goTo(tab, url) {
-  tab.url = stores.leadsTo(url);
   browser.opened.push(url);
-  for (const status of ['loading', 'complete']) chrome.tabs.onUpdated.fire(tab.id, { status });
-  stores.arrived(tab);
+  Object.assign(tab, { status: 'loading' });
+  setImmediate(() => browser.tabs.get(tab.id) === tab && load(tab.id, url));
 }
 
 globalThis.chrome = {
   storage: { local, session, onChanged: event() },
   tabs: {
     create: async ({ url, windowId = 1, active = true }) => {
-      const tab = { id: nextId++, windowId, active, groupId: -1, status: 'complete' };
+      const tab = { id: nextId++, windowId, active, groupId: -1, url };
       browser.tabs.set(tab.id, tab);
       browser.created.push(url);
       goTo(tab, url);
-      return { ...tab };
+      return seen(tab);
     },
     update: async (id, { url, ...changes }) => {
       const tab = Object.assign(find('tabs', id), changes);
       if (url) goTo(tab, url);
-      return { ...tab };
+      return seen(tab);
     },
-    get: async (id) => ({ ...find('tabs', id) }),
-    query: async ({ groupId }) => [...browser.tabs.values()].filter((tab) => tab.groupId === groupId).map((tab) => ({ ...tab })),
+    get: async (id) => seen(find('tabs', id)),
+    query: async ({ groupId }) => [...browser.tabs.values()].filter((tab) => tab.groupId === groupId).map(seen),
     remove: async (id) => {
-      const { groupId } = find('tabs', id);
+      const { groupId, windowId } = find('tabs', id);
       browser.tabs.delete(id);
       if (![...browser.tabs.values()].some((tab) => tab.groupId === groupId)) browser.groups.delete(groupId);
-      chrome.tabs.onRemoved.fire(id);
+      chrome.tabs.onRemoved.fire(id, { windowId, isWindowClosing: false });
     },
     group: async ({ tabIds, groupId, createProperties }) => {
       const group = groupId === undefined ? { id: nextId++, title: '', color: 'grey', collapsed: false, ...createProperties } : find('groups', groupId);
@@ -117,6 +161,8 @@ globalThis.chrome = {
   scripting: {
     executeScript: async ({ target: { tabId }, func, args = [] }) => {
       const page = { tabId, url: new URL(find('tabs', tabId).url) };
+      if (find('tabs', tabId).failed) throw new Error('Frame with ID 0 is showing error page');
+      if (!mayRead(page.url.href)) throw new Error('Cannot access contents of the page. Extension manifest must request permission to access the respective host.');
       const { onRemoved } = chrome.tabs;
       let gone;
       const closed = new Promise((_, reject) => onRemoved.addListener((gone = (id) => id === tabId && reject(new Error('The tab was closed.')))));
@@ -139,11 +185,18 @@ globalThis.chrome = {
     onAlarm: event(),
   },
   action: { setBadgeText: async ({ text }) => (browser.badge = text), setBadgeBackgroundColor: async () => {} },
-  notifications: { create: async (id, { message }) => browser.notified.push(`${id}: ${message}`), onClicked: event() },
+  notifications: {
+    create: async (id, { message }) => {
+      browser.notified.push(`${id}: ${message}`);
+      browser.notifications.set(id, message);
+    },
+    clear: async (id) => browser.notifications.delete(id),
+    onClicked: event(),
+  },
   runtime: {
     id: 'self',
     getURL: (path) => `chrome-extension://self/${path}`,
-    getManifest: () => ({ version: '1.8.2' }),
+    getManifest: () => manifest,
     getPlatformInfo: async () => ({}),
     openOptionsPage: async () => browser.opened.push('settings page'),
     onInstalled: event(),
@@ -174,7 +227,9 @@ function originOf(page, { host }) {
 }
 
 // Requests of the extension itself have no page that an address without a host
-// could belong to.
+// could belong to. Those of a page get an answer from its own site only, and
+// GOG's pages from GOG's other hosts.
+const mayAsk = (page, url) => page.url.origin === url.origin || (page.url.host === 'www.gog.com' && /^(api|catalog)\.gog\.com$/.test(url.host));
 globalThis.fetch = async (address, { method = 'GET', headers = {}, body, credentials } = {}) => {
   const page = inPage.getStore();
   const url = new URL(address, page && page.url);
@@ -192,6 +247,7 @@ globalThis.fetch = async (address, { method = 'GET', headers = {}, body, credent
     tabs: browser.tabs.size, // that are open at that moment
   };
   requests.push(request);
+  if (page && !mayAsk(page, url)) throw new TypeError('Failed to fetch');
   const [status, answer, { url: end = url.href, ...more } = {}] = (await stores.answer(request)) || [404, 'not found'];
   const response = new Response(typeof answer === 'string' ? answer : JSON.stringify(answer), { status, headers: more });
   return Object.defineProperty(response, 'url', { value: end });
@@ -220,7 +276,7 @@ export function visit(site) {
 export function fresh(data = {}) {
   local.data = plain(data);
   session.data = {};
-  for (const list of ['tabs', 'groups', 'alarms']) browser[list].clear();
+  for (const list of ['tabs', 'groups', 'alarms', 'notifications']) browser[list].clear();
   Object.assign(browser, { created: [], opened: [], grouped: [], notified: [], locks: [], badge: '' });
   requests.length = 0;
   allowCookies(false);

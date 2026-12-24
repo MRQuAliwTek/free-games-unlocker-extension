@@ -2,8 +2,8 @@
 // stand-ins for the stores answer in the shapes that they had on 2026-12-24.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { browser, local, session, visit, fresh, requests, asked, allowCookies, until } from './fixtures/browser.mjs';
-import { run, start, tell, choose, results, logged } from './fixtures/run.mjs';
+import { browser, local, session, stores, visit, fresh, requests, asked, allowCookies, until, skip } from './fixtures/browser.mjs';
+import { run, start, tell, choose, results, waitsFor, logged } from './fixtures/run.mjs';
 import { handleCheckoutMessage } from '../src/lib/checkout.js';
 import { getStatus } from '../src/lib/runner.js';
 
@@ -24,7 +24,8 @@ const everything = [...'abcdefgh'].map((id) => offer(id));
 // session: 'sent' with every request, only with those of a 'tab', or 'ended'
 // until the store's page is loaded again. check: without a tab, in a tab for
 // the first 'seconds' as well, or 'always'. bases: paid games, by namespace.
-function epic({ giveaway, games = [], addons = [], featured = [], owned = [], bases = {}, signedIn = true, session: state = 'sent', check = false, order = () => ({ status: 'claimed' }) }) {
+// slow: the page does not find out in time who is signed in.
+function epic({ giveaway, games = [], addons = [], featured = [], owned = [], bases = {}, signedIn = true, slow = false, session: state = 'sent', check = false, order = () => ({ status: 'claimed' }) }) {
   const library = new Set(owned);
   const checkedUntil = { seconds: Date.now() + 15e3, always: Infinity }[check] || 0;
   let how = state;
@@ -55,7 +56,7 @@ function epic({ giveaway, games = [], addons = [], featured = [], owned = [], ba
       requests.at(-1).what = name;
       return [200, graphql[name](body, inTab)];
     },
-    page: () => (Date.now() < checkedUntil ? { title: 'Just a moment...' } : { querySelector: (what) => (what === 'egs-navigation' ? { getAttribute: (name) => ({ isloggedin: String(signedIn), displayname: signedIn ? 'Player' : null })[name] } : null) }),
+    page: () => (Date.now() < checkedUntil ? { title: 'Just a moment...' } : { querySelector: (what) => (what === 'egs-navigation' ? { getAttribute: (name) => ({ isloggedin: String(signedIn && !slow), displayname: signedIn && !slow ? 'Player' : null })[name] } : null) }),
     arrived: (tab) => {
       if (how === 'ended' && signedIn) how = 'sent';
       checkout(async (job) => {
@@ -193,6 +194,76 @@ test('Epic: signed out, or behind a check of the browser', async () => {
   epic({ giveaway: 'a', check: 'always' });
   assert.equal((await run('epic')).stopped, 'challenge');
   assert.equal(local.data.attention.epic.kind, 'challenge');
+});
+
+test('Epic: a page that has not found out who is signed in is no reason to ask the user', async () => {
+  fresh();
+  epic({ giveaway: 'a', slow: true, session: 'tab' });
+  assert.deepEqual((await run('epic', { claimMode: 'discounted' })).claimed, ['Game a']);
+  assert.deepEqual([waitsFor('epic'), browser.notified], [undefined, []]);
+});
+
+// The checkout sends the tab on to Epic's sign-in page, which has two pages.
+//   leadsBack: they do so by themselves after a while. renews: once the sign-in
+//   page of the store has been opened, everything works.
+function signInAtCheckout({ leadsBack = false, renews = false, ...more } = {}) {
+  const library = epic({ giveaway: 'a', order: () => new Promise((resolve) => setTimeout(() => resolve({ status: 'claimed' }), 20e3)), ...more });
+  const { arrived } = stores;
+  let insists = true;
+  visit({
+    ...stores,
+    leadsTo: (url) => {
+      if (!renews || !/\/login\?/.test(url)) return url;
+      insists = false;
+      return 'https://store.epicgames.com/free-games?lang=en-US';
+    },
+    arrived: (tab) => {
+      if (!/\/purchase\b/.test(tab.url) || !insists) return arrived(tab);
+      const signIn = () => handleCheckoutMessage({ type: 'epic:loginPage' }, { tab, frameId: 0 });
+      handleCheckoutMessage({ type: 'checkout:getJob' }, { tab, frameId: 7 });
+      signIn();
+      return setTimeout(() => {
+        signIn();
+        setTimeout(() => (leadsBack ? arrived(tab) : setTimeout(() => {}, 10e3)), 13e3);
+      }, 15e3);
+    },
+  });
+  return library;
+}
+
+test('Epic: a checkout that takes the way over the sign-in page goes on', async () => {
+  for (const how of [{ leadsBack: true }, { renews: true }]) {
+    fresh();
+    const library = signInAtCheckout(how);
+    const { claimed } = await run('epic', { claimMode: 'discounted' });
+    assert.deepEqual([claimed, [...library], waitsFor('epic'), browser.notified], [['Game a'], ['a'], undefined, []]);
+  }
+});
+
+test('Epic: a checkout that insists on a sign-in is left to the user', async () => {
+  const games = [offer('b'), offer('c')];
+  fresh();
+  signInAtCheckout({ games });
+  const { claimed, stopped } = await run('epic');
+  assert.deepEqual([claimed, stopped, waitsFor('epic'), results('epic')], [[], 'login', 'account', {}]);
+  assert.equal(browser.opened.filter((url) => /purchase/.test(url)).length, 1, 'the next game would want the same');
+  await run('epic');
+  assert.deepEqual([waitsFor('epic'), browser.notified.length], ['account', 1], 'the user is told once');
+
+  // The first checkout that works settles that, even if there is more to do.
+  epic({ giveaway: 'a', games });
+  const { remaining } = await run('epic', { epic: { maxClaimsPerRun: 1 } });
+  assert.deepEqual([remaining, waitsFor('epic')], [1, undefined]);
+
+  // The user has signed out at the store in the meantime.
+  fresh();
+  epic({ giveaway: 'a', signedIn: false });
+  const { answer } = stores;
+  signInAtCheckout();
+  const { arrived } = stores;
+  visit({ ...stores, arrived: (tab) => (/purchase/.test(tab.url) && Object.assign(stores, { answer }), arrived(tab)) });
+  assert.equal((await run('epic', { claimMode: 'discounted' })).stopped, 'login');
+  assert.equal(waitsFor('epic'), 'login');
 });
 
 /* ---------------------------------- Fab -------------------------------- */
@@ -381,6 +452,39 @@ test('Fab: sent to the background in the middle of a run, it goes on there witho
   assert.deepEqual([more.size, browser.created.length, asked(/users\/me$/).length], [60, 1, 2], 'nothing had to be interrupted for that');
 });
 
+test('Fab: a checkout that insists on a sign-in at Epic is left to the user', async () => {
+  fresh();
+  const listings = [listing('Some Bundle', 'bundle', '2025-02-01T00:00:00Z'), listing('Other Bundle', 'bundle', '2025-01-01T00:00:00Z')];
+  let tried = 0;
+  fab({ listings, order: () => ((tried += 1), { status: 'login_required' }) });
+  assert.deepEqual([(await run('fab')).stopped, waitsFor('fab'), tried, results('fab')], ['auth', 'account', 1, {}]);
+
+  // With the sign-in at Epic both of them can be ordered.
+  const library = fab({ listings });
+  await run('fab');
+  assert.deepEqual([library.size, waitsFor('fab')], [2, undefined]);
+});
+
+test('Fab: when its library does not answer, that is not always about the sign-in', async () => {
+  for (const [ended, stopped, card] of [[false, 'states', undefined], [true, 'auth', 'login']]) {
+    fresh();
+    fab({ listings: models(3, 2025) });
+    const { answer } = stores;
+    let signedIn = true;
+    visit({
+      ...stores,
+      answer: (request) => {
+        if (request.path === '/i/users/me/listings-states') {
+          signedIn = !ended;
+          return [403, {}];
+        }
+        return request.path === '/i/users/me' && !signedIn ? [401, {}] : answer(request);
+      },
+    });
+    assert.deepEqual([(await run('fab')).stopped, waitsFor('fab')], [stopped, card]);
+  }
+});
+
 test('Fab: signed out, its free list is shown and nothing is claimed', async () => {
   fresh();
   fab({ limited: ['Castle'], listings: models(3, 2025), signedIn: false });
@@ -421,11 +525,12 @@ const row = (id, { discount = 0 } = {}) => `<a href="https://store.steampowered.
 
 // refuses: what the store says to a request without a tab, or to any request
 // packages: licenses of the account, without the games they belong to
-function steam({ giveaways = [], games = [], owned = [], packages = [], signedIn = true, refuses = () => null }) {
+// session: whether the user is signed in, which can change
+function steam({ giveaways = [], games = [], owned = [], packages = [], session: user = { signedIn: true }, refuses = () => null }) {
   const library = new Set(owned);
   visit({
     answer: ({ method, path, query, body, inTab, origin }) => {
-      if (path === '/about/' || path === '/') return [200, `<script>\n\t\tvar g_AccountID = ${signedIn ? 42 : 0};\n\t\tvar g_sessionID = "abc";</script>${signedIn ? '<span class="pulldown" id="account_pulldown">Player</span>' : '<a class="global_action_link" href="/login/">login</a>'}`];
+      if (path === '/about/' || path === '/') return [200, `<script>\n\t\tvar g_AccountID = ${user.signedIn ? 42 : 0};\n\t\tvar g_sessionID = "abc";</script>${user.signedIn ? '<span class="pulldown" id="account_pulldown">Player</span>' : '<a class="global_action_link" href="/login/">login</a>'}`];
       if (path === '/search/results/') {
         const rows = query.get('specials') ? giveaways.map((id) => row(id, { discount: 100 })) : games.map((id) => row(id));
         const start = Number(query.get('start'));
@@ -494,7 +599,35 @@ test('Steam: a refusal that has nothing to do with the tab is not worked around'
   assert.deepEqual([claimed, failed, browser.created, asked(/POST/).length], [['App 20'], 1, [], 2]);
 
   fresh();
-  steam({ games: [20], signedIn: false });
+  steam({ games: [20], session: { signedIn: false } });
   assert.equal((await run('steam', { background: true })).stopped, 'login');
   assert.deepEqual(asked(/POST/), []);
+});
+
+test('Steam: a session that ends in the middle of a run is renewed, or the user is asked', async () => {
+  for (const renews of [true, false]) {
+    fresh();
+    const user = { signedIn: true };
+    let ended = false;
+    steam({
+      giveaways: [10, 20],
+      session: user,
+      refuses: () => {
+        if (!ended) user.signedIn = !(ended = true);
+        return user.signedIn ? null : [401, []];
+      },
+    });
+    // The page for that leads back to the store in any case.
+    visit({
+      ...stores,
+      leadsTo: (url) => {
+        if (!/jwt\/refresh/.test(url)) return url;
+        user.signedIn = renews;
+        return 'https://store.steampowered.com/';
+      },
+    });
+    const { claimed } = await run('steam');
+    assert.deepEqual([claimed, waitsFor('steam')], renews ? [['App 10', 'App 20'], undefined] : [[], 'login']);
+    assert.equal(asked(/addfreelicense/).length, renews ? 3 : 1);
+  }
 });

@@ -10,6 +10,7 @@ let appliedLanguage = null;
 
 const ATTENTION_ACTION = {
   login: 'attnAction.login',
+  account: 'attnAction.login',
   captcha: 'attnAction.tab',
   pin: 'attnAction.tab',
   agreement: 'attnAction.tab',
@@ -290,19 +291,21 @@ const button = (text, onclick, primary) => el('button', { class: primary ? 'btn 
 const dismiss = (...platforms) => Promise.all(platforms.map((platform) => send('ui:dismissAttention', { platform }))).then(refresh);
 const goTo = (platform) => send('ui:openAttention', { platform }).then(() => window.close());
 
-// A store the user is just not signed in to; other sign-in problems say more.
-const signedOut = (a) => !!a && a.kind === 'login' && (!a.key || a.key.endsWith('.login'));
+const signedOut = (a) => !!a && a.kind === 'login';
+// What a store needed the last time is just being looked at again.
+const ASKED_AGAIN = ['login', 'account', 'challenge'];
+const cardOf = (s, p) => (isRunning(s, p) && s.attention[p] && ASKED_AGAIN.includes(s.attention[p].kind) ? null : s.attention[p]);
 
 const attentionText = (a) => (a.key ? `${a.title ? `${isolate(a.title)}: ` : ''}${t(a.key, a.params)}` : a.msg || t('popup.attention'));
 
 function renderAttention(s) {
   const node = $('attention');
-  redraw(node, [s.consent, s.newStores, s.newStoresHidden, s.attention], () => attentionBoxes(s));
+  const attention = Object.fromEntries(PLATFORMS.map((p) => [p, cardOf(s, p)]));
+  redraw(node, [s.consent, s.newStores, s.newStoresHidden, attention], () => attentionBoxes(s, attention));
   node.hidden = !node.childElementCount;
 }
 
-function attentionBoxes(s) {
-  const attention = s.attention || {};
+function attentionBoxes(s, attention) {
   const boxes = [];
   if (!s.consent) {
     boxes.push(box('ask', el('p', { text: t('consent.popup') }), buttons(button(t('attnAction.open'), openOptions, true))));

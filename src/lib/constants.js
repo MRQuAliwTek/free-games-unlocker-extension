@@ -1,9 +1,13 @@
 // Shared constants. Imported by the service worker and by the extension pages.
+//
+// LOGIN_PAGE: where the user signs in. RENEW: the page that gives a store a new
+// session, without asking anything, while the user is still signed in to the
+// account behind it.
 
 export const EPIC = {
   STORE: 'https://store.epicgames.com',
   FREE_GAMES_PAGE: 'https://store.epicgames.com/free-games?lang=en-US',
-  LOGIN_PAGE: 'https://store.epicgames.com/login?lang=en-US',
+  LOGIN_PAGE: 'https://store.epicgames.com/login?lang=en-US&state=%2Ffree-games%3Flang%3Den-US', // ends at the free games
   PROMO_FEED: 'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions',
   LOCALE: 'en-US',
 };
@@ -11,6 +15,7 @@ export const EPIC = {
 export const FAB = {
   ORIGIN: 'https://www.fab.com',
   HOME: 'https://www.fab.com/',
+  LOGIN_PAGE: 'https://www.fab.com/social/login/epic/?next=/',
   LIMITED_FREE_PAGE: 'https://www.fab.com/limited-time-free',
   LIBRARY_PAGE: 'https://www.fab.com/library',
   CSRF_COOKIE: 'fab_csrftoken',
@@ -32,6 +37,7 @@ export const STEAM = {
   HOME: 'https://store.steampowered.com/',
   SMALL_PAGE: 'https://store.steampowered.com/about/', // says who is signed in, like every page
   LOGIN_PAGE: 'https://store.steampowered.com/login/',
+  RENEW: 'https://login.steampowered.com/jwt/refresh?redir=https%3A%2F%2Fstore.steampowered.com%2F',
   // Steam lets an account add about 30 free licenses per 1.5 hours; the
   // extension keeps below that so manual activations still work.
   ACTIVATION_LIMIT: 25,
@@ -45,6 +51,7 @@ export const GOG = {
   ORIGIN: 'https://www.gog.com',
   HOME: 'https://www.gog.com/en/',
   LOGIN_PAGE: 'https://www.gog.com/en/#openlogin',
+  RENEW: 'https://login.gog.com/auth?client_id=46755278331571209&response_type=code&redirect_uri=https%3A%2F%2Fwww.gog.com%2Fon_login_success%3FreturnTo%3D%2Fen%2F',
   CATALOG: 'https://catalog.gog.com/v1/catalog',
   TOKEN: 'https://api.gog.com/user/accessToken.json',
   CHECKOUT: 'https://api.gog.com/v1/checkout',

@@ -1,7 +1,7 @@
 // Runs the platform steps in parallel, keeps the run state the popup shows,
 // schedules alarms and answers the extension pages.
 
-import { ALARMS, EPIC, FAB, STEAM, GOG, INDIEGALA, PRIME, ITCH, HUMBLE, PLATFORMS, PLATFORM_NAMES, ST } from './constants.js';
+import { ALARMS, PLATFORMS, PLATFORM_NAMES, ST } from './constants.js';
 import { hasConsent, consentedStores, giveConsent, getAccountName, getSettings, saveSettings, read, write, update, addLog, setAttention, clearAttention } from './storage.js';
 import { openWorkerTab, closeWorkerTab, closeOrphanWorkerTabs, collapseGroup, keepAlive, setBadge, notify, focusTab } from './browser.js';
 import { runEpic } from './epic.js';
@@ -14,14 +14,14 @@ import { runPrime, openCodes, forgetCode } from './prime.js';
 import { runItch } from './itch.js';
 import { runHumble } from './humble.js';
 import { signedOutStores } from './attention.js';
-import { forgetSession } from './site.js';
+import { openStore, popupOpened, setRunner } from './signin.js';
 import { setCheckoutAttentionHandler, checkoutJobFor, cancelCheckoutJobs } from './checkout.js';
 import { errorMessage, sleep } from './util.js';
 import { t, applyLanguageSetting } from './i18n.js';
 
 const RUNNERS = { epic: runEpic, fab: runFab, steam: runSteam, gog: runGog, indiegala: runIndiegala, prime: runPrime, itch: runItch, humble: runHumble };
 
-const reasonLabel = (reason) => (['periodic', 'kickoff', 'promo', 'manual'].includes(reason) ? t(`reason.${reason}`) : reason);
+const reasonLabel = (reason) => (['periodic', 'kickoff', 'promo', 'manual', 'signin', 'visit'].includes(reason) ? t(`reason.${reason}`) : reason);
 
 const live = new Map(); // platform -> context of its running step
 
@@ -33,11 +33,18 @@ function makeContext(platform, settings, reason) {
   let phaseTimer = null;
   let pendingPhase = null;
   let end;
+  let leave;
   const ctx = {
     platform,
     settings,
     manual: reason === 'manual',
     nextChanges: [],
+    over: new Promise((resolve) => (leave = resolve)),
+    // The step has ended, and the store may start again.
+    leave() {
+      if (live.get(platform) === ctx) live.delete(platform);
+      leave();
+    },
     // The step starts, for the first time or after an interruption.
     begin() {
       ctx.cancelled = false;
@@ -152,10 +159,15 @@ export async function runAll(reason, opts = {}) {
     await finishRun(ctxs, byPlatform, reason, settings);
     return { started: platforms, results: byPlatform };
   } finally {
-    for (const c of ctxs) if (live.get(c.platform) === c) live.delete(c.platform);
+    for (const ctx of ctxs) ctx.leave();
     keepAlive(false);
     await refreshBadge();
   }
+}
+
+// Nobody waits for the end of this one.
+export function startRun(reason, options) {
+  runAll(reason, options).catch((e) => addLog('error', 'system', t('log.startFailed', { error: errorMessage(e) })));
 }
 
 // One platform step. Its tab is closed and its state cleared as soon as it
@@ -179,7 +191,7 @@ async function runPlatform(ctx) {
     ctx.begin();
   }
   if (ctx.cancelled) await addLog('info', p, t('log.stopped', { name: PLATFORM_NAMES[p] }));
-  if (live.get(p) === ctx) live.delete(p);
+  ctx.leave();
   await update('run', {}, (r) => {
     const active = { ...(r.active || {}) };
     delete active[p];
@@ -226,9 +238,11 @@ export async function stopRun(platform) {
 async function pause() {
   const running = [...live.values()].filter((ctx) => !ctx.cancelled || ctx.goesOn).map((ctx) => ctx.platform);
   await changeSettings({ enabled: false });
-  await update('state', {}, (st) => ({ ...st, paused: [...new Set([...(st.paused || []), ...running])] }));
+  await startWithResume(running);
   await stopRun();
 }
+
+const startWithResume = (platforms) => update('state', {}, (st) => ({ ...st, paused: [...new Set([...(st.paused || []), ...platforms])] }));
 
 async function resume() {
   await changeSettings({ enabled: true });
@@ -312,7 +326,11 @@ export async function recoverInterruptedRun() {
 
 const IN_TAB_KINDS = ['captcha', 'pin', 'agreement'];
 
-export function installAttentionHandler() {
+export function installAttentionHandlers() {
+  setRunner({
+    stepEnds: (platform) => live.has(platform) && live.get(platform).over,
+    start: async (platform, reason) => ((await getSettings()).enabled ? startRun(reason, { only: platform }) : startWithResume([platform])),
+  });
   setCheckoutAttentionHandler(async (job, msg) => {
     const platform = PLATFORMS.includes(job.platform) ? job.platform : 'epic';
     const kind = IN_TAB_KINDS.includes(msg.kind) ? msg.kind : 'captcha';
@@ -328,31 +346,17 @@ export function installAttentionHandler() {
   });
 }
 
-// The page that is opened when a store needs the user.
-const PAGES = {
-  epic: { login: EPIC.LOGIN_PAGE, home: EPIC.FREE_GAMES_PAGE },
-  fab: { home: FAB.HOME },
-  steam: { login: STEAM.LOGIN_PAGE, home: STEAM.HOME },
-  gog: { login: GOG.LOGIN_PAGE, home: GOG.HOME },
-  indiegala: { login: INDIEGALA.LOGIN_PAGE, home: INDIEGALA.HOME },
-  prime: { home: PRIME.HOME },
-  itch: { login: ITCH.LOGIN_PAGE, home: ITCH.HOME },
-  humble: { home: HUMBLE.HOME },
-};
-
 export async function openAttention(platform) {
-  const a = (await read('attention', {}))[platform];
+  const a = (await read('attention', {}))[platform] || {};
   // Checkout steps (captcha, PIN, agreement) are done in the worker tab.
-  if (a && IN_TAB_KINDS.includes(a.kind)) {
+  if (IN_TAB_KINDS.includes(a.kind)) {
     const job = checkoutJobFor(platform);
     const tab = job ? job.tabId : a.tabId;
     if (tab !== null && tab !== undefined && (await focusTab(tab))) return;
   }
   // A game that the user claims themselves: the page is all they need.
-  if (a && a.kind === 'claim') await clearAttention(platform);
-  if (a && a.kind === 'login') await forgetSession(platform);
-  const pages = PAGES[platform];
-  if (pages) await chrome.tabs.create({ url: (a && (a.url || pages[a.kind])) || pages.home, active: true });
+  if (a.kind === 'claim') await clearAttention(platform);
+  await openStore(platform, a);
 }
 
 // The page of the store that waits for a sign-in; for several of them the
@@ -476,7 +480,7 @@ async function startNow(only) {
   if (!free.length) return { started: false, reason: wanted.length ? 'running' : 'nothing' };
   // Takes the place of the run that is planned after a start or an update.
   if (!only) await chrome.alarms.clear(ALARMS.KICKOFF);
-  runAll('manual', { force: true, only }).catch((e) => addLog('error', 'system', errorMessage(e)));
+  startRun('manual', { force: true, only });
   return { started: true, platforms: free };
 }
 
@@ -505,8 +509,13 @@ export async function handleUiMessage(msg) {
     case 'ui:saveSettings':
       return { settings: await changeSettings(msg.patch || {}) };
     case 'ui:seen':
+      popupOpened().catch(() => {});
       await update('state', {}, (st) => ({ ...st, unseenClaims: 0 }));
       await refreshBadge();
+      return { ok: true };
+    case 'ui:signIn':
+      if (!PLATFORMS.includes(msg.platform)) return { error: 'unknown store' };
+      await openStore(msg.platform, { kind: 'login' });
       return { ok: true };
     case 'ui:openAttention':
       await openAttention(msg.platform);

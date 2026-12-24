@@ -24,10 +24,16 @@ const ORDER_TEXT = {
   unreadable: 'checkout.noTotal',
 };
 
-const look = (api) => readPage(api, '/userData.json', parseUser);
+export const store = {
+  home: GOG.HOME,
+  login: GOG.LOGIN_PAGE,
+  renew: GOG.RENEW,
+  origin: GOG.ORIGIN,
+  look: (api) => readPage(api, '/userData.json', parseUser),
+};
 
 export const runGog = (ctx) =>
-  visitStore(ctx, { home: GOG.HOME, origin: GOG.ORIGIN, look }, async (site, summary) => {
+  visitStore(ctx, store, async (site, summary) => {
     // 1) The giveaway, which the popup shows while signed out too.
     const { ok, text } = await site.api(GOG.HOME, { maxText: 4e6 });
     const home = ok ? parseHome(text) : undefined;

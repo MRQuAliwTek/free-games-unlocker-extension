@@ -12,6 +12,8 @@ import { humblePageInfo } from './page-functions.js';
 import { productsOf, freeProducts } from './humble-parse.js';
 import { t } from './i18n.js';
 
+export const store = { home: HUMBLE.HOME };
+
 export async function runHumble(ctx) {
   const summary = (ctx.summary = newSummary());
   const last = await read('humble:giveaways', { fetchedAt: 0, items: [] });

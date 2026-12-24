@@ -40,10 +40,15 @@ function licenseText(k) {
 const rowKey = (row) => (row.kind === 'sub' ? `sub:${row.subid}` : `app:${row.appid}`);
 const rowUrl = (row) => (row.kind === 'sub' ? subUrl(row.subid) : appUrl(row.appid));
 
-const look = (api) => readPage(api, STEAM.SMALL_PAGE, parseStorePage);
+export const store = {
+  home: STEAM.HOME,
+  login: STEAM.LOGIN_PAGE,
+  renew: STEAM.RENEW,
+  look: (api) => readPage(api, STEAM.SMALL_PAGE, parseStorePage),
+};
 
 export const runSteam = (ctx) =>
-  visitStore(ctx, { home: STEAM.HOME, look }, async (site, summary) => {
+  visitStore(ctx, store, async (site, summary) => {
     const s = ctx.settings.steam;
     const allFree = ctx.settings.claimMode === 'all';
 
@@ -176,6 +181,7 @@ export const runSteam = (ctx) =>
           break;
         case 'auth':
         case 'challenge':
+        case 'errors':
           stop = await endStep(ctx, k.kind);
           result = 'stopped';
           break;

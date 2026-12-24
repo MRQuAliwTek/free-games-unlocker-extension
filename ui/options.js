@@ -121,6 +121,13 @@ async function init() {
       agree.disabled = false;
     }
   });
+  // The extension opens these pages itself, so that it notices the sign-in.
+  for (const a of document.querySelectorAll('.accounts a')) {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      send('ui:signIn', { platform: a.dataset.platform });
+    });
+  }
   document.getElementById('runNow').addEventListener('click', async () => toast(startText(await send('ui:runNow'))));
   for (const btn of document.querySelectorAll('[data-reset]')) {
     const platform = btn.dataset.reset;

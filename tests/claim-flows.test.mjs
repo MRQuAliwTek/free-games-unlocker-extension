@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { browser, local, session, stores, visit, fresh, requests, asked, allowCookies } from './fixtures/browser.mjs';
-import { run, start, tell, choose, results, logged } from './fixtures/run.mjs';
+import { run, start, tell, choose, results, waitsFor, logged } from './fixtures/run.mjs';
 import { openCodes } from '../src/lib/prime.js';
 import { openAttention } from '../src/lib/runner.js';
 
@@ -15,8 +15,10 @@ const inTabs = () => requests.filter((r) => r.inTab).map((r) => r.what);
 const TOKEN = 'token-of-the-account';
 const freeGame = (id, more = {}) => ({ id: String(id), slug: `game_${id}`, title: `Game ${id}`, productType: 'game', productState: 'default', price: { finalMoney: { amount: '0.00' } }, tags: [], ...more });
 
-function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase = [], total = 0, signedIn = true, expired = false, claimed = false, confirms = true } = {}) {
-  const state = { claimed, orders: [], owned: new Set(owned), cart: ['something of the user'] };
+// token: whether GOG gives one to somebody who is signed in. expires: when it is
+// asked for one, the session has just ended.
+function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase = [], total = 0, signedIn = true, token = true, expires = false, claimed = false, confirms = true } = {}) {
+  const state = { signedIn, claimed, orders: [], owned: new Set(owned), cart: ['something of the user'] };
   const sections = [{ sectionType: 'BANNER', sectionId: 'b' }, ...(giveaway ? [{ sectionType: 'GIVEAWAY_SECTION', sectionId: 'g' }] : [])];
   const store = { 'https://sections.gog.com/v1/pages/2f?locale=en-US': { body: { sections } } };
   if (giveaway) store['https://sections.gog.com/v1/pages/2f/sections/g?locale=en-US'] = { body: { properties: { endDate: '2099-01-01T00:00:00Z', product: giveaway } } };
@@ -25,7 +27,7 @@ function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase
   const answer = ({ method, what, path, body, header, query, cookies, origin }) => {
     const place = what.split(' ')[1].replace('www.gog.com', '');
     if (place === '/en/') return [200, `<html><script id="gogcom-store-state" type="application/json">${JSON.stringify(store)}</script></html>`];
-    if (place === '/userData.json') return [200, { isLoggedIn: signedIn, username: signedIn ? 'Player' : '', country: 'TR', selectedCurrency: { code: 'TRY' }, email: 'player@example.com' }];
+    if (place === '/userData.json') return [200, { isLoggedIn: state.signedIn, username: state.signedIn ? 'Player' : '', country: 'TR', selectedCurrency: { code: 'TRY' }, email: 'player@example.com' }];
     if (place === '/giveaway/status') return [200, { isClaimed: state.claimed }];
     if (place === '/user/data/games') return [200, { owned: [...state.owned].map(Number) }];
     if (place === 'catalog.gog.com/v1/catalog') {
@@ -35,7 +37,10 @@ function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase
       return [200, { pages: Math.ceil(catalog.length / 100) || 1, products: catalog.slice((page - 1) * 100, page * 100) }];
     }
     if (method === 'POST') assert.equal(origin, 'https://www.gog.com');
-    if (place === 'api.gog.com/user/accessToken.json') return signedIn && !expired ? [200, { accessToken: TOKEN }] : [403, {}];
+    if (place === 'api.gog.com/user/accessToken.json') {
+      if (expires) state.signedIn = expires = false;
+      return state.signedIn && token ? [200, { accessToken: TOKEN }] : [403, {}];
+    }
     if (header('Authorization') !== `Bearer ${TOKEN}`) return [401, { message: 'Unauthorized' }];
     if (method === 'POST' && place === '/giveaway/claim') {
       state.claimed = confirms;
@@ -173,11 +178,58 @@ test('GOG: without a sign-in nothing is claimed, and the user is told once', asy
   await run('gog');
   assert.equal(browser.created.length, 1, 'now it may say something else');
 
-  // The session ends in the middle of a run.
+  // In a tab the form of the sign-in page is gone before anything else is read.
+  fresh({ 'gog:access': { lookInTab: Date.now() } });
+  gog({ giveaway: { slug: 'some_game', title: 'Some Game' }, signedIn: false });
+  visit({ ...stores, leadsTo: (url) => (/\/auth\?/.test(url) ? 'https://login.gog.com/login' : url) });
+  assert.equal((await run('gog')).stopped, 'login');
+  assert.equal(local.data['gog:giveaways'].items.length, 1, 'the popup shows it anyway');
+});
+
+test('GOG: a session that ends in the middle of a run is renewed, or the user is asked', async () => {
+  const catalog = Array.from({ length: 20 }, (_, i) => freeGame(i + 1));
   fresh();
-  gog({ catalog: [freeGame(1)], expired: true });
-  assert.equal((await run('gog')).stopped, 'auth');
-  assert.equal(local.data.attention.gog.kind, 'login');
+  gog({ catalog, expires: true });
+  assert.deepEqual([(await run('gog')).stopped, waitsFor('gog')], ['auth', 'login']);
+  assert.deepEqual(results('gog'), {}, 'which is not the fault of the games');
+
+  fresh();
+  const state = gog({ catalog, expires: true });
+  visit({
+    ...stores,
+    leadsTo: (url) => {
+      if (!/\/auth\?/.test(url)) return url;
+      state.signedIn = true;
+      return 'https://www.gog.com/en/';
+    },
+  });
+  const summary = await run('gog');
+  assert.deepEqual([summary.claimed.length, summary.failed, summary.stopped, waitsFor('gog')], [20, 0, null, undefined]);
+});
+
+test('GOG: a refusal is no reason to sign in while the user still is', async () => {
+  const catalog = Array.from({ length: 60 }, (_, i) => freeGame(i + 1)); // six orders
+  const settings = { gog: { maxClaimsPerRun: 60 } };
+  fresh();
+  gog({ catalog, token: false });
+  let summary = await run('gog', settings);
+  assert.deepEqual([summary.claimed, summary.stopped, waitsFor('gog')], [[], 'errors', undefined]);
+  assert.equal(asked(/accessToken/).length, 3, 'and it is not tried for ever');
+
+  // Only those in a row are too many.
+  fresh();
+  gog({ catalog });
+  let { answer } = stores;
+  visit({ ...stores, answer: (r) => (/accessToken/.test(r.path) && asked(/accessToken/).length % 3 ? [403, {}] : answer(r)) });
+  summary = await run('gog', settings);
+  assert.deepEqual([summary.claimed.length, summary.failed, summary.stopped], [20, 40, null]);
+
+  // Nor does it say anything when GOG does not answer the question.
+  fresh();
+  gog({ catalog, token: false });
+  ({ answer } = stores);
+  visit({ ...stores, answer: (r) => (r.path === '/userData.json' && asked(/accessToken/).length ? [500, 'sorry'] : answer(r)) });
+  assert.deepEqual([(await run('gog', settings)).stopped, waitsFor('gog')], ['errors', undefined]);
 });
 
 test('GOG: works without any tab when the user wants that', async () => {
@@ -390,13 +442,14 @@ test('Prime Gaming: goes on at the address that Amazon sends the country to', as
 /* -------------------------------- itch.io ------------------------------ */
 
 // games: name -> { off: percent, keep: may be added to the library, owned, ends }
-function itch({ games, others = {}, perPage = 36, signedIn = true, expired = false, confirms = true, downloadAt = 'https://dev.itch.io', formAt = downloadAt }) {
+// expires: the session ends while the first game is being added.
+function itch({ games, others = {}, perPage = 36, signedIn = true, expires = false, confirms = true, downloadAt = 'https://dev.itch.io', formAt = downloadAt }) {
   const state = structuredClone(games);
   const lists = { games: Object.keys(games), ...others };
   const panel = (inside) => `<div id="user_panel_1" class="user_panel_widget base_widget">${inside ? '<a class="user_link" href="https://player.itch.io"><span class="user_name">Player</span></a>' : '<a data-register_action="header" class="panel_button" href="https://itch.io/login" data-label="log_in">Log in</a>'}</div></div><div data-target="site_promotion" class="header_dropdown"><a href="/login">not about the account</a></div>`;
   const gamePage = ({ owned }) => `<head><meta name="csrf_token" value="csrf" /></head>${owned ? '<div class="purchase_banner"><h2 class="ownership_reason">You own this</h2></div>' : ''}`;
   const form = (name) => `<div class="claim_to_download_box warning_box"><form method="post" action="${formAt}/${name}/claim-key?sig=abc"><input type="hidden" name="csrf_token" value="csrf of the form"/><button class="button">Claim</button></form></div>`;
-  const downloadPage = (name, { keep, owned }) => `${panel(signedIn && !expired)}<div class="game_download_page page_widget base_widget">${keep && !owned ? form(name) : ''}</div>`;
+  const downloadPage = (name, { keep, owned }) => `${panel(signedIn)}<div class="game_download_page page_widget base_widget">${keep && !owned ? form(name) : ''}</div>`;
   const item = (name) => {
     const { off = 100, ends = '2099-01-05' } = games[name] || {};
     return `<item><plainTitle>Game ${name}</plainTitle><imageurl>https://img.itch.zone/x/315x250%23c/x.png</imageurl><price>$${off === 100 ? '0.00' : '1.50'}</price><discountpercent>${off}</discountpercent><fullPrice>$3.00</fullPrice><saleends>${new Date(ends).toUTCString()}</saleends><link>https://dev.itch.io/${name}</link></item>`;
@@ -414,6 +467,7 @@ function itch({ games, others = {}, perPage = 36, signedIn = true, expired = fal
     const [, name, step = ''] = /^\/(\w+)(?:\/(.+))?$/.exec(path);
     const game = (state[name] ||= { keep: true });
     if (`${method} ${step}` === 'GET ') return [200, gamePage(game)];
+    if (expires) signedIn = false;
     if (`${method} ${step}` === 'GET download/key') return [200, downloadPage(name, game)];
     if (`${method} ${step}` === 'POST download_url') return [200, body.csrf_token === 'csrf' ? { url: `${downloadAt}/${name}/download/key` } : { errors: ['invalid token'] }];
     assert.deepEqual([method, step, query.get('sig'), body], ['POST', 'claim-key', 'abc', { csrf_token: 'csrf of the form' }]);
@@ -479,12 +533,13 @@ test('itch.io: without a sign-in nothing is claimed', async () => {
   assert.equal(local.data.attention.itch.kind, 'login');
   assert.equal(local.data['itch:giveaways'].items.length, 1, 'the popup shows them anyway');
 
-  // The session ends in the middle of a run.
-  fresh();
-  itch({ games: { one: { keep: true } }, expired: true });
-  assert.equal((await run('itch')).stopped, 'auth');
-  assert.deepEqual(asked(/claim-key/), []);
-  assert.equal(local.data.attention.itch.kind, 'login');
+  // The session ends in the middle of a run, on the page of a game.
+  for (const known of [{}, { 'itch:access': { lookInTab: Date.now() } }]) {
+    fresh(known);
+    itch({ games: { one: { keep: true } }, expires: true });
+    assert.deepEqual([(await run('itch')).stopped, waitsFor('itch')], ['auth', 'login']);
+    assert.deepEqual([asked(/claim-key/), results('itch')], [[], {}]);
+  }
 });
 
 test('itch.io: counts only what the site confirms, and gives up after three errors in a row', async () => {

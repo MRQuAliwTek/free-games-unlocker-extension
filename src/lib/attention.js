@@ -2,12 +2,14 @@
 // and in the log and, if the settings allow it, as a notification.
 
 import { PLATFORMS, PLATFORM_NAMES } from './constants.js';
-import { addLog, read, setAttention } from './storage.js';
+import { addLog, clearAttention, read, setAttention } from './storage.js';
 import { notify } from './browser.js';
 import { t } from './i18n.js';
 
-// The account to sign in with, where it has another name than the store.
+// The account to sign in with, where it has another name than the store, and the
+// text where that is not enough.
 const ACCOUNTS = { prime: 'Amazon' };
+const LOGIN_TEXTS = { fab: 'attn.fab.login' };
 
 // The stores that wait for the user to sign in.
 export async function signedOutStores() {
@@ -34,20 +36,23 @@ export async function askUser(ctx, { kind, key, params, ...more }) {
   }
 }
 
-export function requireLogin(ctx, key = 'attn.login') {
-  return askUser(ctx, { kind: 'login', key, params: { name: ACCOUNTS[ctx.platform] || PLATFORM_NAMES[ctx.platform] } });
-}
+const requireLogin = (ctx, kind, key) => askUser(ctx, { kind, key, params: { name: ACCOUNTS[ctx.platform] || PLATFORM_NAMES[ctx.platform] } });
 
-// The site's own check for browsers, which the extension never touches.
-export function requireCheck(ctx) {
-  return askUser(ctx, { kind: 'challenge', key: 'attn.challenge', params: { name: PLATFORM_NAMES[ctx.platform] } });
-}
+// The checkout wants the user to sign in, although the store itself says that
+// they are.
+export const requireAccount = (ctx, key = 'attn.login') => requireLogin(ctx, 'account', key);
 
-// Some answers of a store end its step until the user has seen to them
-//   -> why, or null for all others
+// A checkout has got past what an earlier one needed the user for.
+export const checkoutWorks = (platform) => clearAttention(platform, ['captcha', 'pin', 'agreement', 'account']);
+
+// Some answers of a store end its step, most of them until the user has seen to
+// them -> why, or null for all others
 export async function endStep(ctx, answer) {
-  if (answer === 'login' || answer === 'auth') await requireLogin(ctx);
-  else if (answer === 'challenge') await requireCheck(ctx);
+  const name = PLATFORM_NAMES[ctx.platform];
+  if (answer === 'login' || answer === 'auth') await requireLogin(ctx, 'login', LOGIN_TEXTS[ctx.platform] || 'attn.login');
+  // The site's own check for browsers, which the extension never touches.
+  else if (answer === 'challenge') await askUser(ctx, { kind: 'challenge', key: 'attn.challenge', params: { name } });
+  else if (answer === 'errors') await addLog('warn', ctx.platform, t('log.tooManyErrors', { name }));
   else return null;
   return answer;
 }

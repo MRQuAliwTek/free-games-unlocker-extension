@@ -3,12 +3,13 @@
 import { ALARMS, DEFAULT_SETTINGS, PLATFORMS } from './lib/constants.js';
 import { read, write, update, addLog, getSettings, hasConsent } from './lib/storage.js';
 import { handleCheckoutMessage, checkoutTabRemoved } from './lib/checkout.js';
+import { pageLoaded, tabClosed, watchesPages } from './lib/signin.js';
 import {
-  runAll,
+  startRun,
   scheduleAlarms,
   kickoff,
   recoverInterruptedRun,
-  installAttentionHandler,
+  installAttentionHandlers,
   handleUiMessage,
   refreshBadge,
   openAttention,
@@ -27,8 +28,25 @@ const ready = getSettings()
   .then((s) => applyLanguageSetting(s.language))
   .catch(() => applyLanguageSetting('auto'));
 
-installAttentionHandler();
+installAttentionHandlers();
 ready.then(() => recoverInterruptedRun()).then(refreshBadge).catch(() => {});
+
+// The pages that load are followed only while a store waits for the user. What
+// has woken the worker up can be one of them, so it starts with that.
+const onPage = async (...event) => {
+  await ready;
+  await pageLoaded(...event);
+};
+chrome.tabs.onUpdated.addListener(onPage);
+
+// The cards for the user have changed.
+function followAttention(attention) {
+  chrome.tabs.onUpdated[watchesPages(attention) ? 'addListener' : 'removeListener'](onPage);
+  // A notification goes with its card.
+  for (const p of PLATFORMS) if (!attention[p]) chrome.notifications.clear(`fgu-attn-${p}`);
+  if (!PLATFORMS.some((p) => attention[p] && attention[p].kind === 'login')) chrome.notifications.clear('fgu-login');
+}
+read('attention', {}).then(followAttention);
 
 chrome.runtime.onInstalled.addListener(async (details) => {
   await ready;
@@ -97,7 +115,7 @@ chrome.windows.onCreated.addListener(async (win) => {
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (![ALARMS.PERIODIC, ALARMS.KICKOFF, ALARMS.PROMO].includes(alarm.name)) return;
   await ready;
-  runAll(alarm.name).catch((e) => addLog('error', 'system', t('log.startFailed', { error: errorMessage(e) })));
+  startRun(alarm.name);
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -121,7 +139,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   return false;
 });
 
-chrome.tabs.onRemoved.addListener((tabId) => checkoutTabRemoved(tabId));
+chrome.tabs.onRemoved.addListener(async (tabId, info) => {
+  checkoutTabRemoved(tabId);
+  await ready;
+  await tabClosed(tabId, info);
+});
 
 chrome.notifications.onClicked.addListener(async (id) => {
   chrome.notifications.clear(id);
@@ -141,5 +163,6 @@ chrome.notifications.onClicked.addListener(async (id) => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (changes.settings && changes.settings.newValue) applyLanguageSetting(changes.settings.newValue.language);
+  if (changes.attention) followAttention(changes.attention.newValue || {});
   if (changes.attention || changes.settings || changes.consent) refreshBadge();
 });

@@ -4,39 +4,12 @@
 // runs here against a stand-in for the browser's APIs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { browser, local, session, visit, fresh, requests, until } from './fixtures/browser.mjs';
+import { browser, local, session, fresh, requests, until } from './fixtures/browser.mjs';
+import { HOSTS, everywhere } from './fixtures/stores.mjs';
 import { PLATFORMS } from '../src/lib/constants.js';
 
-const HOSTS = {
-  epic: 'store.epicgames.com',
-  fab: 'www.fab.com',
-  steam: 'store.steampowered.com',
-  gog: 'www.gog.com',
-  indiegala: 'freebies.indiegala.com',
-  prime: 'luna.amazon.com',
-  itch: 'itch.io',
-  humble: 'www.humblebundle.com',
-};
 // Humble Bundle does not allow automatic tools: off until the user turns it on.
 const IN_USE = PLATFORMS.filter((p) => p !== 'humble');
-
-// What the stores answer while nobody is signed in there, or while someone is.
-const panel = (name) => `<div class="user_panel_widget">${name ? `<span class="user_name">${name}</span>` : '<a href="/login">Log in</a>'}</div>`;
-const answers = (signedIn) => ({
-  'www.fab.com/i/users/me': [signedIn ? 200 : 401, {}],
-  'store.steampowered.com/about/': [200, `<script>g_sessionID = "s"; g_AccountID = ${signedIn ? 7 : 0};</script>${signedIn ? '<span id="account_pulldown">SteamName</span>' : ''}`],
-  'www.gog.com/userData.json': [200, { isLoggedIn: signedIn, username: signedIn ? 'GogName' : '' }],
-  'freebies.indiegala.com/': [200, `<script>const userIsLogged = ${signedIn};</script><input name="csrfmiddlewaretoken" value="t"/>`],
-  'luna.amazon.com/claims/home': [200, `<input name='csrf-key' value='t' />`],
-  'luna.amazon.com/graphql': [200, { data: { currentUser: { isSignedIn: signedIn }, games: { items: [] } } }],
-  'itch.io/games/on-sale': [200, panel(signedIn && 'ItchName')],
-  'itch.io/games/on-sale.xml': [200, '<rss></rss>'],
-});
-const pages = (signedIn) => ({
-  [HOSTS.epic]: { querySelector: () => ({ getAttribute: (name) => (name === 'displayname' ? 'EpicName' : String(signedIn)) }) },
-  [HOSTS.humble]: { scripts: [{ textContent: `self.__next_f.push(${JSON.stringify([1, '{"id":"1","displayPrice":{}}'])})` }] },
-});
-const everywhere = (signedIn) => visit({ answer: ({ url }) => answers(signedIn)[url.host + url.pathname], page: ({ host }) => pages(signedIn)[host] });
 
 await import('../src/background.js');
 const { onInstalled, onStartup, onMessage } = chrome.runtime;
@@ -46,7 +19,7 @@ const send = (type, more = {}) =>
   new Promise((resolve) => onMessage.fire({ type, ...more }, { id: 'self', url: 'chrome-extension://self/ui/options.html' }, resolve));
 function startWith(data) {
   fresh(data);
-  everywhere(false);
+  everywhere(() => false);
 }
 // What left the extension: tabs and requests.
 const outside = () => [...browser.opened.filter((url) => url !== 'settings page'), ...requests.map((r) => r.url.href)];
@@ -209,7 +182,7 @@ test('an update gives everything that has failed another chance', async () => {
 
 test('account names are never written to the disk', async () => {
   startWith({ consent: { at: 1, stores: PLATFORMS } });
-  everywhere(true);
+  everywhere((store, { inTab }) => inTab); // Epic's page is what says the name
   await send('ui:runNow');
   await finished();
   const status = await send('ui:getStatus');

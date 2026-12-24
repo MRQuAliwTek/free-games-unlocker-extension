@@ -8,6 +8,9 @@ const ATTENTION_TIMEOUT_MS = 10 * 60e3;
 // The checkout script normally asks for its job a few seconds after the page
 // loads; no contact at all means the checkout never opened where it can run.
 const CONTACT_TIMEOUT_MS = 45e3;
+// Epic's sign-in page leads straight back to the checkout as long as the user is
+// signed in to the account. After this long it is up to them.
+const SIGN_IN_TIMEOUT_MS = 30e3;
 
 const jobs = new Map(); // tabId -> job
 let attentionHandler = null;
@@ -32,6 +35,7 @@ export function startCheckoutJob(spec) {
     frameId: null,
     attention: null,
     contacted: false,
+    signInBy: null, // while the tab shows the sign-in page
     done: false,
     deadline: startedAt + JOB_TIMEOUT_MS,
   };
@@ -48,7 +52,9 @@ export function startCheckoutJob(spec) {
   };
   job.timer = setInterval(() => {
     const now = Date.now();
-    if (!job.contacted && now > contactDeadline) {
+    if (job.signInBy) {
+      if (now > job.signInBy) job.resolve({ status: 'login_required' });
+    } else if (!job.contacted && now > contactDeadline) {
       job.resolve({ status: 'timeout', detail: { code: 'noScript' } });
     } else if (now > job.deadline) {
       job.resolve(
@@ -80,6 +86,7 @@ export function handleCheckoutMessage(msg, sender) {
       if (job.frameId === null) job.frameId = sender.frameId;
       if (job.frameId !== sender.frameId) return null;
       job.contacted = true;
+      job.signInBy = null;
       return {
         key: job.key,
         platform: job.platform,
@@ -107,7 +114,7 @@ export function handleCheckoutMessage(msg, sender) {
     }
     // The checkout (or the store) sent the tab to the Epic sign-in page.
     case 'epic:loginPage': {
-      if (job) job.resolve({ status: 'login_required' });
+      if (job && !job.signInBy) Object.assign(job, { signInBy: Date.now() + SIGN_IN_TIMEOUT_MS, frameId: null });
       return { ok: true };
     }
     default:

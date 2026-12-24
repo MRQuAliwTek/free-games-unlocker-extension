@@ -11,10 +11,14 @@ import { parseFreebies, addUrl, classifyAdd, PRODUCT_ID } from './indiegala-pars
 import { jitter } from './util.js';
 import { t } from './i18n.js';
 
-const look = (api) => readPage(api, INDIEGALA.HOME, parseFreebies);
+export const store = {
+  home: INDIEGALA.HOME,
+  login: INDIEGALA.LOGIN_PAGE,
+  look: (api) => readPage(api, INDIEGALA.HOME, parseFreebies),
+};
 
 export const runIndiegala = (ctx) =>
-  visitStore(ctx, { home: INDIEGALA.HOME, look }, async (site, summary) => {
+  visitStore(ctx, store, async (site, summary) => {
     const { games, loggedIn } = site.info;
     await write('indiegala:giveaways', { fetchedAt: Date.now(), items: games });
     if (!loggedIn) return endStep(ctx, 'login');

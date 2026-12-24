@@ -25,4 +25,6 @@ export async function run(store, settings, reason) {
 }
 
 export const results = (store) => Object.fromEntries(Object.entries(local.data[`${store}:items`] || {}).map(([key, r]) => [key, r.s]));
-export const logged = (pattern) => local.data.log.filter((entry) => pattern.test(entry.msg)).length;
+// What a store needs the user for.
+export const waitsFor = (store) => ((local.data.attention || {})[store] || {}).kind;
+export const logged = (pattern) => (local.data.log || []).filter((entry) => pattern.test(entry.msg)).length;

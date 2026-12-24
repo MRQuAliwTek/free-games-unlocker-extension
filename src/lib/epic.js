@@ -4,8 +4,8 @@
 import { EPIC, PLATFORM_NAMES, ST } from './constants.js';
 import { addLog, countClaimed, read, write, recordItems, setAccountName, shouldAttempt, clearAttention } from './storage.js';
 import { execInTab, navigate, TabClosedError, tabWhere } from './browser.js';
-import { endStep } from './attention.js';
-import { visitStore } from './site.js';
+import { checkoutWorks, endStep, requireAccount } from './attention.js';
+import { networkIsBack, visitStore } from './site.js';
 import { epicPageInfo, epicProductCta, epicCheckoutFrames } from './page-functions.js';
 import { startCheckoutJob, checkoutJobOfTab } from './checkout.js';
 import {
@@ -51,7 +51,7 @@ export function epicCountry(settingsEpic) {
   return countryFromLanguage(lang);
 }
 
-export async function fetchWeeklyFeed(country) {
+async function fetchWeeklyFeed(country) {
   const url = `${EPIC.PROMO_FEED}?locale=en-US&country=${country}&allowCountries=${country}`;
   let lastError = null;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -75,6 +75,7 @@ async function saveWeeklyCache(weekly, keyBySlug = new Map()) {
       endDate: w.endDate,
       url: productUrl(w.slug, w.pageType),
       key: w.vault ? keyBySlug.get(w.slug) || null : w.key,
+      offer: [w.ns, w.offerId],
       image: w.image,
     })),
     upcoming: weekly.upcoming.map((u) => ({
@@ -377,29 +378,33 @@ async function claimOne(ctx, tabId, gql, c) {
 /* ------------------------------------------------------------------------ */
 
 // An offer to ask about: a current giveaway, or else a game of the catalog.
-async function anyOffer(weekly) {
-  const current = (weekly && weekly.current) || [];
-  const giveaway = current.find((w) => !w.vault) || current[0];
-  if (giveaway) return [giveaway.ns, giveaway.offerId];
+async function anyOffer() {
+  const { current = [] } = await read('epic:weekly', {});
+  const { offer } = current.find((w) => w.key) || current[0] || {};
+  if (offer) return offer;
   const { lists = {} } = await read('epic:catalog', {});
   const [row] = Object.values(lists).flat();
   return row ? [row[0], row[1]] : null;
 }
 
-// Who is signed in. Without a tab Epic tells by its answer to whether an offer
-// is in the library, which it gives to nobody else.
-async function look(api, tabId, weekly) {
+// Who is signed in: Epic tells by its answer to whether an offer is in the
+// library, which it gives to nobody else. In a tab the page says it as well, but
+// a "signed out" there can also mean that it has not found out yet.
+async function look(api, tabId) {
+  const page = tabId === null ? null : await execInTab(tabId, epicPageInfo, [15000]);
   if (tabId !== null) {
-    const info = await execInTab(tabId, epicPageInfo, [15000]);
-    if (!info) throw new Error(t('common.scriptFailed')); // the page was loaded again in the meantime
-    return info.loaded || info.challenge ? info : { ...info, error: `“${info.title || t('common.untitled')}”` };
+    if (!page) throw new Error(t('common.scriptFailed')); // it was loaded again in the meantime
+    if (!page.loaded && !page.challenge) return { ...page, error: `“${page.title || t('common.untitled')}”` };
+    if (page.challenge || page.loggedIn) return page;
   }
-  const offer = await anyOffer(weekly);
-  if (!offer) return { loaded: false };
-  const { json, status, challenge, error } = await api('/graphql', { method: 'POST', json: { query: buildEntitlementQuery([offer]), variables: {} } });
+  const offer = await anyOffer();
+  if (!offer) return page || { loaded: false };
+  const { ok, json, status, challenge, error } = await api('/graphql', { method: 'POST', json: { query: buildEntitlementQuery([offer]), variables: {} } });
   const { owned, authError } = parseEntitlements(json);
-  return { loaded: owned.size > 0 || authError, loggedIn: owned.size > 0, status, challenge, error };
+  return { ...page, loaded: owned.size > 0 || authError || (!!page && ok), loggedIn: owned.size > 0, status, challenge, error };
 }
+
+export const store = { home: EPIC.FREE_GAMES_PAGE, login: EPIC.LOGIN_PAGE, renew: EPIC.LOGIN_PAGE, look };
 
 export async function runEpic(ctx) {
   const s = ctx.settings.epic;
@@ -409,14 +414,17 @@ export async function runEpic(ctx) {
   // 1) Giveaway feed (public endpoint; also used to schedule the next run).
   let weekly = null;
   try {
-    weekly = await fetchWeeklyFeed(country);
+    weekly = await fetchWeeklyFeed(country).catch(async (e) => {
+      if (await networkIsBack(ctx, EPIC.STORE)) return fetchWeeklyFeed(country);
+      throw e;
+    });
     await saveWeeklyCache(weekly);
     ctx.hintNextChange(weekly.nextChange);
   } catch (e) {
     await addLog('warn', 'epic', t('epic.feedFailed', { error: errorMessage(e) }));
   }
 
-  return visitStore(ctx, { home: EPIC.FREE_GAMES_PAGE, look: (api, tabId) => look(api, tabId, weekly) }, async (site, summary) => {
+  return visitStore(ctx, store, async (site, summary) => {
     // The name is only on the page, so it stays as it is while no tab is needed.
     const saveName = () => (site.info.displayName ? setAccountName('epic', site.info.displayName) : undefined);
     if (!site.info.loggedIn) {
@@ -499,8 +507,9 @@ export async function runEpic(ctx) {
     for (const [i, c] of queue.entries()) {
       ctx.setPhase(c.title || c.offerId);
       let res = await claimOne(ctx, site.tabId, gql, c);
+      if (res.status === 'login_required' && (await site.renew())) res = await claimOne(ctx, site.tabId, gql, c);
       if (resultToStatus(res) === ST.FAILED && (await needsBaseGame(gql, c, country))) res = { status: 'requires_base' };
-      if (res.status !== 'needs_user_timeout') await clearAttention('epic', ['captcha', 'pin', 'agreement']);
+      if (!['needs_user_timeout', 'login_required'].includes(res.status)) await checkoutWorks('epic');
       const status = resultToStatus(res);
       const message = describeCheckout(res);
       if (status) await recordItems('epic:items', [{ id: c.key, title: c.title, status, message: status === ST.CLAIMED || status === ST.OWNED ? '' : message }]);
@@ -516,7 +525,9 @@ export async function runEpic(ctx) {
         consecutiveErrors = 0;
         await addLog('info', 'epic', t('log.owned', { title: c.title }), { url });
       } else if (res.status === 'login_required') {
-        stopped = await endStep(ctx, 'login');
+        stopped = 'login';
+        if (await site.hasEnded()) await endStep(ctx, 'login');
+        else await requireAccount(ctx);
         break;
       } else if (res.status === 'tab_closed') {
         if (!ctx.cancelled) await addLog('warn', 'epic', t('log.tabClosed', { name: PLATFORM_NAMES.epic }));
@@ -538,8 +549,7 @@ export async function runEpic(ctx) {
         consecutiveErrors += 1;
         await addLog('warn', 'epic', t('log.failed', { title: c.title, reason: message }), { url });
         if (consecutiveErrors >= 3) {
-          await addLog('error', 'epic', t('log.tooManyErrors', { name: PLATFORM_NAMES.epic }));
-          stopped = 'errors';
+          stopped = await endStep(ctx, 'errors');
           break;
         }
       }
