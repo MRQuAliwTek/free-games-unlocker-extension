@@ -1,11 +1,12 @@
-// Runs the platform steps (each in its own worker tab, in parallel), keeps the
-// run state the popup shows, schedules alarms and answers the extension pages.
+// Runs the platform steps in parallel, keeps the run state the popup shows,
+// schedules alarms and answers the extension pages.
 
 import { ALARMS, EPIC, FAB, STEAM, GOG, INDIEGALA, PRIME, ITCH, HUMBLE, PLATFORMS, PLATFORM_NAMES, ST } from './constants.js';
-import { hasConsent, consentedStores, giveConsent, getAccountName, getSettings, saveSettings, read, write, update, addLog, setAttention, clearAttention, bumpStats } from './storage.js';
+import { hasConsent, consentedStores, giveConsent, getAccountName, getSettings, saveSettings, read, write, update, addLog, setAttention, clearAttention } from './storage.js';
 import { openWorkerTab, closeWorkerTab, closeOrphanWorkerTabs, keepAlive, setBadge, notify, focusTab } from './browser.js';
 import { runEpic } from './epic.js';
 import { runFab } from './fab.js';
+import { bundleUrl, listingUrl } from './fab-parse.js';
 import { runSteam } from './steam.js';
 import { runGog } from './gog.js';
 import { runIndiegala } from './indiegala.js';
@@ -13,8 +14,9 @@ import { runPrime, openCodes, forgetCode } from './prime.js';
 import { runItch } from './itch.js';
 import { runHumble } from './humble.js';
 import { signedOutStores } from './attention.js';
+import { forgetSession } from './site.js';
 import { setCheckoutAttentionHandler, checkoutJobFor, cancelCheckoutJobs } from './checkout.js';
-import { errorMessage } from './util.js';
+import { errorMessage, sleep } from './util.js';
 import { t, applyLanguageSetting } from './i18n.js';
 
 const RUNNERS = { epic: runEpic, fab: runFab, steam: runSteam, gog: runGog, indiegala: runIndiegala, prime: runPrime, itch: runItch, humble: runHumble };
@@ -29,15 +31,29 @@ function makeContext(platform, settings, reason) {
   const tabs = new Set();
   let phaseTimer = null;
   let pendingPhase = null;
+  let stop;
+  const stopped = new Promise((_, reject) => {
+    stop = () => reject(new Error(t('status.stopped')));
+  });
+  stopped.catch(() => {}); // most runs are not stopped
   const ctx = {
     platform,
     settings,
     manual: reason === 'manual',
     cancelled: false,
+    stopped, // fails when the user stops the run, for what has no tab that is closed
     nextChanges: [],
+    stop() {
+      ctx.cancelled = true;
+      stop();
+      return ctx.closeAll();
+    },
+    sleep: (ms) => Promise.race([sleep(ms), stopped]),
     async openTab(url) {
-      const id = await openWorkerTab(url, { active: settings.showWorkerTabs });
+      if (ctx.cancelled) throw new Error(t('status.stopped'));
+      const id = await openWorkerTab(url, { active: settings.showWorkerTabs, grouped: settings.tabs !== 'single' });
       tabs.add(id);
+      if (ctx.cancelled) throw new Error(t('status.stopped')); // while the page was loading
       return id;
     },
     async closeTab(id) {
@@ -83,7 +99,7 @@ async function storesInUse(settings, only) {
 }
 
 // Starts every enabled platform (or only opts.only) that is not already
-// running; each one runs in its own tab at the same time as the others.
+// running; they all run at the same time.
 export async function runAll(reason, opts = {}) {
   if (!(await hasConsent())) return { skipped: 'consent' };
   const settings = await getSettings();
@@ -126,14 +142,14 @@ export async function runAll(reason, opts = {}) {
 // ends, independently of the other platforms.
 async function runPlatform(ctx) {
   const p = ctx.platform;
-  let result = { claimed: [] };
+  let result;
   try {
-    result = (await RUNNERS[p](ctx)) || result;
+    result = await RUNNERS[p](ctx);
   } catch (e) {
-    // "Stop" closes the platform's tab, which ends whatever it was doing.
+    // "Stop" ends whatever it was doing with an error.
     if (ctx.cancelled) await addLog('info', p, t('log.stopped', { name: PLATFORM_NAMES[p] }));
     else await addLog('error', p, t('log.unexpected', { error: errorMessage(e) }));
-    result = { claimed: [], error: errorMessage(e) };
+    result = { claimed: [], ...ctx.summary, error: errorMessage(e) }; // what was added until then counts
   } finally {
     try {
       await ctx.closeAll();
@@ -147,7 +163,6 @@ async function runPlatform(ctx) {
       return { ...r, active, running: Object.keys(active).length > 0 };
     });
   }
-  await bumpStats(p, (result.claimed || []).length);
   await refreshBadge();
   return result;
 }
@@ -175,15 +190,14 @@ async function finishRun(ctxs, results, reason, settings) {
   if (changes.length) await schedulePromo(Math.min(...changes));
 }
 
-// Stops one platform, or all of them, right away: closing a platform's tab
-// ends whatever it is waiting for (page loads, checkouts, requests).
+// Stops one platform, or all of them, right away: that ends whatever it is
+// waiting for (page loads, checkouts, requests).
 export function stopRun(platform) {
   let stopped = false;
   for (const [p, ctx] of live) {
     if (platform && p !== platform) continue;
-    ctx.cancelled = true;
     cancelCheckoutJobs(p); // releases a checkout job that is waiting
-    ctx.closeAll().catch(() => {});
+    ctx.stop().catch(() => {});
     stopped = true;
   }
   return stopped;
@@ -281,6 +295,7 @@ export async function openAttention(platform) {
   }
   // A game that the user claims themselves: the page is all they need.
   if (a && a.kind === 'claim') await clearAttention(platform);
+  if (a && a.kind === 'login') await forgetSession(platform);
   const pages = PAGES[platform];
   if (pages) await chrome.tabs.create({ url: (a && (a.url || pages[a.kind])) || pages.home, active: true });
 }
@@ -318,8 +333,9 @@ export async function getStatus() {
   for (const rec of Object.values(items)) counts[rec.s] = (counts[rec.s] || 0) + 1;
   const weekly = data['epic:weekly'] || null;
   if (weekly) weekly.current = withItemStatus(weekly.current, items);
-  const fabFailed = Object.entries((data['fab:state'] && data['fab:state'].failed) || {})
-    .map(([uid, f]) => ({ uid, title: f.t || uid, message: f.m || '', retryAt: f.retryAt || null, url: `${FAB.ORIGIN}/listings/${uid}` }))
+  const { failed = {}, bundles = {}, scan: fabScan = null } = data['fab:state'] || {};
+  const fabFailed = Object.entries(failed)
+    .map(([uid, f]) => ({ uid, title: f.t || uid, message: f.m || '', retryAt: f.retryAt || null, url: bundles[uid] ? bundleUrl(uid) : listingUrl(uid) }))
     .sort((a, b) => (a.retryAt || 0) - (b.retryAt || 0));
   const giveaways = (p) => data[`${p}:giveaways`] && { ...data[`${p}:giveaways`], items: withItemStatus(data[`${p}:giveaways`].items, data[`${p}:items`] || {}) };
   const steamState = data['steam:state'] || {};
@@ -344,7 +360,7 @@ export async function getStatus() {
     epicCatalogSize: catalogSize,
     epicAccount: await getAccountName('epic'),
     fabLimited: data['fab:limited'] || null,
-    fabScan: (data['fab:state'] && data['fab:state'].scan) || null,
+    fabScan,
     fabFailed,
     steamGiveaways: giveaways('steam') || null,
     steamScan: steamState.scan || null,
@@ -436,6 +452,7 @@ export async function handleUiMessage(msg) {
     case 'ui:reset':
       if (!RESET[msg.platform]) return { error: 'unknown store' };
       await RESET[msg.platform]();
+      await forget(`${msg.platform}:access`);
       await addLog('info', msg.platform, t('log.reset', { name: PLATFORM_NAMES[msg.platform] }));
       return { ok: true };
     case 'ui:clearLog':

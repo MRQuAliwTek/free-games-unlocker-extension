@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { claimPage, parseOffers, parseClaim, claimInput, redeemUrl, isPrimeHost } from '../src/lib/prime-parse.js';
+import { parseHome, claimPage, parseOffers, parseClaim, claimInput, redeemUrl, isPrimeHost } from '../src/lib/prime-parse.js';
 
 const NOW = Date.parse('2026-12-24T09:00:00Z');
 
@@ -36,6 +36,13 @@ test('games, where they go and what can be done with them', () => {
   ]);
   assert.equal(games[0].url, 'https://luna.amazon.de/claims/unrailed-epic/dp/amzn1.pg.item.unrailed-epic');
   assert.equal(games[0].offerId, 'amzn1.pg.offer.unrailed-epic');
+});
+
+test('the claims page and the address that Amazon has sent the country to', () => {
+  const page = "<html><head>\n    <input type='hidden' name='csrf-key' value='a-token' />\n</head></html>";
+  assert.deepEqual(parseHome(page, 'https://luna.amazon.de/claims/home?ref_=x'), { loaded: true, token: 'a-token', host: 'luna.amazon.de', origin: 'https://luna.amazon.de' });
+  assert.equal(parseHome(page, 'https://www.amazon.com/ap/signin').loaded, false);
+  assert.equal(parseHome('<html></html>', 'https://luna.amazon.com/claims/home').loaded, false);
 });
 
 test('without a sign-in or without Prime', () => {

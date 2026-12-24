@@ -9,7 +9,7 @@ import {
   parseUserData,
   classifyLicenseResult,
   recentActivations,
-  decodeEntities,
+  parseStorePage,
   appUrl,
   subUrl,
 } from '../src/lib/steam-parse.js';
@@ -124,6 +124,10 @@ test('recentActivations keeps the rolling window', () => {
   assert.deepEqual(recentActivations(undefined, now, win), []);
 });
 
-test('decodeEntities', () => {
-  assert.equal(decodeEntities('A &amp; B &quot;C&quot; &#8482; &#x2122; &unknown;'), 'A & B "C" ™ ™ &unknown;');
+test('who is signed in, from any page of the store', () => {
+  const page = (id, more = '') => `<html><script>\n\t\tvar g_AccountID = ${id};\n\t\tvar g_sessionID = "abc123";</script>${more}</html>`;
+  const menu = '<span class="pulldown global_action_link persona_name_text_content" id="account_pulldown" onclick="ShowMenu( this, \'account_dropdown\' );">\n\t\tRock &amp; Roll\t</span>';
+  assert.deepEqual(parseStorePage(page(42, menu)), { loaded: true, loggedIn: true, accountName: 'Rock & Roll', sessionId: 'abc123' });
+  assert.deepEqual(parseStorePage(page(0)), { loaded: true, loggedIn: false, accountName: null, sessionId: 'abc123' });
+  assert.equal(parseStorePage('<html>Access Denied</html>').loaded, false);
 });

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   buildSearchUrl,
+  parseCount,
   buildStatesUrl,
   parseStates,
   licenseMode,
@@ -60,7 +61,19 @@ const search = {
 test('search URL and states URL', () => {
   assert.equal(buildSearchUrl(), '/i/listings/search?is_free=1&sort_by=-createdAt');
   assert.equal(buildSearchUrl({ channel: 'unreal-engine', cursor: 'a=b' }), '/i/listings/search?is_free=1&sort_by=-createdAt&channels=unreal-engine&cursor=a%3Db');
+  assert.equal(buildSearchUrl({ types: ['audio', 'decal'], cursor: 'c' }), '/i/listings/search?is_free=1&sort_by=-createdAt&listing_types=audio&listing_types=decal&cursor=c');
   assert.equal(buildStatesUrl(['a', 'b']), '/i/users/me/listings-states?listing_ids=a&listing_ids=b');
+});
+
+test('how many free listings there are', () => {
+  assert.equal(buildSearchUrl({ cursor: 'c', count: true }), '/i/listings/search?is_free=1&sort_by=-createdAt&cursor=c&aggregate_on=category_per_listing_type&count=0');
+  assert.equal(parseCount({ results: [], aggregations: { totalListings: { value: 49022 } } }), 49022);
+  for (const other of [null, {}, { aggregations: {} }]) assert.equal(parseCount(other), null);
+});
+
+test('a free bundle is ordered, as its page does it', () => {
+  const [bundle] = parseSearch({ results: [{ ...search.results[0], listingType: 'bundle' }] }, true).items;
+  assert.deepEqual(bundle, { uid: 'both-free', title: 'Both licenses free', offerId: 'start-1', mode: 'checkout', needsDetail: false, bundle: true });
 });
 
 test('parseSearch: offer ids and when the listing detail is needed', () => {

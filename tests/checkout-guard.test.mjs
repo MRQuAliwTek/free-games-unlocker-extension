@@ -41,6 +41,7 @@ async function checkout(page) {
       querySelectorAll: (selector) => (selector.startsWith('button') ? buttons() : selector.startsWith('span') ? totalLabels() : []),
     },
     location: { origin: 'https://store.epicgames.com', hostname: 'store.epicgames.com' },
+    navigator: {},
     getComputedStyle: () => ({ visibility: 'visible', display: 'block', opacity: '1' }),
     fetch: async () => ({ ok: false }),
     chrome: {
@@ -101,4 +102,9 @@ test('"Add to library" needs a page that says the item is free', async () => {
   assert.equal(free.clicks.length, 1);
   const unclear = await checkout(() => ({ button: 'Add to library', text: 'TRY 12.99' }));
   assert.deepEqual(unclear, { status: 'not_free', code: 'notFree', clicks: [] });
+
+  // The button can be there before the price is.
+  const late = await checkout(from(6000, { button: 'Add to library', text: 'TRY 0.00 This is free.' }, { button: 'Add to library', text: 'Checkout' }));
+  assert.deepEqual([late.status, late.clicks.length], ['claimed', 1]);
+  assert.ok(late.clicks[0] >= 6000, `pressed after ${late.clicks[0]} ms, before the page said that it is free`);
 });

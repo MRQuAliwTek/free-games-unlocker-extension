@@ -4,14 +4,27 @@ import { parseDate, pictureUrl } from './util.js';
 import { PICTURE_DOMAINS } from './constants.js';
 
 export const listingUrl = (uid) => `https://www.fab.com/listings/${uid}`;
+export const bundleUrl = (uid) => `https://www.fab.com/bundles/${uid}`;
 
-export function buildSearchUrl({ channel = '', cursor = null } = {}) {
+// Every free listing, newest first. types: only listings of these types.
+// count: asks how many there are from the cursor on, and for none of them.
+export function buildSearchUrl({ channel = '', cursor = null, types = [], count = false } = {}) {
   const p = new URLSearchParams();
   p.set('is_free', '1');
   p.set('sort_by', '-createdAt');
   if (channel) p.set('channels', channel);
+  for (const type of types) p.append('listing_types', type);
   if (cursor) p.set('cursor', cursor);
+  if (count) {
+    p.set('aggregate_on', 'category_per_listing_type');
+    p.set('count', '0');
+  }
   return `/i/listings/search?${p}`;
+}
+
+export function parseCount(json) {
+  const total = json && json.aggregations && json.aggregations.totalListings;
+  return total && Number.isFinite(total.value) ? total.value : null;
 }
 
 export function buildStatesUrl(uids) {
@@ -87,6 +100,7 @@ export function chooseOffer(licenses, preferProfessional = true, now = Date.now(
 // Search results -> claim candidates. Search results only carry the offer id
 // of the cheapest license (startingPrice); when a free Professional license
 // also exists and is preferred, the listing detail is needed for its offer id.
+// A bundle cannot be added to the library; its page only sells it, for 0.
 export function parseSearch(json, preferProfessional = true) {
   const results = (json && Array.isArray(json.results) && json.results) || [];
   const items = [];
@@ -97,13 +111,9 @@ export function parseSearch(json, preferProfessional = true) {
     const licenses = Array.isArray(r.licenses) ? r.licenses : [];
     const proFree = licenses.some((l) => /professional|profesyonel/i.test(`${l.slug || ''} ${l.name || ''}`) && tierIsFreeNow(l.priceTier));
     const otherLicenses = licenses.length > 1;
-    items.push({
-      uid: r.uid,
-      title: r.title || r.uid,
-      offerId: startOffer,
-      mode: startOffer ? 'library' : null,
-      needsDetail: !startOffer || (preferProfessional && proFree && otherLicenses),
-    });
+    const item = { uid: r.uid, title: r.title || r.uid, offerId: startOffer };
+    if (startOffer && r.listingType === 'bundle') items.push({ ...item, mode: 'checkout', needsDetail: false, bundle: true });
+    else items.push({ ...item, mode: startOffer ? 'library' : null, needsDetail: !startOffer || (preferProfessional && proFree && otherLicenses) });
   }
   const next = (json && json.cursors && json.cursors.next) || null;
   return { items, next };
@@ -203,6 +213,7 @@ export function classifyAddResult(r) {
   if (!r) return { kind: 'retry', code: 'noResponse', message: '' };
   if (r.error === 'csrf_missing') return { kind: 'auth', code: 'csrfMissing', message: '' };
   if (r.ok) return { kind: 'ok' };
+  if (r.challenge) return { kind: 'challenge', message: '' };
   const message = String(messageOf(r)).slice(0, 200);
   if (r.status === 429) return { kind: 'rate', waitMs: retryAfterMs(r.retryAfter), message };
   if (/already|zaten/i.test(message)) return { kind: 'owned', message };

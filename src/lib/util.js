@@ -2,6 +2,15 @@
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// The result of a promise, or an error when it takes longer than that.
+export function inTime(promise, ms, message) {
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
 export function jitter(min, max) {
   const lo = Math.max(0, Number(min) || 0);
   const hi = Math.max(lo, Number(max) || lo);

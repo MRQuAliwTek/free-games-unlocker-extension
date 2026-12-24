@@ -1,66 +1,43 @@
 // IndieGala: the games on its freebies page. Each one is added with the request
-// that the "Add to library" button of its page makes, inside a tab of
-// freebies.indiegala.com. IndieGala has no other permanently free games, so
-// both modes do the same here.
+// that the "Add to library" button of its page makes. IndieGala has no other
+// permanently free games, so both modes do the same here.
 
 import { INDIEGALA } from './constants.js';
-import { write, clearAttention } from './storage.js';
-import { execInTab, storePageInfo } from './browser.js';
-import { requireLogin, requireCheck } from './attention.js';
-import { openLedger, newSummary } from './ledger.js';
-import { pageFetch, indiegalaPageInfo } from './page-functions.js';
+import { write } from './storage.js';
+import { endStep } from './attention.js';
+import { openLedger } from './ledger.js';
+import { visitStore, readPage } from './site.js';
 import { parseFreebies, addUrl, classifyAdd, PRODUCT_ID } from './indiegala-parse.js';
-import { sleep, jitter } from './util.js';
+import { jitter } from './util.js';
 import { t } from './i18n.js';
 
-const FORM_TOKEN = { selector: 'input[name="csrfmiddlewaretoken"]' };
-const POST = {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-  tokenHeaders: { 'X-CSRFToken': FORM_TOKEN, 'X-CSRF-Token': FORM_TOKEN },
-};
+const look = (api) => readPage(api, INDIEGALA.HOME, parseFreebies);
 
-export async function runIndiegala(ctx) {
-  const summary = newSummary();
-  const stopFor = async (what, ask) => {
-    await ask(ctx);
-    summary.stopped = what;
-    return summary;
-  };
-
-  ctx.setPhase(t('phase.openingStore'));
-  const tabId = await ctx.openTab(INDIEGALA.HOME);
-  try {
-    const api = (url, opts) => execInTab(tabId, pageFetch, [url, opts || {}]);
-    const info = await storePageInfo(ctx, tabId, indiegalaPageInfo);
-    if (!info) {
-      summary.stopped = 'unreachable';
-      return summary;
-    }
-    if (info.challenge) return await stopFor('challenge', requireCheck);
-    const games = parseFreebies(info.cards);
+export const runIndiegala = (ctx) =>
+  visitStore(ctx, { home: INDIEGALA.HOME, look }, async (site, summary) => {
+    const { games, loggedIn } = site.info;
     await write('indiegala:giveaways', { fetchedAt: Date.now(), items: games });
-    if (!info.loggedIn) return await stopFor('login', requireLogin);
-    await clearAttention('indiegala');
+    if (!loggedIn) return endStep(ctx, 'login');
 
     const ledger = await openLedger('indiegala', summary);
     for (const game of games) {
-      if (ctx.cancelled) break;
       if (ledger.has(game.key) || !ledger.due(game.key, { giveaway: true })) continue;
       ctx.setPhase(game.title);
-      const page = await api(game.url, { grab: { id: PRODUCT_ID } });
-      const id = (page && page.found && page.found.id) || game.id;
-      const answer = id ? classifyAdd(await api(addUrl(id, game.key), POST)) : { kind: 'failed', message: t('indiegala.noId') };
+      const answer = await site.claim((api) => add(api, game, site.info.token));
+      const why = await endStep(ctx, answer.kind);
+      if (why) return why;
       if (answer.kind === 'ok') await ledger.added(game);
       else if (answer.kind === 'owned') await ledger.owned(game);
-      else if (answer.kind === 'challenge') return await stopFor('challenge', requireCheck);
-      else if (answer.kind === 'auth') return await stopFor('auth', requireLogin);
       else await ledger.failed(game, answer.message);
-      await sleep(jitter(2000, 4000));
+      await ctx.sleep(jitter(2000, 4000));
     }
-    if (ctx.cancelled) summary.stopped = 'cancelled';
-    return summary;
-  } finally {
-    await ctx.closeTab(tabId);
-  }
+    return null;
+  });
+
+async function add(api, game, token) {
+  const { found } = await api(game.url, { grab: { id: PRODUCT_ID } });
+  const id = (found && found.id) || game.id;
+  if (!id) return { kind: 'failed', message: t('indiegala.noId') };
+  const headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRFToken': token, 'X-CSRF-Token': token };
+  return classifyAdd(await api(addUrl(id, game.key), { method: 'POST', headers }));
 }

@@ -76,6 +76,27 @@ test('settings of 1.1 migrate to the claim mode', () => {
   assert.equal(s.epic.freeAddons, true);
 });
 
+test('settings of 1.7 get the higher limits for Fab, unless the user had chosen others', () => {
+  const limits = (stored) => {
+    const { fab } = sanitizeSettings(migrateSettings(stored));
+    return [fab.maxClaimsPerRun, fab.maxPagesPerRun];
+  };
+  const { maxClaimsPerRun, maxPagesPerRun } = DEFAULT_SETTINGS.fab;
+  const old = { claimMode: 'all', fab: { maxClaimsPerRun: 150, maxPagesPerRun: 60, delayMs: 2000 } };
+  assert.ok(maxClaimsPerRun > 150 && maxPagesPerRun > 60);
+  assert.deepEqual(limits(old), [maxClaimsPerRun, maxPagesPerRun]);
+  assert.equal(sanitizeSettings(migrateSettings(old)).fab.delayMs, 2000, 'the rest stays as it was');
+  assert.deepEqual(limits({ ...old, fab: { maxClaimsPerRun: 40, maxPagesPerRun: 60 } }), [40, maxPagesPerRun]);
+  assert.deepEqual(limits({ ...old, tabs: 'group' }), [150, 60], 'chosen since');
+  assert.deepEqual(old.fab, { maxClaimsPerRun: 150, maxPagesPerRun: 60, delayMs: 2000 }, 'what is stored is not touched');
+});
+
+test('the tabs: in one group unless something else is chosen', () => {
+  assert.equal(sanitizeSettings({}).tabs, 'group');
+  for (const tabs of ['group', 'single', 'none']) assert.equal(sanitizeSettings({ tabs }).tabs, tabs);
+  assert.equal(sanitizeSettings({ tabs: 'many' }).tabs, 'group');
+});
+
 test('Steam settings stay under the license limit', () => {
   const s = sanitizeSettings({ steam: { maxClaimsPerRun: 500, maxPagesPerRun: 0, rescanDays: 'x', enabled: 1 } });
   assert.equal(s.steam.maxClaimsPerRun, 25);

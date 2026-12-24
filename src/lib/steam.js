@@ -1,18 +1,18 @@
 // Steam: free-to-keep giveaways (time-limited 100% discounts) and, in "all"
 // mode, every free game. Licenses are added with the request the store's own
 // "Add to Account" button makes (AddFreeLicense in the store's JS:
-// POST /freelicense/addfreelicense/<subid> with ajax=true&sessionid=...),
-// inside a store.steampowered.com tab. Steam lets an account add only about
-// 30 free licenses per 1.5 hours, so the ~24,000 free games of the "all" mode
-// are worked through slowly, run after run.
+// POST /freelicense/addfreelicense/<subid> with ajax=true&sessionid=...).
+// Steam lets an account add only about 30 free licenses per 1.5 hours, so the
+// ~24,000 free games of the "all" mode are worked through slowly, run after
+// run.
 
 import { STEAM, ST } from './constants.js';
-import { addLog, read, write, recordItems, setAccountName, shouldAttempt, clearAttention } from './storage.js';
-import { execInTab } from './browser.js';
-import { requireLogin } from './attention.js';
-import { pageFetch, steamPageInfo } from './page-functions.js';
+import { addLog, countClaimed, read, write, recordItems, setAccountName, shouldAttempt, clearAttention } from './storage.js';
+import { endStep } from './attention.js';
+import { visitStore, readPage } from './site.js';
 import {
   buildSearchUrl,
+  parseStorePage,
   parseSearchResults,
   isFreeToKeepRow,
   pickFreeSub,
@@ -22,9 +22,8 @@ import {
   appUrl,
   subUrl,
 } from './steam-parse.js';
-import { sleep, jitter } from './util.js';
+import { jitter } from './util.js';
 import { t, localeTag } from './i18n.js';
-import { PLATFORM_NAMES } from './constants.js';
 
 // Giveaways end; a failed one is retried on every run until it failed this often.
 const GIVEAWAY_QUICK_RETRIES = 4;
@@ -41,52 +40,34 @@ function licenseText(k) {
 const rowKey = (row) => (row.kind === 'sub' ? `sub:${row.subid}` : `app:${row.appid}`);
 const rowUrl = (row) => (row.kind === 'sub' ? subUrl(row.subid) : appUrl(row.appid));
 
-export async function runSteam(ctx) {
-  const s = ctx.settings.steam;
-  const allFree = ctx.settings.claimMode === 'all';
-  const summary = { claimed: [], owned: 0, failed: 0, stopped: null };
+const look = (api) => readPage(api, STEAM.SMALL_PAGE, parseStorePage);
 
-  ctx.setPhase(t('phase.openingStore'));
-  const tabId = await ctx.openTab(STEAM.HOME);
-  try {
-    const api = (url, opts) => execInTab(tabId, pageFetch, [url, opts || {}]);
+export const runSteam = (ctx) =>
+  visitStore(ctx, { home: STEAM.HOME, look }, async (site, summary) => {
+    const s = ctx.settings.steam;
+    const allFree = ctx.settings.claimMode === 'all';
 
-    // 1) Session.
-    const info = await execInTab(tabId, steamPageInfo, [15000]).catch(() => null);
-    if (!info || !info.storeLoaded) {
-      const what = info ? `“${info.title || t('common.untitled')}”` : t('common.scriptFailed');
-      await addLog('warn', 'steam', t('log.pageNotLoaded', { name: PLATFORM_NAMES.steam, what }));
-      summary.stopped = 'unreachable';
-      return summary;
-    }
-
-    // 2) Current free-to-keep giveaways. The search is public, so the popup
+    // 1) Current free-to-keep giveaways. The search is public, so the popup
     //    shows them even while signed out; they are claimed further below.
     ctx.setPhase(t('phase.steamGiveaways'));
-    const sr = await api(buildSearchUrl({ kind: 'discounted', count: 50 })).catch(() => null);
+    const sr = await site.api(buildSearchUrl({ kind: 'discounted', count: 50 }));
     let giveawayRows = null;
-    if (sr && sr.ok && sr.json) {
+    if (sr.ok && sr.json) {
       giveawayRows = parseSearchResults(sr.json).rows.filter(isFreeToKeepRow);
       await write('steam:giveaways', { fetchedAt: Date.now(), items: giveawayRows.map((r) => ({ key: rowKey(r), title: r.title, url: rowUrl(r), image: r.image })) });
     } else {
-      await addLog('warn', 'steam', t('steam.giveawaysFailed', { status: sr ? sr.status : '?' }));
+      await addLog('warn', 'steam', t('steam.giveawaysFailed', { status: sr.status }));
     }
 
-    await setAccountName('steam', info.loggedIn ? info.accountName : null);
-    if (!info.loggedIn) {
-      await requireLogin(ctx);
-      summary.stopped = 'login';
-      return summary;
-    }
-    await clearAttention('steam', ['login']);
+    await setAccountName('steam', site.info.loggedIn ? site.info.accountName : null);
+    if (!site.info.loggedIn) return endStep(ctx, 'login');
 
-    // 3) What the account already owns.
-    const ud = await api(`/dynamicstore/userdata/?t=${Date.now()}`);
-    const owned = ud && ud.ok ? parseUserData(ud.json) : null;
+    // 2) What the account already owns.
+    const ud = await site.api(`/dynamicstore/userdata/?t=${Date.now()}`);
+    const owned = ud.ok ? parseUserData(ud.json) : null;
     if (!owned) {
-      await addLog('warn', 'steam', t('steam.userdataFailed', { status: ud ? ud.status : '?' }));
-      summary.stopped = 'userdata';
-      return summary;
+      await addLog('warn', 'steam', t('steam.userdataFailed', { status: ud.status }));
+      return 'userdata';
     }
 
     const stored = await read('steam:state', {});
@@ -124,22 +105,18 @@ export async function runSteam(ctx) {
         return null;
       }
       detailsLeft -= 1;
-      const r = await api(`/api/appdetails?appids=${appid}&filters=basic,packages,package_groups,price_overview`);
-      await sleep(jitter(700, 1400));
-      if (r && r.status === 429) {
+      const r = await site.api(`/api/appdetails?appids=${appid}&filters=basic,packages,package_groups,price_overview`);
+      await ctx.sleep(jitter(700, 1400));
+      if (r.status === 429) {
         stop = stop || 'details';
         await addLog('info', 'steam', t('steam.detailsLimit'));
         return null;
       }
-      return r && r.ok && r.json ? r.json[String(appid)] || null : null;
+      return r.ok && r.json ? r.json[String(appid)] || null : null;
     };
 
     // Adds one free license: 'claimed' | 'owned' | 'skipped' | 'failed' | 'stopped'.
     const activate = async (item) => {
-      if (ctx.cancelled) {
-        stop = 'cancelled';
-        return 'stopped';
-      }
       if (Date.now() < state.cooldownUntil) {
         stop = 'cooldown';
         return 'stopped';
@@ -155,10 +132,12 @@ export async function runSteam(ctx) {
       }
 
       ctx.setPhase(item.title);
-      const r = await api(`/freelicense/addfreelicense/${item.subid}`, { method: 'POST', urlencoded: { ajax: 'true', sessionid: info.sessionId } });
-      state.activations.push(Date.now()); // failed attempts count against the limit too
+      const k = await site.claim(async (api) => {
+        const r = await api(`/freelicense/addfreelicense/${item.subid}`, { method: 'POST', urlencoded: { ajax: 'true', sessionid: site.info.sessionId } });
+        state.activations.push(Date.now()); // failed attempts count against the limit too
+        return classifyLicenseResult(r);
+      });
       await persist();
-      const k = classifyLicenseResult(r);
       const reason = licenseText(k);
       let result;
       switch (k.kind) {
@@ -167,6 +146,7 @@ export async function runSteam(ctx) {
           owned.packages.add(item.subid);
           if (item.appid) owned.apps.add(item.appid);
           summary.claimed.push(item.title);
+          await countClaimed('steam');
           await note(item.key, item.title, ST.CLAIMED);
           await addLog('success', 'steam', t('log.added', { title: item.title }), { url: item.url });
           result = 'claimed';
@@ -195,8 +175,8 @@ export async function runSteam(ctx) {
           result = 'stopped';
           break;
         case 'auth':
-          stop = 'auth';
-          await requireLogin(ctx);
+        case 'challenge':
+          stop = await endStep(ctx, k.kind);
           result = 'stopped';
           break;
         default:
@@ -205,7 +185,7 @@ export async function runSteam(ctx) {
           await addLog('warn', 'steam', t('log.failed', { title: item.title, reason }), { url: item.url });
           result = 'failed';
       }
-      await sleep(jitter(2500, 5000));
+      await ctx.sleep(jitter(2500, 5000));
       return result;
     };
 
@@ -247,9 +227,9 @@ export async function runSteam(ctx) {
       return activate({ key, title, subid: pick.subid, appid: row.appid, url });
     };
 
-    // 4) Claim the giveaways (both modes).
+    // 3) Claim the giveaways (both modes).
     for (const row of giveawayRows || []) {
-      if (stop || ctx.cancelled) break;
+      if (stop) break;
       const key = rowKey(row);
       if (row.kind === 'sub' ? owned.packages.has(row.subid) : ownsApp(row.appid)) {
         const rec = items[key];
@@ -265,19 +245,20 @@ export async function runSteam(ctx) {
       else await claimApp(row, true);
     }
 
-    // 5) Every free game ("all" mode): a resumable pass over the whole list
+    // 4) Every free game ("all" mode): a resumable pass over the whole list
     //    (Steam's own order, popular first), then the newest page every run.
-    if (allFree && !stop && !ctx.cancelled) {
+    if (allFree && !stop) {
       const scan = state.scan;
       if (scan.fullScanDone && Date.now() - (scan.lastFullScanAt || 0) > s.rescanDays * 864e5) {
         Object.assign(scan, { fullScanDone: false, start: 0 });
       }
       const processRows = async (rows) => {
         for (const row of rows) {
-          if (stop || ctx.cancelled) return;
+          if (stop) return;
           if (row.kind !== 'app' || !row.appid || ownsApp(row.appid)) continue;
           if (!due(rowKey(row), false)) continue;
           await claimApp(row, false);
+          await site.rest();
         }
       };
 
@@ -285,23 +266,23 @@ export async function runSteam(ctx) {
       // done, so they do not use up this run's appdetails budget before it.
       if (scan.fullScanDone) {
         ctx.setPhase(t('phase.steamNew'));
-        const r = await api(buildSearchUrl({ kind: 'games', count: STEAM.SEARCH_PAGE_SIZE, newest: true }));
-        if (r && r.ok && r.json) await processRows(parseSearchResults(r.json).rows);
+        const r = await site.api(buildSearchUrl({ kind: 'games', count: STEAM.SEARCH_PAGE_SIZE, newest: true }));
+        if (r.ok && r.json) await processRows(parseSearchResults(r.json).rows);
       }
 
       let pages = 0;
-      while (!stop && !ctx.cancelled && !scan.fullScanDone && pages < s.maxPagesPerRun) {
+      while (!stop && !scan.fullScanDone && pages < s.maxPagesPerRun) {
         ctx.setPhase(t('phase.steamScan', { done: scan.start, total: scan.total || '?' }));
-        const r = await api(buildSearchUrl({ kind: 'games', start: scan.start, count: STEAM.SEARCH_PAGE_SIZE }));
-        if (!r || !r.ok || !r.json) {
-          await addLog('warn', 'steam', t('steam.searchFailed', { status: r ? r.status : '?' }));
+        const r = await site.api(buildSearchUrl({ kind: 'games', start: scan.start, count: STEAM.SEARCH_PAGE_SIZE }));
+        if (!r.ok || !r.json) {
+          await addLog('warn', 'steam', t('steam.searchFailed', { status: r.status }));
           break;
         }
         const page = parseSearchResults(r.json);
         pages += 1;
         if (page.total !== null) scan.total = page.total;
         await processRows(page.rows);
-        if (stop || ctx.cancelled) break; // this page is not finished: resume here
+        if (stop) break; // this page is not finished: resume here
         if (!page.rows.length || scan.start + page.rows.length >= (scan.total || 0)) {
           Object.assign(scan, { fullScanDone: true, lastFullScanAt: Date.now(), start: 0 });
           await addLog('info', 'steam', t('steam.scanDone'));
@@ -309,17 +290,13 @@ export async function runSteam(ctx) {
           scan.start += page.rows.length;
         }
         await persist();
-        await sleep(jitter(800, 1600));
+        await ctx.sleep(jitter(800, 1600));
       }
     }
 
     await persist();
-    if (ctx.cancelled) stop = 'cancelled';
     if (stop === 'limit') await addLog('info', 'steam', t('steam.limitReached', { count: STEAM.ACTIVATION_LIMIT }));
-    summary.stopped = stop && !QUOTA_STOPS.includes(stop) ? stop : null;
-    if (!stop || QUOTA_STOPS.includes(stop)) await clearAttention('steam');
-    return summary;
-  } finally {
-    await ctx.closeTab(tabId);
-  }
-}
+    if (stop && !QUOTA_STOPS.includes(stop)) return stop;
+    await clearAttention('steam');
+    return null;
+  });

@@ -1,7 +1,7 @@
 // chrome.storage.local helpers with per-key serialization, the user's consent,
 // settings, log and the per-item claim history.
 
-import { DEFAULT_SETTINGS, PLATFORMS, FIRST_PLATFORMS, LOG_LIMIT, RETRY_AFTER, ST, FAILED_BACKOFF_AFTER, FAILED_LONG_BACKOFF, CLAIM_MODES, LEGACY_SETTING_KEYS } from './constants.js';
+import { DEFAULT_SETTINGS, PLATFORMS, FIRST_PLATFORMS, LOG_LIMIT, RETRY_AFTER, ST, FAILED_BACKOFF_AFTER, FAILED_LONG_BACKOFF, CLAIM_MODES, TAB_MODES, LEGACY_SETTING_KEYS } from './constants.js';
 import { deepMerge, clampNumber, isPlainObject } from './util.js';
 import { LANGUAGE_CODES } from './i18n.js';
 
@@ -84,14 +84,21 @@ export async function saveSettings(patch) {
   return update('settings', {}, (stored) => sanitizeSettings(deepMerge(deepMerge(DEFAULT_SETTINGS, migrateSettings(stored)), patch)));
 }
 
+// Fab's limits per run until 1.7. Whoever still has them never chose them.
+const OLD_FAB_LIMITS = { maxClaimsPerRun: 150, maxPagesPerRun: 60 };
+
 // Settings saved by 1.1 and older had per-platform switches instead of the
-// claim mode: anything "permanently free" switched on meant "all".
+// claim mode: anything "permanently free" switched on meant "all". Those of 1.7
+// and older know nothing about tabs, and get the higher limits for Fab.
 export function migrateSettings(stored) {
   const s = isPlainObject(stored) ? { ...stored } : {};
   if (!CLAIM_MODES.includes(s.claimMode)) {
     const e = isPlainObject(s.epic) ? s.epic : {};
     const f = isPlainObject(s.fab) ? s.fab : {};
     s.claimMode = e.freeGames !== false || f.allFree !== false ? 'all' : 'discounted';
+  }
+  if (!s.tabs && isPlainObject(s.fab)) {
+    s.fab = Object.fromEntries(Object.entries(s.fab).filter(([k, v]) => OLD_FAB_LIMITS[k] !== v));
   }
   return s;
 }
@@ -101,6 +108,7 @@ export function sanitizeSettings(s) {
   const out = deepMerge(d, s);
   out.enabled = !!out.enabled;
   out.intervalHours = clampNumber(out.intervalHours, 1, 24, d.intervalHours);
+  out.tabs = TAB_MODES.includes(out.tabs) ? out.tabs : d.tabs;
   out.showWorkerTabs = !!out.showWorkerTabs;
   out.notifyOnClaim = !!out.notifyOnClaim;
   out.notifyOnAttention = !!out.notifyOnAttention;
@@ -205,12 +213,10 @@ export function recordItems(key, entries) {
   });
 }
 
-export function bumpStats(platform, claimedCount) {
+// Counts an added item. At once, because not every run gets to its end.
+export function countClaimed(platform) {
   return update('stats', {}, (st) => {
-    const p = st[platform] || { claimed: 0 };
-    p.claimed = (p.claimed || 0) + claimedCount;
-    p.lastRunAt = Date.now();
-    st[platform] = p;
+    st[platform] = { claimed: ((st[platform] && st[platform].claimed) || 0) + 1 };
     return st;
   });
 }

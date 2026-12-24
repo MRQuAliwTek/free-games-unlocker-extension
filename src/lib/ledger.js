@@ -2,7 +2,7 @@
 // the log and the run's summary, kept together.
 
 import { ST } from './constants.js';
-import { addLog, read, recordItems, shouldAttempt } from './storage.js';
+import { addLog, countClaimed, read, recordItems, shouldAttempt } from './storage.js';
 import { t } from './i18n.js';
 
 // Giveaways end; a failed one is tried on every run until it failed this often.
@@ -32,6 +32,7 @@ export async function openLedger(platform, summary) {
 
     async added(item, text = 'log.added', params = {}) {
       summary.claimed.push(item.title);
+      await countClaimed(platform);
       await note(item, ST.CLAIMED);
       await addLog('success', platform, t(text, { title: item.title, ...params }), { url: item.url });
     },

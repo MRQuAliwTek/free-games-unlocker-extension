@@ -83,12 +83,16 @@
     return null;
   }
 
-  // What the page shows, for the log: button labels and the start of the text.
-  function pageSummary() {
+  const lines = () => (document.body ? document.body.innerText : '').split('\n').map(norm).filter(Boolean);
+
+  // What the page shows, for the log: button labels and the start of the text,
+  // or, if there is any, the text that was not there before.
+  function pageSummary(before) {
     const labels = visibleButtons()
       .map((b) => norm(b.innerText || b.textContent || b.getAttribute('aria-label')))
       .filter((t) => t && t.length <= 40);
-    return { buttons: [...new Set(labels)].slice(0, 6), page: bodyText().slice(0, 140) };
+    const news = before ? lines().filter((line) => !before.has(line)).join(' ') : '';
+    return { buttons: [...new Set(labels)].slice(0, 6), page: (news || bodyText()).slice(0, 140) };
   }
 
   // The button that confirms the order: { btn, kind: 'order' | 'library' } or null.
@@ -227,6 +231,9 @@
   async function run() {
     const job = await send({ type: 'checkout:getJob' });
     if (!job || !job.key) return;
+    // The browser freezes the pages of a collapsed tab group, but not one that
+    // holds a lock.
+    if (navigator.locks) navigator.locks.request('stay-awake', { mode: 'shared' }, () => new Promise(() => {}));
     const afterClickMs = AFTER_CLICK_MS[job.platform] || AFTER_CLICK_MS.epic;
 
     const st = {
@@ -241,7 +248,8 @@
       agreedAt: 0,
       proceeds: 0,
       proceedAt: 0,
-      noTotal: false,
+      unclear: false,
+      before: null,
     };
     const started = Date.now();
     const heartbeat = setInterval(() => send({ type: 'checkout:heartbeat', key: job.key }), 10e3);
@@ -294,18 +302,16 @@
           const total = orderTotal();
           const isZero = !!total && total.value === 0;
           if (total && !isZero) return finish('not_free', '', '', { code: 'notFree', total: total.text });
-          // "Add to library" cannot charge anything, but it is still only
-          // pressed when the page says the item is free.
-          if (found.kind === 'library' && !isZero && !RX.freeText.test(text)) {
-            return finish('not_free', '', '', { code: 'notFree', total: text.slice(0, 80) });
-          }
           // "Place Order" can charge: it is not pressed before the page shows a
-          // total of 0. The summary may still be loading, so keep looking.
-          st.noTotal = found.kind === 'order' && !isZero;
-          if (!st.noTotal) {
+          // total of 0. "Add to library" cannot, but it is still only pressed
+          // when the page says the item is free. Both can be there before the
+          // price is, so keep looking.
+          st.unclear = !isZero && !(found.kind === 'library' && RX.freeText.test(text));
+          if (!st.unclear) {
             if (st.clicks === 0) {
               const e = errorText();
               st.errBaseline = e ? e.text : null; // notices already on the page are not errors
+              st.before = new Set(lines());
             }
             found.btn.click();
             st.clicks += 1;
@@ -340,10 +346,11 @@
       if (st.attention) {
         if (now - st.attentionAt > ATTENTION_MS) return finish('needs_user_timeout', st.attention, '', { code: 'needsUser', kind: st.attention });
       } else if (!st.clicks && now - started > NO_BUTTON_MS) {
-        if (found && st.noTotal) return finish('error', '', '', { code: 'noTotal', ...pageSummary() });
+        if (found && st.unclear && found.kind === 'library') return finish('not_free', '', '', { code: 'notFree', total: text.slice(0, 80) });
+        if (found && st.unclear) return finish('error', '', '', { code: 'noTotal', ...pageSummary() });
         return finish('no_button', '', '', { code: found ? 'buttonInactive' : 'noButton', error: err ? err.text : null, ...pageSummary() });
       } else if (st.clicks && now - st.clickedAt > afterClickMs) {
-        return finish('error', '', '', { code: 'noConfirmation', ...pageSummary() });
+        return finish('error', '', '', { code: 'noConfirmation', ...pageSummary(st.before) });
       }
       await sleep(POLL_MS);
     }

@@ -82,12 +82,25 @@ function readValue(input) {
   return input.value.trim();
 }
 
+// Without tabs the extension needs a token that two stores keep in a cookie. It
+// may read cookies only as long as that is chosen.
+async function useCookies(on) {
+  const cookies = { permissions: ['cookies'] };
+  if (on) return chrome.permissions.request(cookies).catch(() => false);
+  await chrome.permissions.remove(cookies).catch(() => {});
+  return true;
+}
+
 async function save(input) {
-  const res = await send('ui:saveSettings', { patch: patchFor(input.dataset.key, readValue(input)) });
+  const { key } = input.dataset;
+  const value = readValue(input);
+  const allowed = key !== 'tabs' || (await useCookies(value === 'none'));
+  const res = allowed && (await send('ui:saveSettings', { patch: patchFor(key, value) }));
   if (res && res.settings) {
     await fill(res.settings); // shows the sanitized values (clamped numbers etc.)
     toast(t('opt.saved'));
   } else {
+    await fill((await send('ui:getStatus')).settings);
     toast(t('opt.saveFailed'));
   }
 }

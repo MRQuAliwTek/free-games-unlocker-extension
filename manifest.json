@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_extensionName__",
   "short_name": "FG Unlocker",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "__MSG_extensionDescription__",
   "minimum_chrome_version": "116",
   "icons": {
@@ -35,8 +35,11 @@
     "storage",
     "alarms",
     "notifications",
-    "scripting"
+    "scripting",
+    "tabGroups",
+    "declarativeNetRequestWithHostAccess"
   ],
+  "optional_permissions": ["cookies"],
   "host_permissions": [
     "https://store.epicgames.com/*",
     "https://www.epicgames.com/*",
@@ -45,6 +48,8 @@
     "https://www.fab.com/*",
     "https://store.steampowered.com/*",
     "https://www.gog.com/*",
+    "https://api.gog.com/*",
+    "https://catalog.gog.com/*",
     "https://freebies.indiegala.com/*",
     "https://luna.amazon.com/*",
     "https://luna.amazon.ca/*",

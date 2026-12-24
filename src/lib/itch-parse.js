@@ -1,15 +1,8 @@
 // Pure helpers for itch.io's lists of sales (no chrome.* usage; unit tested).
 
 import { PICTURE_DOMAINS } from './constants.js';
+import { decodeEntities, tags, attribute, tagOfClass, fromClass, textAfter, fieldsOf } from './html.js';
 import { parseDate, pictureUrl } from './util.js';
-
-const SIGNS = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-const plain = (text) =>
-  text.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(\w+));/gi, (all, dec, hex, name) => {
-    if (name) return SIGNS[name.toLowerCase()] || all;
-    const code = dec ? Number(dec) : parseInt(hex, 16);
-    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
-  });
 
 // "https://someone.itch.io/some-game" -> "someone.itch.io/some-game"
 export function keyOf(url) {
@@ -32,7 +25,7 @@ export function parseSales(xml, now = Date.now()) {
   for (const item of items) {
     const field = (name) => {
       const m = new RegExp(`<${name}>([^<]*)</${name}>`).exec(item);
-      return m ? plain(m[1]).trim() : '';
+      return m ? decodeEntities(m[1]).trim() : '';
     };
     const key = keyOf(field('link'));
     const title = field('plainTitle');
@@ -43,4 +36,29 @@ export function parseSales(xml, now = Date.now()) {
     free.push({ key, title, url: `https://${key}`, image: pictureUrl(field('imageurl'), PICTURE_DOMAINS.itch), endDate });
   }
   return { count: items.length, free };
+}
+
+// The header of itch.io's own pages and of the download pages has a link to
+// sign in with, or the account; the menus come after it. The pages of the games
+// have none.
+const panelOf = (html) => fromClass(html, 'user_panel_widget').split('header_dropdown')[0];
+const hasSignIn = (panel) => tags(panel, 'a').some((tag) => /^(https:\/\/itch\.io)?\/login$/.test(attribute(tag, 'href')));
+
+export function parseHeader(html) {
+  const panel = panelOf(html);
+  return { loaded: !!panel, loggedIn: !!panel && !hasSignIn(panel), accountName: textAfter(panel, tagOfClass(panel, 'user_name')).slice(0, 60) || null };
+}
+
+// The page of a game: whether it is in the library, and the token of its forms.
+export function parseGame(html) {
+  const token = tags(html, 'meta').find((tag) => attribute(tag, 'name') === 'csrf_token');
+  return { owned: !!tagOfClass(html, 'ownership_reason'), token: attribute(token, 'value') };
+}
+
+// The download page of a game. claim: the form that adds the game to the
+// library, { action, fields }, or null when there is none.
+export function parseDownload(html) {
+  const box = fromClass(html, 'claim_to_download_box').split('</form>')[0];
+  const [form] = tags(box, 'form');
+  return { loaded: !!tagOfClass(html, 'game_download_page'), signedOut: hasSignIn(panelOf(html)), claim: form ? { action: attribute(form, 'action') || '', fields: fieldsOf(box) } : null };
 }

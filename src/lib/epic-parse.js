@@ -4,7 +4,7 @@ import { parseDate, pictureUrl } from './util.js';
 import { PICTURE_DOMAINS, ST } from './constants.js';
 
 const ID_RX = /^[A-Za-z0-9_-]{1,64}$/;
-const SLUG_RX = /^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$/;
+const SLUG_RX = /^[A-Za-z0-9][\w.\p{Pd}]{0,150}$/u; // some have other dashes in them
 
 export const offerKey = (ns, offerId) => `${ns}:${offerId}`;
 
@@ -45,7 +45,7 @@ export function deriveSlug(el) {
     return null;
   };
   return (
-    fromList(el.offerMappings, ['offer', 'productHome']) ||
+    fromList(el.offerMappings, ['offer', 'addon--cms-hybrid', 'productHome']) ||
     fromList(el.catalogNs && el.catalogNs.mappings, ['productHome', 'offer']) ||
     cleanSlug(el.productSlug) ||
     cleanSlug(((el.customAttributes || []).find((a) => a && a.key === 'com.epicgames.app.productSlug') || {}).value) ||
@@ -136,6 +136,19 @@ export function parseWeeklyFeed(json, now = Date.now()) {
   boundaries.sort((a, b) => a - b);
   upcoming.sort((a, b) => (parseDate(a.startDate) || 0) - (parseDate(b.startDate) || 0));
   return { current, upcoming, nextChange: boundaries[0] || null };
+}
+
+// The products that the free games page calls free, from its text. The current
+// giveaways are not among them: a script puts them there, out of the feed.
+//   -> [{ slug, pageType }]
+export function parseFreeLinks(html) {
+  const links = new Map();
+  for (const part of String(html || '').split(/<a\s/).slice(1)) {
+    const m = /^[^>]*?\bhref="(?:https:\/\/store\.epicgames\.com)?(?:\/[a-z]{2}(?:-[A-Z]{2})?)?\/(p|bundles)\/([\w.-]+)/.exec(part);
+    const inside = part.slice(part.indexOf('>') + 1).split('</a>')[0].replace(/<[^>]*>/g, ' ');
+    if (m && /\bfree\b/i.test(inside)) links.set(`${m[1]}/${m[2]}`, { slug: m[2], pageType: m[1] });
+  }
+  return [...links.values()];
 }
 
 // The originals are 2560 px wide; the store scales them on request.
@@ -249,6 +262,18 @@ export function parseOffers(json) {
   return data ? Object.values(data).filter(Boolean) : [];
 }
 
+// The games that the add-ons of a namespace belong to.
+export const BASE_GAMES_QUERY = `query fguBase($namespace: String!, $country: String!) {
+  Catalog {
+    searchStore(namespace: $namespace, category: "games/edition/base", count: 20, country: $country, allowCountries: $country, locale: "en-US") { elements { id } }
+  }
+}`;
+
+export function parseBaseGames(json) {
+  const found = json && json.data && json.data.Catalog && json.data.Catalog.searchStore;
+  return ((found && found.elements) || []).map((el) => el && el.id).filter(Boolean);
+}
+
 export function buildEntitlementQuery(pairs) {
   const fields = pairs
     .filter(([ns, id]) => ID_RX.test(ns) && ID_RX.test(id))
@@ -271,4 +296,11 @@ export function parseEntitlements(json) {
     }
   }
   return { owned, authError };
+}
+
+// Whether anything of these offers is in the library, or null when Epic does
+// not say.
+export function ownsAny(json) {
+  const offers = Object.values((json && json.data && json.data.Launcher) || {}).filter(Boolean);
+  return offers.length ? offers.some((e) => e.entitledToAllItemsInOffer || e.entitledToAnyItemInOffer) : null;
 }

@@ -1,6 +1,7 @@
 // Pure helpers for GOG's data (no chrome.* usage; unit tested).
 
 import { GOG, PICTURE_DOMAINS } from './constants.js';
+import { decodeEntities, tags, attribute } from './html.js';
 import { isPlainObject, parseDate, pictureUrl } from './util.js';
 
 export const gameUrl = (slug) => (slug ? `${GOG.ORIGIN}/en/game/${encodeURIComponent(slug)}` : GOG.HOME);
@@ -19,6 +20,34 @@ const titleFromSlug = (slug) =>
     .filter(Boolean)
     .map((w) => w[0].toUpperCase() + w.slice(1))
     .join(' ');
+
+// GET /userData.json -> who is signed in, and where GOG places them.
+export function parseUser(json) {
+  if (!isPlainObject(json)) return { loaded: false };
+  return {
+    loaded: true,
+    loggedIn: json.isLoggedIn === true,
+    accountName: text(json.username).slice(0, 60) || null,
+    country: text(json.country) || null,
+    currency: text(json.selectedCurrency && json.selectedCurrency.code) || null,
+  };
+}
+
+// The home page holds the data of its sections as JSON -> { properties } of its
+// giveaway section, null without one. undefined: the data is not where it was.
+export function parseHome(html) {
+  try {
+    const state = JSON.parse(/<script id="gogcom-store-state"[^>]*>([\s\S]*?)<\/script>/.exec(html)[1]);
+    const keys = Object.keys(state);
+    const { sections } = state[keys.find((k) => /\/v1\/pages\/[^/?]+(\?|$)/.test(k))].body;
+    const section = sections.find((s) => s && s.sectionType === 'GIVEAWAY_SECTION');
+    if (!section) return null;
+    const { properties } = state[keys.find((k) => k.split('?')[0].endsWith(`/sections/${section.sectionId}`))].body;
+    return isPlainObject(properties) ? { properties } : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 // The home page's giveaway section -> { key, title, url, image, endDate }, or
 // null when no giveaway is running.
@@ -70,23 +99,33 @@ export function parseOwned(json) {
   return isPlainObject(json) && Array.isArray(json.owned) ? new Set(json.owned.map(String)) : null;
 }
 
+// 'You are required to own <a href="/en/game/base">Base</a> to be able to play
+// <a href="/en/game/addon">Add-on</a>' -> the add-on, if it is one of `games`
+function withoutBase(message, games) {
+  if (!/required to own/i.test(message)) return null;
+  const page = (attribute(tags(message, 'a').at(-1), 'href') || '').split('/').pop();
+  return games.find((g) => page && g.url === gameUrl(page)) || null;
+}
+
 // The order as GOG shows it. It may only be completed when GOG itself calls it
-// free, its total is 0 and nothing but `ids` is in it.
-//   -> { ok: true, checksum, ids } or { ok: false, code, message }
-export function checkOrder(json, ids) {
-  if (!isPlainObject(json)) return { ok: false, code: 'unreadable' };
+// free, its total is 0 and nothing but `games` is in it.
+//   -> { ok: true, checksum, ids } or { ok: false, code, message, needBase }
+// needBase: the games that GOG refuses because they need another one.
+export function checkOrder(json, games) {
+  const no = (code, message = '', needBase = []) => ({ ok: false, code, message, needBase });
+  if (!isPlainObject(json)) return no('unreadable');
   // GOG wants an order to be a gift when the account has something of it already.
-  if (json.gift && json.gift.giftStatus === 'forced') return { ok: false, code: 'owned' };
-  const errors = (Array.isArray(json.checkoutMessages) ? json.checkoutMessages : []).filter((m) => m && m.level === 'ERROR');
-  if (errors.length) return { ok: false, code: 'refused', message: text(errors[0].message) || text(errors[0].content) || text(errors[0].type) };
-  const wanted = new Set(ids.map(String));
+  if (json.gift && json.gift.giftStatus === 'forced') return no('owned');
+  const errors = (Array.isArray(json.checkoutMessages) ? json.checkoutMessages : []).filter((m) => m && m.level === 'ERROR').map((m) => text(m.message) || text(m.content) || text(m.type));
+  if (errors.length) return no('refused', decodeEntities(errors[0].replace(/<[^>]*>/g, '')), [...new Set(errors.map((m) => withoutBase(m, games)).filter(Boolean))]);
+  const wanted = new Set(games.map((g) => g.key));
   const found = (Array.isArray(json.itemsInCart) ? json.itemsInCart : []).map((i) => String(i && i.id));
-  if (!found.length) return { ok: false, code: 'unreadable' };
-  if (found.some((id) => !wanted.has(id))) return { ok: false, code: 'otherItems' };
+  if (!found.length) return no('unreadable');
+  if (found.some((id) => !wanted.has(id))) return no('otherItems');
   const total = json.orderSummary && json.orderSummary.totalRaw ? json.orderSummary.totalRaw.value : undefined;
   const flags = json.orderFlags || {};
-  if (flags.isFree !== true || total !== 0) return { ok: false, code: 'notFree', message: text(json.orderSummary && json.orderSummary.total) };
-  if (!text(json.checksum)) return { ok: false, code: 'unreadable' };
+  if (flags.isFree !== true || total !== 0) return no('notFree', text(json.orderSummary && json.orderSummary.total));
+  if (!text(json.checksum)) return no('unreadable');
   return { ok: true, checksum: json.checksum, ids: found };
 }
 
@@ -105,7 +144,7 @@ export function classifyAnswer(r) {
   const message = isPlainObject(r.json) ? text(r.json.message) || text(r.json.error_description) : '';
   if (/already (claimed|own)/i.test(message)) return { kind: 'owned' };
   if (r.ok) return { kind: 'ok' };
-  if (r.status === 401 || r.error === 'token_missing') return { kind: 'auth' };
+  if (r.status === 401) return { kind: 'auth' };
   if (r.status === 423) return { kind: 'pending' };
   if (r.status === 0 || r.status === 429) return { kind: 'retry', message: r.error || 'HTTP 429' };
   return { kind: 'failed', message: (message || `HTTP ${r.status}`).slice(0, 200) };

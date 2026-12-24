@@ -22,11 +22,15 @@ export const FAB = {
   OFFER_NAMESPACE: '89efe5924d3d467c839449ab6ab52e7f',
   MERCHANT_GROUP: 'UE_MKT',
   MAX_CHECKOUTS_PER_RUN: 10,
+  // Going through every free listing takes days, as nearly all of them are 3D
+  // models and materials. The other types are few, so they come first.
+  SMALL_TYPES: ['tool-and-plugin', 'game-template', 'game-system', 'tutorials-examples', 'animation', 'vfx', 'ui', 'audio', 'sprites-and-flipbooks', 'brush', 'hdri'],
 };
 
 export const STEAM = {
   STORE: 'https://store.steampowered.com',
   HOME: 'https://store.steampowered.com/',
+  SMALL_PAGE: 'https://store.steampowered.com/about/', // says who is signed in, like every page
   LOGIN_PAGE: 'https://store.steampowered.com/login/',
   // Steam lets an account add about 30 free licenses per 1.5 hours; the
   // extension keeps below that so manual activations still work.
@@ -42,6 +46,7 @@ export const GOG = {
   HOME: 'https://www.gog.com/en/',
   LOGIN_PAGE: 'https://www.gog.com/en/#openlogin',
   CATALOG: 'https://catalog.gog.com/v1/catalog',
+  TOKEN: 'https://api.gog.com/user/accessToken.json',
   CHECKOUT: 'https://api.gog.com/v1/checkout',
   ORDER_SIZE: 10, // GOG confirms every order by mail, so free games are ordered together
   PAGE_SIZE: 100,
@@ -57,6 +62,7 @@ export const INDIEGALA = {
 
 export const PRIME = {
   HOME: 'https://luna.amazon.com/claims/home',
+  CLAIMS: '/claims/home',
   // Amazon sends some countries to a Luna address of their own.
   HOSTS: ['com', 'ca', 'co.uk', 'com.be', 'com.br', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'se'].map((end) => `luna.amazon.${end}`),
 };
@@ -75,6 +81,9 @@ export const HUMBLE = {
   HOME: 'https://www.humblebundle.com/store',
   LOOK_EVERY_MS: 20 * 3600e3,
 };
+
+// Where the extension's tabs are.
+export const STORE_HOSTS = ['epicgames.com', 'fab.com', 'steampowered.com', 'gog.com', 'indiegala.com', ...PRIME.HOSTS, 'itch.io', 'humblebundle.com'];
 
 export const PLATFORMS = ['epic', 'fab', 'steam', 'gog', 'indiegala', 'prime', 'itch', 'humble'];
 export const PLATFORM_NAMES = {
@@ -109,6 +118,10 @@ export const PICTURE_DOMAINS = {
 // (giveaways), or every free item (giveaways included).
 export const CLAIM_MODES = ['discounted', 'all'];
 
+// The tabs that the extension works in: all of them in one tab group, each on
+// its own, or none where a store can do without.
+export const TAB_MODES = ['group', 'single', 'none'];
+
 // Outcome of a single claim attempt.
 export const ST = {
   CLAIMED: 'claimed',          // added to the library by this extension
@@ -137,6 +150,7 @@ export const FAILED_LONG_BACKOFF = 7 * 24 * 3600e3;
 export const DEFAULT_SETTINGS = {
   enabled: true,
   intervalHours: 4,
+  tabs: 'group',            // see TAB_MODES
   showWorkerTabs: false,
   notifyOnClaim: true,
   notifyOnAttention: true,
@@ -158,8 +172,8 @@ export const DEFAULT_SETTINGS = {
     enabled: true,
     channel: '',            // '' = every channel, otherwise e.g. 'unreal-engine'
     preferProfessional: true,
-    maxClaimsPerRun: 150,
-    maxPagesPerRun: 60,
+    maxClaimsPerRun: 1000,
+    maxPagesPerRun: 150,
     delayMs: 1500,
     rescanDays: 14,
   },

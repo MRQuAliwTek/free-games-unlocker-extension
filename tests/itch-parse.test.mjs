@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { keyOf, parseSales } from '../src/lib/itch-parse.js';
+import { keyOf, parseSales, parseHeader, parseGame, parseDownload } from '../src/lib/itch-parse.js';
 
 const NOW = Date.parse('2026-12-24T09:00:00Z');
 const ENDS = 'Tue, 05 Jan 2027 18:00:00 GMT';
@@ -39,4 +39,31 @@ test('titles, pictures and addresses', () => {
 test('the end of a list and answers that are no list', () => {
   assert.deepEqual(parseSales(feed(), NOW), { count: 0, free: [] });
   for (const other of ['<html>Just a moment...</html>', '', null, undefined]) assert.equal(parseSales(other, NOW), null);
+});
+
+// The header is on itch.io's own pages and on the download pages.
+const header = (inside) => `<div id="user_panel_1" class="user_panel_widget base_widget">${inside}</div></div><div data-target="site_promotion" class="header_dropdown"><a href="/login">not about the account</a></div>`;
+const signIn = '<a data-register_action="header" class="panel_button" href="https://itch.io/login" data-label="log_in">Log in</a>';
+const account = '<a class="user_link" href="https://player.itch.io"><span class="user_name">Rock &amp; Roll</span></a><a href="/login/other">Another account</a>';
+
+test('who is signed in', () => {
+  assert.deepEqual(parseHeader(header(account)), { loaded: true, loggedIn: true, accountName: 'Rock & Roll' });
+  assert.deepEqual(parseHeader(header(signIn)), { loaded: true, loggedIn: false, accountName: null });
+  assert.deepEqual(parseHeader('<html>Just a moment...</html>'), { loaded: false, loggedIn: false, accountName: null });
+});
+
+test('the pages of a game', () => {
+  const token = '<meta name="csrf_token" value="a-token" />';
+  assert.deepEqual(parseGame(`<head>${token}</head><p>You own this</p>`), { owned: false, token: 'a-token' });
+  assert.deepEqual(parseGame(`<head>${token}</head><h2 class="ownership_reason">You own this</h2>`), { owned: true, token: 'a-token' });
+
+  const page = '<div class="game_download_page page_widget base_widget">';
+  const form = '<form method="post" action="https://someone.itch.io/game/claim-key?a=1&amp;sig=abc"><input type="hidden" name="csrf_token" value="another-token"/><button class="button">Claim</button></form>';
+  assert.deepEqual(parseDownload(`${header(account)}${page}<div class="claim_to_download_box warning_box">${form}</div><form><input name="else" value="1"></form></div>`), {
+    loaded: true,
+    signedOut: false,
+    claim: { action: 'https://someone.itch.io/game/claim-key?a=1&sig=abc', fields: { csrf_token: 'another-token' } },
+  });
+  assert.deepEqual(parseDownload(`${header(signIn)}${page}${form}</div>`), { loaded: true, signedOut: true, claim: null }, 'only the form that adds it to the library');
+  assert.equal(parseDownload('<html>not found</html>').loaded, false);
 });

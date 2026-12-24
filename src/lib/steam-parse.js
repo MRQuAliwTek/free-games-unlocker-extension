@@ -1,5 +1,6 @@
 // Pure helpers for Steam store data (no chrome.* usage; unit tested).
 
+import { decodeEntities, tags, attribute, textAfter } from './html.js';
 import { pictureUrl } from './util.js';
 import { PICTURE_DOMAINS } from './constants.js';
 
@@ -27,16 +28,13 @@ export function buildSearchUrl({ kind, start = 0, count = 100, newest = false })
   return `/search/results/?${p}`;
 }
 
-const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-
-export function decodeEntities(s) {
-  return String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
-    if (e[0] === '#') {
-      const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
-      return Number.isFinite(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : m;
-    }
-    return NAMED_ENTITIES[e.toLowerCase()] ?? m;
-  });
+// A page of the store: who is signed in, and the session id that requests to
+// add something need. Every page has both.
+export function parseStorePage(html) {
+  const sessionId = (/\bg_sessionID\s*=\s*"([^"]+)"/.exec(html) || [])[1] || null;
+  const accountId = Number((/\bg_AccountID\s*=\s*(\d+)/.exec(html) || [])[1] || 0);
+  const menu = tags(html, '[a-z]+').find((tag) => attribute(tag, 'id') === 'account_pulldown');
+  return { loaded: !!sessionId, loggedIn: accountId > 0 || !!menu, accountName: textAfter(html, menu).slice(0, 60) || null, sessionId };
 }
 
 // The opening tag of an element that starts at the beginning of `s` (after

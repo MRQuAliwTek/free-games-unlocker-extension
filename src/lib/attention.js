@@ -42,3 +42,12 @@ export function requireLogin(ctx, key = 'attn.login') {
 export function requireCheck(ctx) {
   return askUser(ctx, { kind: 'challenge', key: 'attn.challenge', params: { name: PLATFORM_NAMES[ctx.platform] } });
 }
+
+// Some answers of a store end its step until the user has seen to them
+//   -> why, or null for all others
+export async function endStep(ctx, answer) {
+  if (answer === 'login' || answer === 'auth') await requireLogin(ctx);
+  else if (answer === 'challenge') await requireCheck(ctx);
+  else return null;
+  return answer;
+}

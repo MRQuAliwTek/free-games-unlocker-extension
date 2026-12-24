@@ -1,8 +1,12 @@
 // Tab, scripting, notification and badge helpers for the service worker.
 
-import { PLATFORM_NAMES } from './constants.js';
-import { addLog, read, update } from './storage.js';
+import { STORE_HOSTS } from './constants.js';
+import { read, update } from './storage.js';
+import { inTime } from './util.js';
 import { t } from './i18n.js';
+
+// A page that is frozen or stuck would never answer a script.
+const SCRIPT_TIMEOUT_MS = 2 * 60e3;
 
 export class TabClosedError extends Error {
   constructor() {
@@ -13,34 +17,25 @@ export class TabClosedError extends Error {
 
 /* --------------------------- worker tabs ------------------------------ */
 
-async function rememberTab(tabId, add) {
-  await update('workerTabs', [], (ids) => {
-    const set = new Set(ids);
-    if (add) set.add(tabId);
-    else set.delete(tabId);
-    return [...set];
-  });
-}
+// The tab group of the extension, which all of its tabs share. Not every browser
+// has tab groups.
+const GROUP = { title: 'Free Games Unlocker', color: 'blue' };
+
+const ownGroups = async () => (chrome.tabGroups ? chrome.tabGroups.query({ title: GROUP.title }) : []);
 
 // Opens a tab the extension drives. It is inactive (background) unless the
 // user enabled "show worker tabs" in the settings.
-export async function openWorkerTab(url, { active = false } = {}) {
-  let windowId;
-  try {
-    const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] });
-    windowId = win?.id;
-  } catch {
-    windowId = undefined;
-  }
+//   grouped: together with the extension's other tabs in one tab group.
+export async function openWorkerTab(url, { active = false, grouped = false } = {}) {
   let tabId;
-  if (windowId === undefined || windowId === chrome.windows.WINDOW_ID_NONE) {
-    const win = await chrome.windows.create({ url, focused: false, state: 'minimized' });
-    tabId = win.tabs[0].id;
-  } else {
-    const tab = await chrome.tabs.create({ windowId, url, active });
+  // One after the other, so that stores that start together find the same group.
+  await update('workerTabs', [], async (ids) => {
+    const [group] = grouped ? await ownGroups() : [];
+    const tab = await createTab(url, active, group && group.windowId);
     tabId = tab.id;
-  }
-  await rememberTab(tabId, true);
+    if (grouped) await intoGroup(tab, group);
+    return [...ids, tabId];
+  });
   await waitForLoad(tabId, { requireLoadingEvent: false });
   // A network hiccup leaves the browser's own error page: try again a little later.
   for (let attempt = 0; attempt < 2 && (await showsErrorPage(tabId)); attempt++) {
@@ -48,6 +43,29 @@ export async function openWorkerTab(url, { active = false } = {}) {
     await navigate(tabId, url, { wait: true }).catch(() => {});
   }
   return tabId;
+}
+
+async function createTab(url, active, windowId) {
+  if (windowId === undefined) {
+    const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
+    if (!win || win.id === chrome.windows.WINDOW_ID_NONE) return (await chrome.windows.create({ url, focused: false, state: 'minimized' })).tabs[0];
+    windowId = win.id;
+  }
+  return chrome.tabs.create({ windowId, url, active });
+}
+
+// A tab that cannot be grouped works just as well outside.
+async function intoGroup(tab, group) {
+  if (group) {
+    const joined = await chrome.tabs.group({ tabIds: tab.id, groupId: group.id }).catch(() => null);
+    if (joined !== null) return; // else its last tab has just been closed
+  }
+  try {
+    const groupId = await chrome.tabs.group({ tabIds: tab.id, createProperties: { windowId: tab.windowId } });
+    await chrome.tabGroups.update(groupId, GROUP);
+  } catch (e) {
+    console.warn('no tab group', e);
+  }
 }
 
 // True when the tab shows the browser's error page (offline, DNS failure ...).
@@ -60,6 +78,12 @@ async function showsErrorPage(tabId) {
   }
 }
 
+// The browser freezes the pages of a group that the user has collapsed. A page
+// that holds a lock goes on, so the extension's pages get one when they load.
+function holdLock() {
+  if (navigator.locks) navigator.locks.request('stay-awake', { mode: 'shared' }, () => new Promise(() => {}));
+}
+
 export async function closeWorkerTab(tabId) {
   if (tabId === undefined || tabId === null) return;
   try {
@@ -67,13 +91,17 @@ export async function closeWorkerTab(tabId) {
   } catch {
     /* already closed */
   }
-  await rememberTab(tabId, false);
+  await update('workerTabs', [], (ids) => ids.filter((id) => id !== tabId));
 }
 
 // Closes tabs left behind by a run that was interrupted (browser crash,
-// service worker killed ...).
+// service worker killed ...). A browser that brings its last tabs back when it
+// starts gives them new ids; those are known by the group they are in.
 export async function closeOrphanWorkerTabs() {
-  const ids = await read('workerTabs', []);
+  const ids = new Set(await read('workerTabs', []));
+  for (const group of await ownGroups()) {
+    for (const tab of await chrome.tabs.query({ groupId: group.id })) if (!tab.active && isStorePage(tab.url)) ids.add(tab.id);
+  }
   for (const id of ids) {
     try {
       await chrome.tabs.remove(id);
@@ -84,9 +112,19 @@ export async function closeOrphanWorkerTabs() {
   await update('workerTabs', [], () => []);
 }
 
+function isStorePage(url) {
+  try {
+    const { hostname } = new URL(url);
+    return STORE_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`));
+  } catch {
+    return false; // not an address that the extension may see
+  }
+}
+
 export async function focusTab(tabId) {
   try {
     const tab = await chrome.tabs.update(tabId, { active: true });
+    if (tab.groupId > 0 && chrome.tabGroups) await chrome.tabGroups.update(tab.groupId, { collapsed: false });
     await chrome.windows.update(tab.windowId, { focused: true, state: 'normal' });
     return true;
   } catch {
@@ -129,7 +167,13 @@ export async function tabExists(tabId) {
 // Resolves when the tab finished loading. With requireLoadingEvent the tab must
 // first report "loading" (used right after navigating, when the old document is
 // still "complete").
-export function waitForLoad(tabId, { timeoutMs = 45000, requireLoadingEvent = true } = {}) {
+export async function waitForLoad(tabId, options) {
+  const loaded = await loadEnds(tabId, options);
+  await chrome.scripting.executeScript({ target: { tabId }, func: holdLock }).catch(() => {}); // no page to hold it
+  return loaded;
+}
+
+function loadEnds(tabId, { timeoutMs = 45000, requireLoadingEvent = true } = {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let sawLoading = !requireLoadingEvent;
@@ -180,7 +224,7 @@ export async function navigate(tabId, url, { wait = true, timeoutMs = 45000 } = 
 export async function execInTab(tabId, func, args = [], world = 'MAIN') {
   let results;
   try {
-    results = await chrome.scripting.executeScript({ target: { tabId }, world, func, args });
+    results = await inTime(chrome.scripting.executeScript({ target: { tabId }, world, func, args }), SCRIPT_TIMEOUT_MS, t('common.noResponse'));
   } catch (e) {
     if (!(await tabExists(tabId))) throw new TabClosedError();
     throw e;
@@ -189,16 +233,6 @@ export async function execInTab(tabId, func, args = [], world = 'MAIN') {
   if (!first) throw new Error(t('error.noScriptResult'));
   if (first.error) throw new Error(first.error.message || String(first.error));
   return first.result;
-}
-
-// What a page script says about the page of a store, or null when the page did
-// not load properly (the log says so).
-export async function storePageInfo(ctx, tabId, func, waitMs = 15000) {
-  const info = await execInTab(tabId, func, [waitMs]).catch(() => null);
-  if (info && (info.loaded || info.challenge)) return info;
-  const what = info ? `“${info.title || t('common.untitled')}”` : t('common.scriptFailed');
-  await addLog('warn', ctx.platform, t('log.pageNotLoaded', { name: PLATFORM_NAMES[ctx.platform], what }));
-  return null;
 }
 
 /* ----------------------------- keep-alive ----------------------------- */

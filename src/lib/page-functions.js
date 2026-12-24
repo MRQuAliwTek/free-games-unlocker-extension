@@ -3,12 +3,14 @@
 // imports, no references to outer variables. They never throw; failures are
 // returned as data.
 
-// Generic fetch executed in the page context, so cookies, the Origin/Referer
-// headers and Cloudflare clearance are the site's own.
-//   tokenHeaders: { header: { selector | global, prefix } } fills a header with
-//     a token of the page (a form field or a variable); it stays in the page.
+// A request to a store. In the store's tab the cookies, the Origin/Referer
+// headers and Cloudflare clearance are the site's own; the service worker uses
+// the same function for requests without a tab (see site.js).
+//   csrfCookie: the cookie, or cookies, with the token for the header
+//     X-CSRFToken. requireCsrf: does not ask without it.
 //   grab: { name: regular expression } returns those pieces of a long page.
 //   anonymous: sends no cookies (for services that answer only such requests).
+//   redirect: 'manual' does not follow one.
 //   maxText: how much of an answer that is no JSON comes back.
 export async function pageFetch(url, opts) {
   try {
@@ -27,13 +29,6 @@ export async function pageFetch(url, opts) {
       if (token) headers['X-CSRFToken'] = token;
       else if (o.requireCsrf) return { ok: false, status: 0, error: 'csrf_missing', json: null };
     }
-    for (const name of Object.keys(o.tokenHeaders || {})) {
-      const from = o.tokenHeaders[name];
-      const field = from.selector && document.querySelector(from.selector);
-      const token = from.global ? window[from.global] : field && field.value;
-      if (typeof token !== 'string' || !token) return { ok: false, status: 0, error: 'token_missing', json: null };
-      headers[name] = (from.prefix || '') + token;
-    }
     let body;
     if (o.form) {
       body = new FormData();
@@ -51,10 +46,12 @@ export async function pageFetch(url, opts) {
       headers,
       body,
       credentials: o.anonymous ? 'omit' : 'include',
+      redirect: o.redirect || 'follow',
+      cache: 'no-cache',
       signal: controller.signal,
     });
-    clearTimeout(timer);
     const text = await res.text();
+    clearTimeout(timer);
     let json = null;
     try {
       json = text ? JSON.parse(text) : null;
@@ -72,6 +69,7 @@ export async function pageFetch(url, opts) {
     return {
       ok: res.ok,
       status: res.status,
+      url: res.url,
       retryAfter: res.headers.get('Retry-After'),
       challenge,
       json,
@@ -136,40 +134,21 @@ export async function fabListingCta(click, waitMs) {
   return { state: 'not_found', message: last };
 }
 
-// Steam store page: session id (needed for POST requests) and login state.
-export async function steamPageInfo(waitMs) {
-  const limit = Date.now() + (waitMs || 15000);
-  while (Date.now() < limit && !(typeof window.g_sessionID === 'string' && window.g_sessionID)) {
-    await new Promise((r) => setTimeout(r, 400));
-  }
-  const sessionId = typeof window.g_sessionID === 'string' && window.g_sessionID ? window.g_sessionID : null;
-  const accountId = Number(window.g_AccountID || 0);
-  const pulldown = document.querySelector('#account_pulldown');
-  return {
-    storeLoaded: !!sessionId,
-    loggedIn: accountId > 0 || !!pulldown,
-    accountName: pulldown ? (pulldown.textContent || '').trim().slice(0, 60) : null,
-    sessionId,
-    title: document.title.slice(0, 80),
-    url: location.href,
-  };
-}
-
-// Epic store page: login state + the "Free" product links on the free games page.
+// Epic store page: login state, and the giveaways that the free games page
+// shows as "Free Now".
 export async function epicPageInfo(waitMs) {
   // Cloudflare interstitial ("Just a moment…" in any language). It is never
   // interacted with: the caller waits for the browser to finish it on its own.
   const isChallenge = () =>
     !!(window._cf_chl_opt || document.querySelector('script[src*="/cdn-cgi/challenge-platform/"], #challenge-form, #challenge-running, .cf-turnstile')) ||
     /just a moment|bir dakika|attention required|verify you are human|checking your browser/i.test(document.title);
+  const title = () => document.title.slice(0, 80);
   const limit = Date.now() + (waitMs || 15000);
   let nav = null;
   let navSeenAt = 0;
   while (Date.now() < limit) {
-    if (!document.querySelector('egs-navigation') && isChallenge()) {
-      return { challenge: true, loggedIn: false, navFound: false, links: [], title: document.title.slice(0, 80), url: location.href };
-    }
     nav = document.querySelector('egs-navigation');
+    if (!nav && isChallenge()) return { loaded: false, challenge: true, title: title() };
     if (nav) {
       if (!navSeenAt) navSeenAt = Date.now();
       if (nav.getAttribute('isloggedin') === 'true') break;
@@ -178,30 +157,20 @@ export async function epicPageInfo(waitMs) {
     }
     await new Promise((r) => setTimeout(r, 400));
   }
-  const loggedIn = !!nav && nav.getAttribute('isloggedin') === 'true';
-  const rawName = nav ? nav.getAttribute('displayname') : null;
-  const seen = new Set();
-  const links = [];
+  const name = nav ? nav.getAttribute('displayname') : null;
+  const freeNow = new Map();
   document.querySelectorAll('a[href]').forEach((a) => {
-    const href = a.getAttribute('href') || '';
-    const m = href.match(/^(?:https:\/\/store\.epicgames\.com)?(?:\/[a-z]{2}(?:-[A-Z]{2})?)?\/(p|bundles)\/([A-Za-z0-9._-]+)/);
-    if (!m) return;
-    const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
-    if (!/\bfree\b/i.test(text)) return;
-    const id = m[1] + '/' + m[2];
-    if (seen.has(id)) return;
-    seen.add(id);
-    links.push({ type: m[1], slug: m[2], text: text.slice(0, 140), freeNow: /free now/i.test(text) });
+    const m = (a.getAttribute('href') || '').match(/^(?:https:\/\/store\.epicgames\.com)?(?:\/[a-z]{2}(?:-[A-Z]{2})?)?\/(p|bundles)\/([A-Za-z0-9._-]+)/);
+    if (m && /\bfree now\b/i.test(a.innerText || a.textContent || '')) freeNow.set(m[2], { slug: m[2], pageType: m[1] });
   });
   const bodyText = ((document.body && document.body.innerText) || '').replace(/\s+/g, ' ').trim();
   return {
-    loggedIn,
-    navFound: !!nav,
-    displayName: rawName && rawName !== 'null' ? rawName : null,
-    links,
-    url: location.href,
-    title: document.title.slice(0, 80),
+    loaded: !!nav,
+    loggedIn: !!nav && nav.getAttribute('isloggedin') === 'true',
+    displayName: name && name !== 'null' ? name : null,
+    freeNow: Array.from(freeNow.values()),
     challenge: !nav && (isChallenge() || /verify you are human|checking your browser/i.test(bodyText.slice(0, 400))),
+    title: title(),
   };
 }
 
@@ -249,150 +218,6 @@ export function epicCheckoutFrames() {
     }
   }
   return [...new Set(out)].slice(0, 3);
-}
-
-// GOG's home page: login state, country, and the giveaway of the day. The page
-// holds the data of its sections as JSON; `sections` is null when that is gone.
-export async function gogPageInfo(waitMs) {
-  const limit = Date.now() + (waitMs || 15000);
-  const known = () => typeof window.gogAccessToken === 'string' || typeof window.gogAccessTokenNotAvailable !== 'undefined';
-  while (Date.now() < limit && !known()) await new Promise((r) => setTimeout(r, 400));
-
-  let user = null;
-  try {
-    const res = await fetch('/userData.json', { credentials: 'include', headers: { Accept: 'application/json' } });
-    user = res.ok ? await res.json() : null;
-  } catch (e) {
-    user = null;
-  }
-
-  let sections = null;
-  let giveaway = null;
-  try {
-    const node = document.getElementById('gogcom-store-state');
-    let source = node && node.textContent;
-    if (!source) {
-      const html = await (await fetch('/en/', { credentials: 'include' })).text();
-      source = (html.match(/<script id="gogcom-store-state" type="application\/json">([\s\S]*?)<\/script>/) || [])[1];
-    }
-    const state = JSON.parse(source);
-    const keys = Object.keys(state);
-    const page = keys.find((k) => /\/v1\/pages\/[^/?]+(\?|$)/.test(k));
-    const list = page && state[page].body && state[page].body.sections;
-    if (Array.isArray(list)) {
-      sections = list.length;
-      const section = list.find((x) => x && x.sectionType === 'GIVEAWAY_SECTION');
-      const key = section && keys.find((k) => k.split('?')[0].endsWith('/sections/' + section.sectionId));
-      const p = key && state[key].body && state[key].body.properties;
-      if (p) giveaway = { endDate: p.endDate || null, product: p.product || null };
-      else if (section) sections = null; // announced, but its data is not where it used to be
-    }
-  } catch (e) {
-    sections = null;
-  }
-  return {
-    loaded: !!user,
-    loggedIn: !!user && user.isLoggedIn === true,
-    accountName: user && typeof user.username === 'string' ? user.username.slice(0, 60) : null,
-    country: user && typeof user.country === 'string' ? user.country : null,
-    currency: user && user.selectedCurrency && typeof user.selectedCurrency.code === 'string' ? user.selectedCurrency.code : null,
-    sections,
-    giveaway,
-    title: document.title.slice(0, 80),
-  };
-}
-
-// IndieGala's freebies page: login state and the cards on it.
-export async function indiegalaPageInfo(waitMs) {
-  const limit = Date.now() + (waitMs || 15000);
-  const cards = () => Array.from(document.querySelectorAll('.products-col-inner'));
-  const token = () => document.querySelector('input[name="csrfmiddlewaretoken"]');
-  while (Date.now() < limit && !(token() && cards().length)) await new Promise((r) => setTimeout(r, 400));
-  const scripts = Array.from(document.scripts, (s) => (s.src ? '' : s.textContent)).join('\n');
-  const logged = scripts.match(/userIsLogged\s*=\s*(true|false)/i);
-  return {
-    loaded: !!token() && !!logged,
-    challenge: !token() && !!(window._cf_chl_opt || document.querySelector('script[src*="/cdn-cgi/challenge-platform/"], #challenge-form, .cf-turnstile')),
-    loggedIn: !!logged && logged[1].toLowerCase() === 'true',
-    cards: cards().map((card) => {
-      const link = card.querySelector('a.fit-click, a[href]');
-      const title = card.querySelector('.product-title');
-      const img = card.querySelector('img');
-      return {
-        url: link ? link.href : '',
-        title: title ? title.textContent.trim().slice(0, 200) : '',
-        image: img ? img.getAttribute('data-img-src') || img.getAttribute('src') || '' : '',
-      };
-    }),
-    title: document.title.slice(0, 80),
-  };
-}
-
-// Prime Gaming's claims page: ready once the token of its requests is there.
-export async function primePageInfo(waitMs) {
-  const limit = Date.now() + (waitMs || 15000);
-  const token = () => document.querySelector('input[name="csrf-key"]');
-  while (Date.now() < limit && !token()) await new Promise((r) => setTimeout(r, 400));
-  return { loaded: !!token(), host: location.hostname, title: document.title.slice(0, 80) };
-}
-
-// itch.io: who is signed in, as the header of its own pages says. The pages of
-// the games have none.
-export async function itchPageInfo(waitMs) {
-  const limit = Date.now() + (waitMs || 15000);
-  const panel = () => document.querySelector('.user_panel_widget');
-  while (Date.now() < limit && !panel()) await new Promise((r) => setTimeout(r, 400));
-  const name = document.querySelector('.user_panel_widget .user_name');
-  return {
-    loaded: !!panel(),
-    challenge: !panel() && !!(window._cf_chl_opt || document.querySelector('script[src*="/cdn-cgi/challenge-platform/"], #challenge-form, .cf-turnstile')),
-    loggedIn: !!panel() && !document.querySelector('.user_panel_widget a[href$="/login"]'),
-    accountName: name ? name.textContent.trim().slice(0, 60) : null,
-    title: document.title.slice(0, 80),
-  };
-}
-
-// The page of a game on itch.io: adds it to the library with the steps of a
-// visitor who wants it for free. The button leads to the download page, and
-// what one may keep has a form for that there. Nothing is done with the form
-// for payments. Runs in the ISOLATED world.
-//   -> { state: 'claimed' | 'owned' | 'download' | 'login' | 'failed', message }
-// download: it can only be downloaded, not kept.
-export async function itchClaim() {
-  const get = async (url) => {
-    const res = await fetch(url, { credentials: 'include' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return new DOMParser().parseFromString(await res.text(), 'text/html');
-  };
-  const post = (url, fields, redirect) => fetch(url, { method: 'POST', credentials: 'include', body: new URLSearchParams(fields), redirect });
-  const owned = (doc) => !!doc.querySelector('.purchase_banner .ownership_reason');
-  const formOf = (doc) => doc.querySelector('.claim_to_download_box form');
-  try {
-    if (owned(document)) return { state: 'owned' };
-    const page = location.origin + location.pathname.replace(/\/$/, '');
-    const token = document.querySelector('meta[name="csrf_token"]');
-    const res = await post(page + '/download_url', { csrf_token: (token && token.getAttribute('value')) || '' }, 'follow');
-    const answer = await res.json().catch(() => null);
-    if (!answer || typeof answer.url !== 'string') return { state: 'failed', message: answer && answer.errors ? String(answer.errors).slice(0, 200) : 'HTTP ' + res.status };
-
-    const download = await get(answer.url);
-    const form = formOf(download);
-    if (!form) return { state: 'download' };
-    if (download.querySelector('.user_panel_widget a[href$="/login"]')) return { state: 'login' };
-    const target = new URL(form.getAttribute('action'), answer.url);
-    if (target.origin !== location.origin) return { state: 'failed', message: target.host };
-    const fields = {};
-    for (const input of form.querySelectorAll('input[name]')) fields[input.getAttribute('name')] = input.getAttribute('value') || '';
-    await post(target.href, fields, 'manual');
-
-    // Counts only once the site says so itself: on the page of the game, or by
-    // not asking for it any more on the download page.
-    if (owned(await get(page))) return { state: 'claimed' };
-    const again = await get(answer.url);
-    return { state: again.querySelector('.game_download_page') && !formOf(again) ? 'claimed' : 'failed' };
-  } catch (e) {
-    return { state: 'failed', message: String((e && e.message) || e).slice(0, 200) };
-  }
 }
 
 // Humble Bundle's store page: the data it is built from, with the prices.

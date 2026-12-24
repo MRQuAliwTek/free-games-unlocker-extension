@@ -12,6 +12,9 @@ import {
   buildOffersQuery,
   buildEntitlementQuery,
   parseEntitlements,
+  ownsAny,
+  parseBaseGames,
+  parseFreeLinks,
   offerToCandidate,
   retryThisRun,
   FEATURED_QUICK_RETRIES,
@@ -57,6 +60,7 @@ test('deriveSlug prefers the offer page, ignores placeholders and strips /home',
   assert.equal(deriveSlug({ offerMappings: [], catalogNs: { mappings: [{ pageSlug: 'game', pageType: 'productHome' }] } }), 'game');
   assert.equal(deriveSlug({ productSlug: 'some-game/home' }), 'some-game');
   assert.equal(deriveSlug({ productSlug: '[]', customAttributes: [{ key: 'com.epicgames.app.productSlug', value: '[]' }] }), null);
+  assert.equal(deriveSlug({ offerMappings: [{ pageSlug: 'game\u2013dlc', pageType: 'addon--cms-hybrid' }], catalogNs: { mappings: [{ pageSlug: 'game', pageType: 'productHome' }] } }), 'game\u2013dlc', 'a dash of another kind');
 });
 
 test('isFreeClaimable', () => {
@@ -123,6 +127,34 @@ test('parseEntitlements: owned map and the anonymous 401 error seen live', () =>
   });
   assert.equal(anon.authError, true);
   assert.equal(anon.owned.size, 0);
+});
+
+test('the base game of an add-on, and whether the account has it', () => {
+  assert.deepEqual(parseBaseGames({ data: { Catalog: { searchStore: { elements: [{ id: 'base' }, null, { id: 'deluxe' }] } } } }), ['base', 'deluxe']);
+  assert.deepEqual(parseBaseGames({ errors: [{ message: 'no' }] }), []);
+  const library = (...offers) => ({ data: { Launcher: Object.fromEntries(offers.map(([all, any], i) => [`e${i}`, { entitledToAllItemsInOffer: all, entitledToAnyItemInOffer: any }])) } });
+  assert.equal(ownsAny(library([false, false], [false, true])), true, 'another edition of it will do');
+  assert.equal(ownsAny(library([false, false])), false);
+  assert.equal(ownsAny({ errors: [{ status: 401 }], data: { Launcher: { e0: null } } }), null);
+});
+
+test('what the free games page calls free', () => {
+  const card = (href, ...texts) => `<a class="css-1" role="link" href="${href}"><div><h6>${texts[0]}</h6>${texts.slice(1).map((x) => `<span>${x}</span>`).join('')}</div></a>`;
+  const page = [
+    card('/en-US/p/rocket-league', 'Rocket League', 'Free'),
+    card('https://store.epicgames.com/p/fall-guys?lang=en-US', 'Fall Guys', 'Free'),
+    card('/en-US/bundles/some-bundle', 'Some Bundle', '-100%', 'Free'),
+    card('/en-US/p/rocket-league', 'Rocket League', 'Free'),
+    card('/en-US/p/paid-game', 'Freedom Fighters', '$9.99'),
+    card('/en-US/free-games', 'Free Games'),
+    card('https://example.com/p/other', 'Free'),
+  ].join('\n');
+  assert.deepEqual(parseFreeLinks(page), [
+    { slug: 'rocket-league', pageType: 'p' },
+    { slug: 'fall-guys', pageType: 'p' },
+    { slug: 'some-bundle', pageType: 'bundles' },
+  ]);
+  assert.deepEqual(parseFreeLinks(null), []);
 });
 
 test('offerToCandidate', () => {

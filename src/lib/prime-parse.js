@@ -1,6 +1,7 @@
 // Pure helpers for Prime Gaming's data (no chrome.* usage; unit tested).
 
 import { PRIME, PICTURE_DOMAINS } from './constants.js';
+import { fieldsOf } from './html.js';
 import { isPlainObject, parseDate, pictureUrl } from './util.js';
 
 // The claims page asks for the same fields.
@@ -47,6 +48,14 @@ const DESTINATIONS = [
 ];
 
 export const isPrimeHost = (host) => PRIME.HOSTS.includes(host);
+
+// The claims page: the token of its requests, and the Luna address that Amazon
+// has sent this country to.
+export function parseHome(html, address) {
+  const token = fieldsOf(html)['csrf-key'] || null;
+  const { host, origin } = new URL(address);
+  return { loaded: !!token && isPrimeHost(host), token, host, origin };
+}
 
 // "https://gaming.amazon.com/<name>/dp/<id>?…" -> the game's claim page and
 // the store the game is delivered to.

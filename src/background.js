@@ -52,13 +52,14 @@ async function forgetSavedAccountNames() {
   await update('state', {}, ({ epicAccount, steamAccount, ...rest }) => rest);
 }
 
-// An update usually fixes what made items fail, so their back-off is dropped.
+// An update usually fixes what made items fail, so they are tried again. Fab
+// keeps them, as it could take days until its list gets to them again.
 async function retryFailedAfterUpdate() {
-  await update('fab:state', {}, (st) => ({ ...st, failed: {} }));
+  await update('fab:state', {}, (st) => ({ ...st, failed: Object.fromEntries(Object.entries(st.failed || {}).map(([uid, f]) => [uid, { ...f, n: 0, retryAt: 0 }])) }));
   for (const key of ['epic', 'steam', 'gog', 'indiegala', 'prime', 'itch'].map((p) => `${p}:items`)) {
     await update(key, {}, (items) => {
       for (const [id, rec] of Object.entries(items)) {
-        if (rec && rec.s === 'failed') delete items[id];
+        if (rec && (rec.s === 'failed' || rec.s === 'not_free')) delete items[id];
       }
       return items;
     });

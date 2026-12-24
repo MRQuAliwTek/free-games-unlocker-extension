@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gameUrl, pictureOf, parseGiveaway, buildCatalogUrl, parseCatalog, parseOwned, checkOrder, orderState, classifyAnswer } from '../src/lib/gog-parse.js';
+import { gameUrl, pictureOf, parseUser, parseHome, parseGiveaway, buildCatalogUrl, parseCatalog, parseOwned, checkOrder, orderState, classifyAnswer } from '../src/lib/gog-parse.js';
 
 const NOW = Date.parse('2026-12-24T09:00:00Z');
 const PICTURE = 'a'.repeat(64);
@@ -20,6 +20,22 @@ test('the giveaway of the home page', () => {
   assert.equal(parseGiveaway(properties, Date.parse('2026-12-28T00:00:00Z')), null, 'over');
   assert.equal(parseGiveaway({ product: { slug: 'old_world_blues' } }, NOW).title, 'Old World Blues', 'the title can be missing');
   for (const nothing of [null, undefined, {}, { product: null }, { product: {} }]) assert.equal(parseGiveaway(nothing, NOW), null);
+});
+
+test('where the home page keeps its giveaway', () => {
+  const page = (state) => `<html><script>var a = {};</script><script id="gogcom-store-state" type="application/json">${JSON.stringify(state)}</script></html>`;
+  const sections = (...list) => ({ 'https://sections.gog.com/v1/pages/2f?locale=en-US': { body: { sections: list } } });
+  const giveaway = { sectionType: 'GIVEAWAY_SECTION', sectionId: 'abc' };
+  const properties = { product: { slug: 'some_game' } };
+  assert.deepEqual(parseHome(page({ ...sections({ sectionType: 'BANNER', sectionId: 'x' }, giveaway), 'https://sections.gog.com/v1/pages/2f/sections/abc?locale=en-US': { body: { properties } } })), { properties });
+  assert.equal(parseHome(page(sections({ sectionType: 'BANNER', sectionId: 'x' }))), null, 'there is none at the moment');
+  for (const other of [page(sections(giveaway)), page({}), '<html></html>', '', null]) assert.equal(parseHome(other), undefined, 'the page looks different');
+});
+
+test('who is signed in', () => {
+  assert.deepEqual(parseUser({ isLoggedIn: true, username: ' Player ', country: 'TR', selectedCurrency: { code: 'TRY' }, email: 'someone' }), { loaded: true, loggedIn: true, accountName: 'Player', country: 'TR', currency: 'TRY' });
+  assert.equal(parseUser({ isLoggedIn: false }).loggedIn, false);
+  assert.deepEqual(parseUser(null), { loaded: false });
 });
 
 test('addresses and pictures', () => {
@@ -86,21 +102,32 @@ const order = (over) => ({
   ...over,
 });
 
+const games = ['1', '2'].map((key) => ({ key, url: gameUrl(`game_${key}`) }));
+
 test('an order is completed only when GOG calls it free, its total is 0 and nothing else is in it', () => {
-  assert.deepEqual(checkOrder(order(), ['1', '2']), { ok: true, checksum: 'c1', ids: ['1', '2'] });
-  assert.deepEqual(checkOrder(order({ itemsInCart: [{ id: 1 }] }), ['1', '2']).ids, ['1'], 'what GOG left out is reported');
-  const code = (over, ids = ['1', '2']) => checkOrder(order(over), ids).code;
+  assert.deepEqual(checkOrder(order(), games), { ok: true, checksum: 'c1', ids: ['1', '2'] });
+  assert.deepEqual(checkOrder(order({ itemsInCart: [{ id: 1 }] }), games).ids, ['1'], 'what GOG left out is reported');
+  const code = (over, wanted = games) => checkOrder(order(over), wanted).code;
   assert.equal(code({ orderSummary: { total: '9.99', totalRaw: { value: 999 } } }), 'notFree');
   assert.equal(code({ orderSummary: { total: '0.00' } }), 'notFree', 'a total that cannot be read is not 0');
   assert.equal(code({ orderSummary: { totalRaw: { value: '0' } } }), 'notFree');
   assert.equal(code({ orderFlags: { isFree: false } }), 'notFree');
   assert.equal(code({ orderFlags: undefined }), 'notFree');
-  assert.equal(code({}, ['1']), 'otherItems');
+  assert.equal(code({}, games.slice(0, 1)), 'otherItems');
   assert.equal(code({ gift: { giftStatus: 'forced' } }), 'owned');
   assert.equal(code({ itemsInCart: [] }), 'unreadable');
   assert.equal(code({ checksum: '' }), 'unreadable');
-  assert.equal(checkOrder(null, ['1']).code, 'unreadable');
-  assert.deepEqual(checkOrder(order({ checkoutMessages: [{ level: 'ERROR', message: 'Not here' }] }), ['1', '2']), { ok: false, code: 'refused', message: 'Not here' });
+  assert.equal(checkOrder(null, games).code, 'unreadable');
+  assert.deepEqual(checkOrder(order({ checkoutMessages: [{ level: 'ERROR', message: 'Not here' }] }), games), { ok: false, code: 'refused', message: 'Not here', needBase: [] });
+});
+
+test('the games that keep an order back because they need another one', () => {
+  const message = (slug) => `Please note that you are required to own <a href="/en/game/base">Base</a> on GOG.com to be able to purchase and play <a href="https://www.gog.com/en/game/${slug}">Rock &amp; Roll</a>`;
+  const refused = (...messages) => checkOrder(order({ checkoutMessages: messages.map((m) => ({ level: 'ERROR', message: m })) }), games);
+  const answer = refused(message('game_2'), message('game_2'));
+  assert.deepEqual([answer.code, answer.needBase], ['refused', [games[1]]]);
+  assert.equal(answer.message, 'Please note that you are required to own Base on GOG.com to be able to purchase and play Rock & Roll');
+  assert.deepEqual(refused(message('something_else'), 'You are required to own something', message('game_1').replace('required', 'asked')).needBase, []);
 });
 
 test('how far an order is', () => {
@@ -115,7 +142,6 @@ test('answers to requests that add something', () => {
   assert.equal(kind({ ok: true, status: 200, json: {} }), 'ok');
   assert.equal(kind({ ok: false, status: 409, json: { message: 'Already claimed' } }), 'owned');
   assert.equal(kind({ ok: false, status: 401, json: { message: 'Unauthorized' } }), 'auth');
-  assert.equal(kind({ ok: false, status: 0, error: 'token_missing' }), 'auth');
   assert.equal(kind({ ok: false, status: 423 }), 'pending');
   assert.equal(kind({ ok: false, status: 429 }), 'retry');
   assert.equal(kind({ ok: false, status: 0, error: 'Failed to fetch' }), 'retry');

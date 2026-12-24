@@ -184,7 +184,12 @@ function renderEpic(s) {
 function renderFab(s) {
   renderGames('fab', s.fabLimited);
   const scan = s.settings.claimMode === 'all' && s.fabScan;
-  renderFoot('fab', scan && (scan.fullScanDone ? t('popup.scanDone', { date: dateTime(scan.lastFullScanAt) }) : t('popup.scanning')));
+  const underWay = scan && !scan.fullScanDone;
+  renderFoot(
+    'fab',
+    underWay && scan.total && t('popup.scanProgress', { done: Math.max(0, scan.total - scan.left), total: scan.total }),
+    scan && (underWay ? t('popup.scanning') : t('popup.scanDone', { date: dateTime(scan.lastFullScanAt) })),
+  );
 
   const failed = Array.isArray(s.fabFailed) ? s.fabFailed : [];
   redraw(stores.fab.failed, failed, () => {
