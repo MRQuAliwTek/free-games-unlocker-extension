@@ -1,10 +1,14 @@
-// Functions injected into store.epicgames.com / www.fab.com tabs with
-// chrome.scripting.executeScript. They are serialized, so each one must be
-// completely self-contained: no imports, no references to outer variables.
-// They never throw; failures are returned as data.
+// Functions injected into the stores' tabs with chrome.scripting.executeScript.
+// They are serialized, so each one must be completely self-contained: no
+// imports, no references to outer variables. They never throw; failures are
+// returned as data.
 
-// Generic same-origin fetch executed in the page context, so cookies, the
-// Origin/Referer headers and Cloudflare clearance are the site's own.
+// Generic fetch executed in the page context, so cookies, the Origin/Referer
+// headers and Cloudflare clearance are the site's own.
+//   tokenHeaders: { header: { selector | global, prefix } } fills a header with
+//     a token of the page (a form field or a variable); it stays in the page.
+//   grab: { name: regular expression } returns those pieces of a long page.
+//   anonymous: sends no cookies (for services that answer only such requests).
 export async function pageFetch(url, opts) {
   try {
     const o = opts || {};
@@ -22,6 +26,13 @@ export async function pageFetch(url, opts) {
       if (token) headers['X-CSRFToken'] = token;
       else if (o.requireCsrf) return { ok: false, status: 0, error: 'csrf_missing', json: null };
     }
+    for (const name of Object.keys(o.tokenHeaders || {})) {
+      const from = o.tokenHeaders[name];
+      const field = from.selector && document.querySelector(from.selector);
+      const token = from.global ? window[from.global] : field && field.value;
+      if (typeof token !== 'string' || !token) return { ok: false, status: 0, error: 'token_missing', json: null };
+      headers[name] = (from.prefix || '') + token;
+    }
     let body;
     if (o.form) {
       body = new FormData();
@@ -38,7 +49,7 @@ export async function pageFetch(url, opts) {
       method: o.method || 'GET',
       headers,
       body,
-      credentials: 'include',
+      credentials: o.anonymous ? 'omit' : 'include',
       signal: controller.signal,
     });
     clearTimeout(timer);
@@ -49,8 +60,14 @@ export async function pageFetch(url, opts) {
     } catch (e) {
       json = null;
     }
-    // Cloudflare marks its interstitial with this header (any language).
-    const challenge = res.headers.get('cf-mitigated') === 'challenge' || (json === null && /challenge-platform|_cf_chl_opt|cf-chl-/i.test(text));
+    // Cloudflare marks its interstitial with this header (any language). Its
+    // scripts are on ordinary pages too, so they only count on a refusal.
+    const challenge = res.headers.get('cf-mitigated') === 'challenge' || (json === null && !res.ok && /challenge-platform|_cf_chl_opt|cf-chl-/i.test(text));
+    const found = {};
+    for (const name of Object.keys(o.grab || {})) {
+      const m = new RegExp(o.grab[name], 'i').exec(text);
+      found[name] = m ? (m[1] || m[0]).slice(0, 200) : null;
+    }
     return {
       ok: res.ok,
       status: res.status,
@@ -58,6 +75,7 @@ export async function pageFetch(url, opts) {
       challenge,
       json,
       text: json === null ? text.slice(0, 500) : null,
+      found,
     };
   } catch (e) {
     return { ok: false, status: 0, error: String((e && e.message) || e), json: null };
@@ -230,4 +248,89 @@ export function epicCheckoutFrames() {
     }
   }
   return [...new Set(out)].slice(0, 3);
+}
+
+// GOG's home page: login state, country, and the giveaway of the day. The page
+// holds the data of its sections as JSON; `sections` is null when that is gone.
+export async function gogPageInfo(waitMs) {
+  const limit = Date.now() + (waitMs || 15000);
+  const known = () => typeof window.gogAccessToken === 'string' || typeof window.gogAccessTokenNotAvailable !== 'undefined';
+  while (Date.now() < limit && !known()) await new Promise((r) => setTimeout(r, 400));
+
+  let user = null;
+  try {
+    const res = await fetch('/userData.json', { credentials: 'include', headers: { Accept: 'application/json' } });
+    user = res.ok ? await res.json() : null;
+  } catch (e) {
+    user = null;
+  }
+
+  let sections = null;
+  let giveaway = null;
+  try {
+    const node = document.getElementById('gogcom-store-state');
+    let source = node && node.textContent;
+    if (!source) {
+      const html = await (await fetch('/en/', { credentials: 'include' })).text();
+      source = (html.match(/<script id="gogcom-store-state" type="application\/json">([\s\S]*?)<\/script>/) || [])[1];
+    }
+    const state = JSON.parse(source);
+    const keys = Object.keys(state);
+    const page = keys.find((k) => /\/v1\/pages\/[^/?]+(\?|$)/.test(k));
+    const list = page && state[page].body && state[page].body.sections;
+    if (Array.isArray(list)) {
+      sections = list.length;
+      const section = list.find((x) => x && x.sectionType === 'GIVEAWAY_SECTION');
+      const key = section && keys.find((k) => k.split('?')[0].endsWith('/sections/' + section.sectionId));
+      const p = key && state[key].body && state[key].body.properties;
+      if (p) giveaway = { endDate: p.endDate || null, product: p.product || null };
+      else if (section) sections = null; // announced, but its data is not where it used to be
+    }
+  } catch (e) {
+    sections = null;
+  }
+  return {
+    loaded: !!user,
+    loggedIn: !!user && user.isLoggedIn === true,
+    accountName: user && typeof user.username === 'string' ? user.username.slice(0, 60) : null,
+    country: user && typeof user.country === 'string' ? user.country : null,
+    currency: user && user.selectedCurrency && typeof user.selectedCurrency.code === 'string' ? user.selectedCurrency.code : null,
+    sections,
+    giveaway,
+    title: document.title.slice(0, 80),
+  };
+}
+
+// IndieGala's freebies page: login state and the cards on it.
+export async function indiegalaPageInfo(waitMs) {
+  const limit = Date.now() + (waitMs || 15000);
+  const cards = () => Array.from(document.querySelectorAll('.products-col-inner'));
+  const token = () => document.querySelector('input[name="csrfmiddlewaretoken"]');
+  while (Date.now() < limit && !(token() && cards().length)) await new Promise((r) => setTimeout(r, 400));
+  const scripts = Array.from(document.scripts, (s) => (s.src ? '' : s.textContent)).join('\n');
+  const logged = scripts.match(/userIsLogged\s*=\s*(true|false)/i);
+  return {
+    loaded: !!token() && !!logged,
+    challenge: !token() && !!(window._cf_chl_opt || document.querySelector('script[src*="/cdn-cgi/challenge-platform/"], #challenge-form, .cf-turnstile')),
+    loggedIn: !!logged && logged[1].toLowerCase() === 'true',
+    cards: cards().map((card) => {
+      const link = card.querySelector('a.fit-click, a[href]');
+      const title = card.querySelector('.product-title');
+      const img = card.querySelector('img');
+      return {
+        url: link ? link.href : '',
+        title: title ? title.textContent.trim().slice(0, 200) : '',
+        image: img ? img.getAttribute('data-img-src') || img.getAttribute('src') || '' : '',
+      };
+    }),
+    title: document.title.slice(0, 80),
+  };
+}
+
+// Prime Gaming's claims page: ready once the token of its requests is there.
+export async function primePageInfo(waitMs) {
+  const limit = Date.now() + (waitMs || 15000);
+  const token = () => document.querySelector('input[name="csrf-key"]');
+  while (Date.now() < limit && !token()) await new Promise((r) => setTimeout(r, 400));
+  return { loaded: !!token(), host: location.hostname, title: document.title.slice(0, 80) };
 }

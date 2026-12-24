@@ -5,8 +5,9 @@
 // All requests run inside a fab.com tab.
 
 import { FAB } from './constants.js';
-import { addLog, read, write, update, setAttention, clearAttention } from './storage.js';
-import { execInTab, navigate, notify, waitForLoad, tabWhere } from './browser.js';
+import { addLog, read, write, update, clearAttention } from './storage.js';
+import { execInTab, navigate, waitForLoad, tabWhere } from './browser.js';
+import { askUser, requireLogin, requireCheck } from './attention.js';
 import { pageFetch, fabConfigSnippet, fabListingCta } from './page-functions.js';
 import { startCheckoutJob, checkoutJobOfTab } from './checkout.js';
 import {
@@ -26,7 +27,6 @@ import {
 import { sleep, jitter, chunk, parseDate, errorMessage } from './util.js';
 import { t } from './i18n.js';
 import { describeCheckout, kindLabel } from './messages.js';
-import { PLATFORM_NAMES } from './constants.js';
 
 const CSRF = [FAB.CSRF_COOKIE, 'csrftoken'];
 const FAIL_RETRY_MS = 24 * 3600e3;
@@ -43,14 +43,6 @@ function addResultText(k) {
 
 function looksLikeChallenge(r) {
   return !!(r && (r.challenge || (r.text && /just a moment|bir dakika|cf-chl|challenge-platform/i.test(r.text))));
-}
-
-async function requireFab(ctx, kind, msg, notifyText) {
-  await setAttention('fab', { kind, msg });
-  await addLog('warn', 'fab', msg);
-  if (ctx.settings.notifyOnAttention) {
-    await notify('fgu-attn-fab', t('notify.attnTitle', { name: PLATFORM_NAMES.fab }), notifyText || msg, { requireInteraction: true });
-  }
 }
 
 export async function runFab(ctx) {
@@ -89,7 +81,7 @@ export async function runFab(ctx) {
       me = await whoAmI();
     }
     if (looksLikeChallenge(me)) {
-      await requireFab(ctx, 'challenge', t('attn.fab.challenge'));
+      await requireCheck(ctx);
       summary.stopped = 'challenge';
       return summary;
     }
@@ -123,7 +115,7 @@ export async function runFab(ctx) {
     }
 
     if (me.status === 401 || me.status === 403) {
-      await requireFab(ctx, 'login', t('attn.fab.login'), t('notify.loginBody.fab'));
+      await requireLogin(ctx, 'attn.fab.login');
       summary.stopped = 'login';
       return summary;
     }
@@ -166,7 +158,7 @@ export async function runFab(ctx) {
         const r = await request(buildStatesUrl(part));
         if (r && (r.status === 401 || r.status === 403)) {
           stop = 'auth';
-          await requireFab(ctx, 'login', t('attn.fab.session'));
+          await requireLogin(ctx, 'attn.fab.session');
           return null;
         }
         const map = r && r.ok ? parseStates(r.json) : null;
@@ -207,12 +199,12 @@ export async function runFab(ctx) {
       if (k.kind === 'rate') return 'stopped';
       if (k.kind === 'terms') {
         stop = 'terms';
-        await requireFab(ctx, 'terms', t('attn.fab.terms'));
+        await askUser(ctx, { kind: 'terms', key: 'attn.fab.terms' });
         return 'stopped';
       }
       if (k.kind === 'auth') {
         stop = 'auth';
-        await requireFab(ctx, 'login', t('attn.fab.auth', { detail: addResultText(k) || 'HTTP 403' }));
+        await askUser(ctx, { kind: 'login', key: 'attn.fab.auth', params: { detail: addResultText(k) || 'HTTP 403' } });
         return 'stopped';
       }
       return null;
@@ -280,7 +272,7 @@ export async function runFab(ctx) {
       }
       if (res.status === 'login_required') {
         stop = 'auth';
-        await requireFab(ctx, 'login', t('attn.fab.checkoutLogin'));
+        await requireLogin(ctx, 'attn.fab.checkoutLogin');
         return 'stopped';
       }
       if (res.status === 'needs_user_timeout') {

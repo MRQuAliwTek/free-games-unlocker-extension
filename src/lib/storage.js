@@ -1,7 +1,7 @@
 // chrome.storage.local helpers with per-key serialization, the user's consent,
 // settings, log and the per-item claim history.
 
-import { DEFAULT_SETTINGS, LOG_LIMIT, RETRY_AFTER, ST, FAILED_BACKOFF_AFTER, FAILED_LONG_BACKOFF, CLAIM_MODES, LEGACY_SETTING_KEYS } from './constants.js';
+import { DEFAULT_SETTINGS, PLATFORMS, FIRST_PLATFORMS, LOG_LIMIT, RETRY_AFTER, ST, FAILED_BACKOFF_AFTER, FAILED_LONG_BACKOFF, CLAIM_MODES, LEGACY_SETTING_KEYS } from './constants.js';
 import { deepMerge, clampNumber, isPlainObject } from './util.js';
 import { LANGUAGE_CODES } from './i18n.js';
 
@@ -38,16 +38,24 @@ export function update(key, fallback, mutator) {
 
 /* ------------------------------ consent ------------------------------- */
 
-// Nothing runs before the user has agreed on the settings page to what the
-// extension uses (the stores require this). Versions before 1.4 did not ask:
-// where one of them has already run, the extension carries on.
-export async function hasConsent() {
+// No store is touched before the user has agreed on the settings page to what
+// the extension does there (the extension stores require this). A consent names
+// the stores it is about; one from before version 1.6 is about the first three.
+// Versions before 1.4 did not ask at all: where one of them has already run,
+// the extension carries on with those three.
+export async function consentedStores() {
   const { consent, run } = await area().get(['consent', 'run']);
-  return !!consent || !!(run && run.lastFinishedAt);
+  if (consent && Array.isArray(consent.stores)) return PLATFORMS.filter((p) => consent.stores.includes(p));
+  return consent || (run && run.lastFinishedAt) ? [...FIRST_PLATFORMS] : [];
 }
 
+export async function hasConsent() {
+  return (await consentedStores()).length > 0;
+}
+
+// Agreeing is about every store of this version.
 export function giveConsent() {
-  return write('consent', { at: Date.now() });
+  return write('consent', { at: Date.now(), stores: PLATFORMS });
 }
 
 /* --------------------------- account names ---------------------------- */
@@ -124,12 +132,19 @@ export function sanitizeSettings(s) {
   st.maxClaimsPerRun = Math.round(clampNumber(st.maxClaimsPerRun, 0, 25, d.steam.maxClaimsPerRun));
   st.maxPagesPerRun = Math.round(clampNumber(st.maxPagesPerRun, 1, 100, d.steam.maxPagesPerRun));
   st.rescanDays = clampNumber(st.rescanDays, 1, 90, d.steam.rescanDays);
+
+  const g = out.gog;
+  for (const k of ['enabled', 'giveaways', 'demos']) g[k] = !!g[k];
+  g.maxClaimsPerRun = Math.round(clampNumber(g.maxClaimsPerRun, 0, 100, d.gog.maxClaimsPerRun));
+
+  out.indiegala.enabled = !!out.indiegala.enabled;
+  out.prime.enabled = !!out.prime.enabled;
   return out;
 }
 
 /* -------------------------------- log --------------------------------- */
 
-// level: info | success | warn | error ; platform: epic | fab | system
+// level: info | success | warn | error ; platform: one of PLATFORMS | system
 export function addLog(level, platform, msg, extra = {}) {
   const entry = { ts: Date.now(), level, platform, msg, ...extra };
   return update('log', [], (log) => {

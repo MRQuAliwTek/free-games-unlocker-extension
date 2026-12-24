@@ -37,12 +37,46 @@ export const STEAM = {
   SEARCH_PAGE_SIZE: 100,
 };
 
-export const PLATFORMS = ['epic', 'fab', 'steam'];
-export const PLATFORM_NAMES = { epic: 'Epic Games', fab: 'Fab', steam: 'Steam' };
+export const GOG = {
+  ORIGIN: 'https://www.gog.com',
+  HOME: 'https://www.gog.com/en/',
+  LOGIN_PAGE: 'https://www.gog.com/en/#openlogin',
+  CATALOG: 'https://catalog.gog.com/v1/catalog',
+  CHECKOUT: 'https://api.gog.com/v1/checkout',
+  ORDER_SIZE: 10, // GOG confirms every order by mail, so free games are ordered together
+  PAGE_SIZE: 100,
+  MAX_PAGES: 20,
+  CATALOG_CACHE_MS: 24 * 3600e3,
+};
+
+export const INDIEGALA = {
+  ORIGIN: 'https://freebies.indiegala.com',
+  HOME: 'https://freebies.indiegala.com/',
+  LOGIN_PAGE: 'https://www.indiegala.com/login',
+};
+
+export const PRIME = {
+  HOME: 'https://luna.amazon.com/claims/home',
+  // Amazon sends some countries to a Luna address of their own.
+  HOSTS: ['com', 'ca', 'co.uk', 'com.be', 'com.br', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'se'].map((end) => `luna.amazon.${end}`),
+};
+
+export const PLATFORMS = ['epic', 'fab', 'steam', 'gog', 'indiegala', 'prime'];
+export const PLATFORM_NAMES = { epic: 'Epic Games', fab: 'Fab', steam: 'Steam', gog: 'GOG', indiegala: 'IndieGala', prime: 'Prime Gaming' };
+
+// The stores that a consent given before version 1.6 is about.
+export const FIRST_PLATFORMS = ['epic', 'fab', 'steam'];
 
 // Where the popup's cover pictures may come from: the domain each store keeps
 // its own pictures on. The manifest's content security policy allows no other.
-export const PICTURE_DOMAINS = { epic: 'epicgames.com', fab: 'fab.com', steam: 'steamstatic.com' };
+export const PICTURE_DOMAINS = {
+  epic: 'epicgames.com',
+  fab: 'fab.com',
+  steam: 'steamstatic.com',
+  gog: 'gog-statics.com',
+  indiegala: 'indiegalacdn.com',
+  prime: 'media-amazon.com',
+};
 
 // What to claim: only what is free through a time-limited 100% discount
 // (giveaways), or every free item (giveaways included).
@@ -107,6 +141,18 @@ export const DEFAULT_SETTINGS = {
     maxClaimsPerRun: 20,    // free licenses per run (Steam allows ~30 per 1.5 h)
     maxPagesPerRun: 10,     // 'all' mode: search pages (100 games each) per run
     rescanDays: 14,
+  },
+  gog: {
+    enabled: true,
+    giveaways: true,        // taking one means agreeing to GOG's marketing mails
+    demos: false,           // 'all' mode: demos too
+    maxClaimsPerRun: 20,    // 'all' mode: free games per run
+  },
+  indiegala: {
+    enabled: true,
+  },
+  prime: {
+    enabled: true,
   },
 };
 

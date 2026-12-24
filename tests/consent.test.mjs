@@ -1,8 +1,10 @@
 // Before the user has agreed on the settings page nothing may run: no store
 // page is opened and no request is sent, whatever wakes the extension up. The
-// real service worker runs here against a stand-in for the browser's APIs.
+// same goes for a store that a later version adds. The real service worker
+// runs here against a stand-in for the browser's APIs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { PLATFORMS } from '../src/lib/constants.js';
 
 /* ------------------------ stand-in for the browser --------------------- */
 
@@ -18,6 +20,9 @@ const storageArea = () => {
     async set(values) {
       Object.assign(area.data, structuredClone(values));
     },
+    async remove(keys) {
+      for (const k of [keys].flat()) delete area.data[k];
+    },
   };
   return area;
 };
@@ -26,10 +31,23 @@ const session = storageArea();
 const alarms = new Map();
 let opened = []; // everything that left the extension: tabs and requests
 let badge = '';
+let notified = [];
 // What the store pages answer: they loaded, but nobody is signed in.
 const PAGES = {
   epicPageInfo: { navFound: true, loggedIn: false },
   steamPageInfo: { storeLoaded: true, loggedIn: false },
+  gogPageInfo: { loaded: true, loggedIn: false, sections: 9, giveaway: null },
+  indiegalaPageInfo: { loaded: true, loggedIn: false, cards: [] },
+  primePageInfo: { loaded: true, host: 'luna.amazon.com' },
+  pageFetch: (url) => (url === '/graphql' ? { ok: true, status: 200, json: { data: { currentUser: { isSignedIn: false }, games: { items: [] } } } } : { ok: false, status: 401 }),
+};
+const HOSTS = {
+  epic: 'store.epicgames.com',
+  fab: 'www.fab.com',
+  steam: 'store.steampowered.com',
+  gog: 'www.gog.com',
+  indiegala: 'freebies.indiegala.com',
+  prime: 'luna.amazon.com',
 };
 
 globalThis.fetch = async (url) => {
@@ -58,9 +76,14 @@ globalThis.chrome = {
     getAll: async () => [{ id: 1, incognito: false }],
     onCreated: event('window'),
   },
-  scripting: { executeScript: async ({ func }) => [{ result: PAGES[func.name] ?? { status: 401, ok: false } }] },
+  scripting: {
+    executeScript: async ({ func, args = [] }) => {
+      const answer = PAGES[func.name];
+      return [{ result: typeof answer === 'function' ? answer(...args) : answer }];
+    },
+  },
   action: { setBadgeText: async ({ text }) => (badge = text), setBadgeBackgroundColor: async () => {} },
-  notifications: { create: async () => {}, onClicked: event('notification') },
+  notifications: { create: async (id) => notified.push(id), onClicked: event('notification') },
   runtime: {
     id: 'self',
     getURL: (path) => `chrome-extension://self/${path}`,
@@ -77,8 +100,8 @@ globalThis.chrome = {
 await import('../src/background.js');
 
 // The popup and the settings page talk to the service worker like this.
-const send = (type) =>
-  new Promise((resolve) => listeners.message({ type }, { id: 'self', url: 'chrome-extension://self/ui/options.html' }, resolve));
+const send = (type, more = {}) =>
+  new Promise((resolve) => listeners.message({ type, ...more }, { id: 'self', url: 'chrome-extension://self/ui/options.html' }, resolve));
 const settle = () => new Promise((r) => setTimeout(r, 30));
 async function until(check) {
   for (let i = 0; i < 200 && !(await check()); i++) await settle();
@@ -89,8 +112,11 @@ function startWith(data) {
   session.data = {};
   alarms.clear();
   opened = [];
+  notified = [];
 }
 const outside = () => opened.filter((x) => x !== 'settings page');
+const visited = () => PLATFORMS.filter((p) => outside().some((url) => new URL(url).host === HOSTS[p]));
+const finished = () => until(async () => !(await send('ui:getStatus')).busy);
 
 /* --------------------------------- tests ------------------------------- */
 
@@ -117,39 +143,103 @@ test('a new installation opens the settings page and does nothing else until the
 test('agreeing starts the first run and the schedule', async () => {
   startWith({});
   session.data = { 'account:epic': 'Someone', 'account:steam': 'Someone' }; // signed out since
-  assert.deepEqual(await send('ui:consent'), { started: true, platforms: ['epic', 'fab', 'steam'] });
+  assert.deepEqual(await send('ui:consent'), { started: true, platforms: PLATFORMS });
   assert.ok(local.data.consent.at > Date.now() - 5000, 'the time of the consent is kept');
+  assert.deepEqual(local.data.consent.stores, PLATFORMS, 'and which stores it is about');
   assert.ok(alarms.has('periodic'));
-  await until(async () => !(await send('ui:getStatus')).busy);
-  for (const store of ['store.epicgames.com', 'www.fab.com', 'store.steampowered.com']) {
-    assert.ok(outside().some((url) => new URL(url).host === store), `${store} was opened`);
-  }
+  await finished();
+  assert.deepEqual(visited(), PLATFORMS);
   const status = await send('ui:getStatus');
   assert.equal(status.consent, true);
+  assert.deepEqual(status.newStores, []);
   assert.deepEqual([status.epicAccount, status.steamAccount], [null, null], 'names of signed-out accounts are gone');
+  for (const p of PLATFORMS) assert.equal(status.attention[p].kind, 'login', `${p} asks for a sign-in`);
+  assert.deepEqual([...new Set(notified)], ['fgu-login'], 'one notification for all of them');
+});
+
+test('a run that the user starts replaces the one that was planned', async () => {
+  startWith({ consent: { at: 1, stores: PLATFORMS } });
+  await listeners.installed({ reason: 'update', previousVersion: '1.6.0' });
+  assert.ok(alarms.has('kickoff'), 'an update plans a run');
+  assert.deepEqual((await send('ui:runNow', { only: 'fab' })).platforms, ['fab']);
+  assert.ok(alarms.has('kickoff'), 'the other stores still wait for it');
+  await finished();
+  assert.deepEqual((await send('ui:runNow')).platforms, PLATFORMS);
+  assert.ok(!alarms.has('kickoff'), 'all of them have just been started');
+  await finished();
+});
+
+test('stores that a new version adds wait until the user has agreed to them', async () => {
+  startWith({ consent: { at: 1 } }); // given to 1.4 or 1.5, which had three stores
+  await listeners.installed({ reason: 'update', previousVersion: '1.5.0' });
+  assert.deepEqual((await send('ui:runNow')).platforms, ['epic', 'fab', 'steam']);
+  await finished();
+  assert.deepEqual(visited(), ['epic', 'fab', 'steam']);
+  assert.deepEqual(await send('ui:runNow', { only: 'gog' }), { started: false, reason: 'nothing' });
+  let status = await send('ui:getStatus');
+  assert.deepEqual([status.newStores, status.newStoresHidden], [['gog', 'indiegala', 'prime'], false]);
+
+  await send('ui:hideNewStores');
+  status = await send('ui:getStatus');
+  assert.deepEqual([status.newStores.length, status.newStoresHidden], [3, true], 'hiding the note is no consent');
+
+  opened = [];
+  assert.deepEqual((await send('ui:consent')).platforms, PLATFORMS);
+  await finished();
+  assert.deepEqual(visited(), PLATFORMS);
+  assert.deepEqual((await send('ui:getStatus')).newStores, []);
+});
+
+test('a store that is switched off is left alone', async () => {
+  startWith({ consent: { at: 1, stores: PLATFORMS }, attention: { gog: { kind: 'login' } } });
+  await send('ui:saveSettings', { patch: { gog: { enabled: false }, prime: { enabled: false } } });
+  assert.equal(local.data.attention.gog, null, 'and does not ask for a sign-in any more');
+  assert.deepEqual(await send('ui:runNow', { only: 'gog' }), { started: false, reason: 'nothing' });
+  assert.deepEqual((await send('ui:runNow')).platforms, ['epic', 'fab', 'steam', 'indiegala']);
+  await finished();
+  assert.deepEqual(visited(), ['epic', 'fab', 'steam', 'indiegala']);
+});
+
+test('resetting a store forgets its items, but no code that is still to be redeemed', async () => {
+  const items = Object.fromEntries(PLATFORMS.filter((p) => p !== 'fab').map((p) => [`${p}:items`, { x: { t: 'X', s: 'claimed', at: 1, n: 0 } }]));
+  const codes = { x: { title: 'X', store: 'GOG', url: 'https://luna.amazon.com/', code: 'ABCD-EFGH', at: 1 } };
+  startWith({ consent: { at: 1, stores: PLATFORMS }, ...items, 'fab:state': { failed: { x: {} } }, 'steam:state': { activations: [1], scan: {} }, 'gog:catalog': {}, 'gog:scan': {}, 'prime:codes': codes });
+  for (const platform of PLATFORMS) assert.deepEqual(await send('ui:reset', { platform }), { ok: true }, platform);
+  const left = Object.keys(local.data).filter((k) => k.includes(':'));
+  assert.deepEqual(left.sort(), ['prime:codes', 'steam:state']);
+  assert.deepEqual(local.data['steam:state'], { activations: [1], cooldownUntil: 0 }, 'the limit of Steam is not forgotten either');
+
+  assert.equal((await send('ui:getStatus')).primeCodes[0].code, 'ABCD-EFGH');
+  await send('ui:codeDone', { key: 'x' });
+  assert.deepEqual((await send('ui:getStatus')).primeCodes, []);
+  assert.doesNotMatch(JSON.stringify(local.data), /ABCD-EFGH/);
+  assert.equal((await send('ui:reset', { platform: 'other' })).error, 'unknown store');
 });
 
 test('an installation that an earlier version has already run carries on without asking', async () => {
   startWith({ run: { lastFinishedAt: 1 }, state: { epicAccount: 'Someone', steamAccount: 'Someone', unseenClaims: 2 } });
   await listeners.installed({ reason: 'update', previousVersion: '1.3.4' });
-  assert.equal((await send('ui:getStatus')).consent, true);
+  const status = await send('ui:getStatus');
+  assert.equal(status.consent, true);
+  assert.deepEqual(status.newStores, ['gog', 'indiegala', 'prime'], 'with the stores that it knew');
   assert.deepEqual([...alarms.keys()].sort(), ['kickoff', 'periodic']);
   assert.deepEqual(opened, [], 'the settings page does not open');
   assert.deepEqual(local.data.state, { unseenClaims: 2 }, 'account names are removed from the disk');
 });
 
 test('account names are never written to the disk', async () => {
-  startWith({ consent: { at: 1 } });
-  const { epicPageInfo, steamPageInfo } = PAGES;
+  startWith({ consent: { at: 1, stores: PLATFORMS } });
+  const { epicPageInfo, steamPageInfo, gogPageInfo } = PAGES;
   PAGES.epicPageInfo = { navFound: true, loggedIn: true, displayName: 'EpicName' };
   PAGES.steamPageInfo = { storeLoaded: true, loggedIn: true, accountName: 'SteamName' };
+  PAGES.gogPageInfo = { ...gogPageInfo, loggedIn: true, accountName: 'GogName' };
   try {
     await send('ui:runNow');
-    await until(async () => !(await send('ui:getStatus')).busy);
+    await finished();
     const status = await send('ui:getStatus');
-    assert.deepEqual([status.epicAccount, status.steamAccount], ['EpicName', 'SteamName']);
-    assert.doesNotMatch(JSON.stringify(await send('ui:export')), /EpicName|SteamName/);
+    assert.deepEqual([status.epicAccount, status.steamAccount, status.gogAccount], ['EpicName', 'SteamName', 'GogName']);
+    assert.doesNotMatch(JSON.stringify(await send('ui:export')), /EpicName|SteamName|GogName/);
   } finally {
-    Object.assign(PAGES, { epicPageInfo, steamPageInfo });
+    Object.assign(PAGES, { epicPageInfo, steamPageInfo, gogPageInfo });
   }
 });

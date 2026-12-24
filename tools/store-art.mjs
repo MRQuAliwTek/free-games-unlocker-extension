@@ -2,6 +2,9 @@
 const YELLOW = '#ffd23f';
 const PINK = '#ff6f91';
 const BLUE = '#4fbfff';
+const VIOLET = '#b794ff';
+const GREEN = '#56d68c';
+const ORANGE = '#ff9f52';
 const INK = '#15161d';
 
 const LOCKPAD = `<path d="M43 46v-5a21 21 0 0 1 42 0v29" fill="none" stroke="${INK}" stroke-width="11.5" stroke-linecap="round"/><rect x="19" y="57" width="90" height="50" rx="22" fill="${INK}"/><path fill="#fff" d="M42.9 69.5h4.2a2.4 2.4 0 0 1 2.4 2.4v5.6h5.6a2.4 2.4 0 0 1 2.4 2.4v4.2a2.4 2.4 0 0 1-2.4 2.4h-5.6v5.6a2.4 2.4 0 0 1-2.4 2.4h-4.2a2.4 2.4 0 0 1-2.4-2.4v-5.6h-5.6a2.4 2.4 0 0 1-2.4-2.4v-4.2a2.4 2.4 0 0 1 2.4-2.4h5.6v-5.6a2.4 2.4 0 0 1 2.4-2.4z"/><circle cx="91" cy="76" r="6" fill="${PINK}"/><circle cx="76.5" cy="88" r="6" fill="${BLUE}"/>`;
@@ -36,9 +39,12 @@ export const SCENE_ART = [
   {
     ground: YELLOW,
     props:
-      coverCard('tidewick', 'left:32px;top:548px;width:276px;transform:rotate(-9deg)', chip('E', YELLOW)) +
-      coverCard('quillbrook', 'left:216px;top:500px;width:276px;transform:rotate(-1deg)', chip('F', PINK)) +
-      coverCard('orbit', 'left:404px;top:556px;width:276px;transform:rotate(8deg)', chip('S', BLUE)),
+      coverCard('orbit', 'left:34px;top:650px;width:236px;transform:rotate(-5deg)', chip('G', VIOLET)) +
+      coverCard('glasshollow', 'left:240px;top:664px;width:236px;transform:rotate(1deg)', chip('I', GREEN)) +
+      coverCard('sandsail', 'left:442px;top:648px;width:236px;transform:rotate(5deg)', chip('P', ORANGE)) +
+      coverCard('tidewick', 'left:28px;top:496px;width:236px;transform:rotate(-6deg)', chip('E', YELLOW)) +
+      coverCard('quillbrook', 'left:236px;top:508px;width:236px;transform:rotate(-1deg)', chip('F', PINK)) +
+      coverCard('paperlight', 'left:440px;top:494px;width:236px;transform:rotate(5deg)', chip('S', BLUE)),
   },
   {
     ground: BLUE,
@@ -155,7 +161,7 @@ export const PROMOS = {
           coverCard('rainmantle', 'left:1120px;top:330px;width:330px;transform:rotate(-8deg)') +
           coverCard('quillbrook', 'left:850px;top:158px;width:360px;transform:rotate(-2deg)') +
           lockpad('left:52px;top:24px;width:186px;transform:rotate(-8deg);filter:none') +
-          '<h1>Free Games<br />Unlocker</h1><p>Adds the free games of Epic, Fab and Steam<br />to your library.</p>',
+          '<h1>Free Games<br />Unlocker</h1><p>Adds the free games of Epic, Fab, Steam, GOG,<br />IndieGala and Prime Gaming to your library.</p>',
       ),
   },
 };

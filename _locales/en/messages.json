@@ -4,7 +4,7 @@
     "description": "Name in the browser and the stores, at most 75 characters. \"Free Games Unlocker\" is the brand and stays as it is; other languages add what it does after the dash."
   },
   "extensionDescription": {
-    "message": "Automatically adds free games, DLC and assets from the Epic Games Store, Fab and Steam to your library.",
+    "message": "Adds free games and more from the Epic Games Store, Fab, Steam, GOG, IndieGala and Prime Gaming to your library by itself.",
     "description": "Short description in the browser and the stores, at most 132 characters."
   }
 }

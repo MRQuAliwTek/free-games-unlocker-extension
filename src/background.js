@@ -1,6 +1,6 @@
 // Service worker entry point: wires browser events to the runner.
 
-import { ALARMS, DEFAULT_SETTINGS } from './lib/constants.js';
+import { ALARMS, DEFAULT_SETTINGS, PLATFORMS } from './lib/constants.js';
 import { read, write, update, addLog, getSettings, hasConsent } from './lib/storage.js';
 import { handleCheckoutMessage, checkoutTabRemoved } from './lib/checkout.js';
 import {
@@ -12,6 +12,7 @@ import {
   handleUiMessage,
   refreshBadge,
   openAttention,
+  openSignIn,
   isBusy,
 } from './lib/runner.js';
 import { applyLanguageSetting, t } from './lib/i18n.js';
@@ -54,7 +55,7 @@ async function forgetSavedAccountNames() {
 // An update usually fixes what made items fail, so their back-off is dropped.
 async function retryFailedAfterUpdate() {
   await update('fab:state', {}, (st) => ({ ...st, failed: {} }));
-  for (const key of ['epic:items', 'steam:items']) {
+  for (const key of ['epic', 'steam', 'gog', 'indiegala', 'prime'].map((p) => `${p}:items`)) {
     await update(key, {}, (items) => {
       for (const [id, rec] of Object.entries(items)) {
         if (rec && rec.s === 'failed') delete items[id];
@@ -123,9 +124,9 @@ chrome.tabs.onRemoved.addListener((tabId) => checkoutTabRemoved(tabId));
 
 chrome.notifications.onClicked.addListener(async (id) => {
   chrome.notifications.clear(id);
-  if (id === 'fgu-attn-epic') return openAttention('epic');
-  if (id === 'fgu-attn-fab') return openAttention('fab');
-  if (id === 'fgu-attn-steam') return openAttention('steam');
+  const store = PLATFORMS.find((p) => id === `fgu-attn-${p}`);
+  if (store) return openAttention(store);
+  if (id === 'fgu-login') return openSignIn();
   if (id === 'fgu-claimed') {
     try {
       await chrome.action.openPopup();

@@ -1,4 +1,4 @@
-import { FAB_CHANNELS } from '../src/lib/constants.js';
+import { FAB_CHANNELS, PLATFORM_NAMES } from '../src/lib/constants.js';
 import { t, LANGUAGES, applyLanguageSetting, translateDom } from '../src/lib/i18n.js';
 import { send, el } from './shared.js';
 
@@ -43,16 +43,16 @@ function renderTexts() {
   for (const text of document.querySelectorAll('[data-needs-mode] .text')) text.dataset.onlyAll = t('opt.onlyAll');
 }
 
-function applyLanguage(setting) {
+async function applyLanguage(setting) {
   if (appliedLanguage === setting) return;
   appliedLanguage = setting;
-  applyLanguageSetting(setting);
+  await applyLanguageSetting(setting);
   translateDom();
   renderTexts();
 }
 
-function fill(settings) {
-  applyLanguage(settings.language);
+async function fill(settings) {
+  await applyLanguage(settings.language);
   for (const input of inputs) {
     const value = getPath(settings, input.dataset.key);
     if (input.type === 'checkbox') input.checked = !!value;
@@ -65,10 +65,13 @@ function fill(settings) {
   }
 }
 
-// Nothing runs before the user has agreed; "Start all now" waits for it too.
-function applyConsent(agreed) {
-  document.getElementById('consent').hidden = agreed;
-  document.getElementById('runNow').disabled = !agreed;
+// A store is not touched before the user has agreed to it, and "Start all now"
+// waits for the first consent too. After an update that brings new stores, only
+// those are asked about.
+function applyConsent({ consent, newStores }) {
+  document.getElementById('consent').hidden = !newStores.length;
+  for (const pick of document.querySelectorAll('.pick')) pick.hidden = !newStores.includes(pick.dataset.platform);
+  document.getElementById('runNow').disabled = !consent;
 }
 
 const startText = (r) => t(r && r.started ? 'opt.started' : r && r.reason === 'nothing' ? 'opt.nothingEnabled' : 'opt.alreadyRunning');
@@ -82,7 +85,7 @@ function readValue(input) {
 async function save(input) {
   const res = await send('ui:saveSettings', { patch: patchFor(input.dataset.key, readValue(input)) });
   if (res && res.settings) {
-    fill(res.settings); // shows the sanitized values (clamped numbers etc.)
+    await fill(res.settings); // shows the sanitized values (clamped numbers etc.)
     toast(t('opt.saved'));
   } else {
     toast(t('opt.saveFailed'));
@@ -91,9 +94,8 @@ async function save(input) {
 
 async function init() {
   const status = await send('ui:getStatus');
-  renderTexts();
-  fill(status.settings);
-  applyConsent(status.consent);
+  await fill(status.settings);
+  applyConsent(status);
   for (const input of inputs) {
     input.addEventListener('change', () => {
       if (input.type !== 'radio' || input.checked) save(input);
@@ -106,23 +108,24 @@ async function init() {
     try {
       const r = await send('ui:consent');
       if (r.error) throw new Error(r.error);
-      applyConsent(true);
+      applyConsent(await send('ui:getStatus'));
       toast(startText(r));
     } catch (e) {
-      agree.disabled = false;
       toast(t('opt.error', { error: e.message }));
+    } finally {
+      agree.disabled = false;
     }
   });
   document.getElementById('runNow').addEventListener('click', async () => toast(startText(await send('ui:runNow'))));
-  const reset = (id, type, confirmKey, doneKey) =>
-    document.getElementById(id).addEventListener('click', async () => {
-      if (!confirm(t(confirmKey))) return;
-      await send(type);
-      toast(t(doneKey));
+  for (const btn of document.querySelectorAll('[data-reset]')) {
+    const platform = btn.dataset.reset;
+    const name = PLATFORM_NAMES[platform];
+    btn.addEventListener('click', async () => {
+      if (!confirm(`${name}: ${t('opt.resetHint')}`)) return;
+      await send('ui:reset', { platform });
+      toast(t('log.reset', { name }));
     });
-  reset('resetFab', 'ui:resetFab', 'opt.confirmResetFab', 'opt.resetFabDone');
-  reset('resetEpic', 'ui:resetEpic', 'opt.confirmResetEpic', 'opt.resetEpicDone');
-  reset('resetSteam', 'ui:resetSteam', 'opt.confirmResetSteam', 'opt.resetSteamDone');
+  }
   document.getElementById('clearLog').addEventListener('click', async () => {
     await send('ui:clearLog');
     toast(t('opt.logCleared'));

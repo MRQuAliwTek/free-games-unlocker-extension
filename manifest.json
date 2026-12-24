@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_extensionName__",
   "short_name": "FG Unlocker",
-  "version": "1.5.0",
+  "version": "1.6.1",
   "description": "__MSG_extensionDescription__",
   "minimum_chrome_version": "116",
   "icons": {
@@ -29,7 +29,7 @@
     "type": "module"
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; img-src 'self' data: https://*.epicgames.com https://*.fab.com https://*.steamstatic.com"
+    "extension_pages": "script-src 'self'; object-src 'none'; img-src 'self' data: https://*.epicgames.com https://*.fab.com https://*.steamstatic.com https://*.gog-statics.com https://*.indiegalacdn.com https://*.media-amazon.com"
   },
   "permissions": [
     "storage",
@@ -43,7 +43,21 @@
     "https://store-site-backend-static.ak.epicgames.com/*",
     "https://payment-website-pci.ol.epicgames.com/*",
     "https://www.fab.com/*",
-    "https://store.steampowered.com/*"
+    "https://store.steampowered.com/*",
+    "https://www.gog.com/*",
+    "https://freebies.indiegala.com/*",
+    "https://luna.amazon.com/*",
+    "https://luna.amazon.ca/*",
+    "https://luna.amazon.co.uk/*",
+    "https://luna.amazon.com.be/*",
+    "https://luna.amazon.com.br/*",
+    "https://luna.amazon.de/*",
+    "https://luna.amazon.es/*",
+    "https://luna.amazon.fr/*",
+    "https://luna.amazon.it/*",
+    "https://luna.amazon.nl/*",
+    "https://luna.amazon.pl/*",
+    "https://luna.amazon.se/*"
   ],
   "content_scripts": [
     {

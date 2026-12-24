@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,6 +33,9 @@
         <a href="#epic">Epic Games Store</a>
         <a href="#fab">Fab</a>
         <a href="#steam">Steam</a>
+        <a href="#gog">GOG</a>
+        <a href="#indiegala">IndieGala</a>
+        <a href="#prime">Prime Gaming</a>
         <a href="#data" data-i18n="opt.data"></a>
       </nav>
       <label class="lang-pick">
@@ -45,11 +48,23 @@
       <section class="consent" id="consent" hidden>
         <h2 data-i18n="consent.title"></h2>
         <p data-i18n="consent.lead"></p>
+        <fieldset class="picks">
+          <legend data-i18n="consent.stores"></legend>
+          <div>
+            <label class="pick" data-platform="epic"><input type="checkbox" data-key="epic.enabled" /> Epic Games Store</label>
+            <label class="pick" data-platform="fab"><input type="checkbox" data-key="fab.enabled" /> Fab</label>
+            <label class="pick" data-platform="steam"><input type="checkbox" data-key="steam.enabled" /> Steam</label>
+            <label class="pick" data-platform="gog"><input type="checkbox" data-key="gog.enabled" /> GOG</label>
+            <label class="pick" data-platform="indiegala"><input type="checkbox" data-key="indiegala.enabled" /> IndieGala</label>
+            <label class="pick" data-platform="prime"><input type="checkbox" data-key="prime.enabled" /> Prime Gaming</label>
+          </div>
+        </fieldset>
         <ul>
           <li data-i18n="consent.reads"></li>
           <li data-i18n="consent.sends"></li>
           <li data-i18n="consent.saves"></li>
           <li data-i18n="consent.runs"></li>
+          <li data-i18n="consent.gog"></li>
         </ul>
         <div class="consent-go">
           <button class="btn primary" id="agree"><span data-i18n="consent.agree"></span></button>
@@ -63,6 +78,9 @@
           <a class="btn" data-platform="epic" href="https://store.epicgames.com/login?lang=en-US" target="_blank" rel="noopener">Epic Games Store <svg class="i"><use href="#i-open" /></svg></a>
           <a class="btn" data-platform="fab" href="https://www.fab.com/" target="_blank" rel="noopener">Fab <svg class="i"><use href="#i-open" /></svg></a>
           <a class="btn" data-platform="steam" href="https://store.steampowered.com/login/" target="_blank" rel="noopener">Steam <svg class="i"><use href="#i-open" /></svg></a>
+          <a class="btn" data-platform="gog" href="https://www.gog.com/en/#openlogin" target="_blank" rel="noopener">GOG <svg class="i"><use href="#i-open" /></svg></a>
+          <a class="btn" data-platform="indiegala" href="https://www.indiegala.com/login" target="_blank" rel="noopener">IndieGala <svg class="i"><use href="#i-open" /></svg></a>
+          <a class="btn" data-platform="prime" href="https://luna.amazon.com/claims/home" target="_blank" rel="noopener">Prime Gaming <svg class="i"><use href="#i-open" /></svg></a>
         </div>
         <p class="muted" data-i18n="opt.noticeBody"></p>
       </section>
@@ -131,7 +149,7 @@
             <span class="switch"><input type="checkbox" data-key="epic.freeAddons" /><span></span></span>
           </label>
           <label class="row" data-needs-mode="all">
-            <span class="text"><b data-i18n="opt.epicDemos"></b><small data-i18n="opt.epicDemosHint"></small></span>
+            <span class="text"><b data-i18n="opt.demos"></b><small data-i18n="opt.demosHint"></small></span>
             <span class="switch"><input type="checkbox" data-key="epic.demos" /><span></span></span>
           </label>
           <label class="row" data-needs-mode="all">
@@ -174,7 +192,7 @@
             <span class="switch"><input type="checkbox" data-key="fab.preferProfessional" /><span></span></span>
           </label>
           <label class="row">
-            <span class="text"><b data-i18n="opt.fabMax"></b></span>
+            <span class="text"><b data-i18n="opt.maxPerRun"></b></span>
             <input type="number" min="0" max="2000" step="10" data-key="fab.maxClaimsPerRun" />
           </label>
           <label class="row" data-needs-mode="all">
@@ -215,17 +233,67 @@
         </div>
       </section>
 
+      <section class="panel" id="gog" data-platform="gog">
+        <label class="store-head">
+          <span class="chip" aria-hidden="true">G</span>
+          <h2>GOG</h2>
+          <span class="switch"><input type="checkbox" data-key="gog.enabled" /><span></span></span>
+          <small data-i18n="opt.gogEnabledHint"></small>
+        </label>
+        <div class="rows">
+          <label class="row">
+            <span class="text"><b data-i18n="opt.gogGiveaways"></b><small data-i18n="opt.gogGiveawaysHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="gog.giveaways" /><span></span></span>
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.demos"></b><small data-i18n="opt.demosHint"></small></span>
+            <span class="switch"><input type="checkbox" data-key="gog.demos" /><span></span></span>
+          </label>
+          <label class="row" data-needs-mode="all">
+            <span class="text"><b data-i18n="opt.maxPerRun"></b></span>
+            <input type="number" min="0" max="100" step="1" data-key="gog.maxClaimsPerRun" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" id="indiegala" data-platform="indiegala">
+        <label class="store-head">
+          <span class="chip" aria-hidden="true">I</span>
+          <h2>IndieGala</h2>
+          <span class="switch"><input type="checkbox" data-key="indiegala.enabled" /><span></span></span>
+          <small data-i18n="opt.indiegalaEnabledHint"></small>
+        </label>
+      </section>
+
+      <section class="panel" id="prime" data-platform="prime">
+        <label class="store-head">
+          <span class="chip" aria-hidden="true">P</span>
+          <h2>Prime Gaming</h2>
+          <span class="switch"><input type="checkbox" data-key="prime.enabled" /><span></span></span>
+          <small data-i18n="opt.primeEnabledHint"></small>
+        </label>
+      </section>
+
       <section class="panel" id="data">
         <h2 data-i18n="opt.data"></h2>
         <div class="tools">
           <button class="btn primary" id="runNow"><svg class="i"><use href="#i-play" /></svg><span data-i18n="opt.runNow"></span></button>
           <button class="btn" id="export" data-i18n="opt.export"></button>
           <button class="btn" id="clearLog" data-i18n="opt.clearLog"></button>
-          <button class="btn" id="resetEpic" data-i18n="opt.resetEpic"></button>
-          <button class="btn" id="resetFab" data-i18n="opt.resetFab"></button>
-          <button class="btn" id="resetSteam" data-i18n="opt.resetSteam"></button>
         </div>
-        <p class="muted" data-i18n="opt.privacy"></p>
+        <div class="history">
+          <h3 data-i18n="opt.reset"></h3>
+          <p class="muted" data-i18n="opt.resetHint"></p>
+          <div class="tools">
+            <button class="btn" data-reset="epic">Epic Games Store</button>
+            <button class="btn" data-reset="fab">Fab</button>
+            <button class="btn" data-reset="steam">Steam</button>
+            <button class="btn" data-reset="gog">GOG</button>
+            <button class="btn" data-reset="indiegala">IndieGala</button>
+            <button class="btn" data-reset="prime">Prime Gaming</button>
+          </div>
+        </div>
+        <p class="muted"><span data-i18n="opt.privacy"></span> <a href="https://github.com/MRQuAliwTek/free-games-unlocker-extension/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="opt.policy"></a></p>
       </section>
     </main>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

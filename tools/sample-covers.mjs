@@ -132,6 +132,46 @@ export const COVERS = {
     <g transform="translate(66 52) rotate(-24)"><path fill="#fff" d="M-7 12V-4c0-8 4-14 7-17 3 3 7 9 7 17v16z"/><path fill="#ff6f6f" d="M-7 4l-7 10h7zM7 4l7 10H7z"/><circle cy="-4" r="3.5" fill="#4fbfff"/><path fill="#ffd23f" d="M-4 13h8l-4 11z"/></g>`,
   ),
 
+  // A sand yacht on the dunes.
+  sandsail: cover(
+    fade('sky', '#2b9fb4', '#d9f2cf') + fade('dune', '#f8b65c', '#d8742e') + fade('sail', '#fffaf0', '#f0c69c', 'x2="1"') + fade('mesa', '#e2936c', '#eebd8f'),
+    `<rect width="320" height="180" fill="url(#sky)"/>
+    <circle cx="66" cy="46" r="34" fill="#fff6cf" opacity=".35"/><circle cx="66" cy="46" r="23" fill="#fff6cf"/>
+    <path fill="#fff" opacity=".8" d="M106 34h46a7 7 0 0 0 0-13 12 12 0 0 0-23-3 9 9 0 0 0-16 5 6 6 0 0 0-7 11zM268 52h36a6 6 0 0 0 0-11 10 10 0 0 0-19-2 8 8 0 0 0-13 5 5 5 0 0 0-4 8z"/>
+    <path fill="url(#mesa)" d="M0 100h18l7-28h38l9 28h30l5-14h22l6 14h58l9-20h16l7 20h34l8-36h34l8 36h13v44H0z"/><path fill="#c8735a" opacity=".5" d="M54 72h9l9 28H60zM123 86h6l6 14h-7zM291 64h10l8 36h-13zM203 80h6l7 20h-8z"/>
+    <path fill="#f5c67c" d="M0 122c44-26 92-24 140-8s118 10 180-14v80H0z"/><path fill="#e39a4c" opacity=".55" d="M140 114c46 15 118 10 180-14v26c-60 20-120 22-160 8-10-4-16-12-20-20z"/>
+    <path fill="url(#dune)" d="M0 150c60-30 130-20 186-6s92 6 134-12v48H0z"/><path fill="#b95526" opacity=".45" d="M186 144c44 11 92 6 134-12v48H122c34-8 56-18 64-36z"/>
+    <path fill="none" stroke="#fff0cf" stroke-width="2" stroke-linecap="round" opacity=".6" d="M20 158c16-6 30-8 46-8M36 168c14-4 26-6 40-6M92 158c10-1 18-1 28 1"/>
+    <path fill="#ffedc9" opacity=".9" d="M262 152a9 9 0 0 1 8-12 12 12 0 0 1 21 1 9 9 0 0 1 11 11zM296 150a6 6 0 0 1 6-7 8 8 0 0 1 13 2 6 6 0 0 1 5 5z"/>
+    <path fill="#6a3c2a" d="M203 22h5v106h-5z"/><path fill="url(#sail)" d="M210 30c36 16 54 46 56 86h-56z"/><path fill="#e2504a" d="M210 66h42c5 9 8 17 10 26h-52z"/><path fill="#c23b40" opacity=".5" d="M238 66h14c5 9 8 17 10 26h-14c-2-9-5-17-10-26z"/>
+    <path fill="#ffe6bf" d="M201 34v82h-42c18-22 32-50 42-82z"/><path fill="#f3c48f" d="M201 34v82h-14c8-26 12-54 14-82z"/>
+    <path fill="#ff5d73" d="M203 22h-24l7 6-7 6h24z"/>
+    <path fill="#ffd66b" d="M226 112h20v16h-20z"/><path fill="#d98f2e" d="M234 112h4v16h-4zM226 118h20v3h-20z"/>
+    <circle cx="190" cy="109" r="6.5" fill="#ffe2c4"/><path fill="#23305a" d="M183 107a7 7 0 0 1 14 0z"/><path fill="#ff8a4c" d="M181 128c0-9 4-12 9-12s9 3 9 12z"/>
+    <path fill="#2b3c69" d="M152 126h116l-13 20h-82c-10 0-18-9-21-20z"/><path fill="#4a65a3" d="M152 126h116l-3 5H154z"/>
+    <circle cx="180" cy="149" r="9" fill="#18203c"/><circle cx="180" cy="149" r="3.5" fill="#ffd66b"/><circle cx="246" cy="149" r="9" fill="#18203c"/><circle cx="246" cy="149" r="3.5" fill="#ffd66b"/>`,
+  ),
+
+  // A lantern in a cave of crystals.
+  glasshollow: cover(
+    fade('cave', '#0b2a40', '#12797a') + `<radialGradient id="glow"><stop stop-color="#a8ffe4" stop-opacity=".85"/><stop offset=".5" stop-color="#4fd8bf" stop-opacity=".35"/><stop offset="1" stop-color="#4fd8bf" stop-opacity="0"/></radialGradient><radialGradient id="lamp"><stop stop-color="#ffe7a3" stop-opacity=".95"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></radialGradient>` + fade('ice', '#e4fff6', '#3cc4aa') + fade('rose', '#ffd9ea', '#e0569a'),
+    `<rect width="320" height="180" fill="url(#cave)"/><circle cx="168" cy="88" r="104" fill="url(#glow)"/>
+    <path fill="#0d4756" d="M0 0h320v44c-16 12-24-4-38 6s-10 28-22 26-10-26-26-24-18 20-32 14-12-26-28-24-18 16-30 14-16-22-32-16-14 30-26 28-14-24-26-22-12 14-22 12-14-18-24-14-10-2-14 0z"/>
+    <path fill="#082232" d="M0 0h320v22l-10 28-9-26-14 6-8 38-10-38-20-4-7 20-8-22h-38l-6 14-7-14h-52l-8 24-9-22-20 2-9 44-11-42-16-4-8 22-9-24-17 4-8 28L6 24 0 30z"/>
+    <path fill="#0d4353" d="M0 148c40-20 84-12 124-16s70-12 110-6 60 0 86 8v46H0z"/>
+    <path fill="url(#ice)" d="M220 160l-8-60 13-20 13 20-3 60z"/><path fill="#fff" opacity=".5" d="M225 80l13 20-3 60h-8z"/>
+    <path fill="url(#ice)" d="M244 162l3-92 17-26 16 28-9 90z"/><path fill="#fff" opacity=".45" d="M264 44l16 28-9 90h-9z"/><path fill="#1f8f83" opacity=".5" d="M247 70l17-26-2 118h-18z"/>
+    <path fill="url(#rose)" d="M274 164l12-54 14-12 8 18-14 48z"/><path fill="#fff" opacity=".4" d="M300 98l8 18-14 48h-6z"/>
+    <path fill="url(#rose)" d="M42 164l-16-56 10-18 16 14 6 60z"/><path fill="#fff" opacity=".4" d="M36 90l16 14 6 60h-8z"/>
+    <path fill="url(#ice)" d="M60 166l1-78 15-24 14 26-7 76z"/><path fill="#fff" opacity=".45" d="M76 64l14 26-7 76h-8z"/>
+    <path fill="url(#ice)" d="M88 166l12-36 12-8 3 16-13 28zM12 166l-6-28 8-12 10 14-2 26z"/>
+    <path fill="#061722" d="M0 164c50-12 104-6 160-8s110-10 160 0v24H0z"/>
+    <circle cx="190" cy="144" r="42" fill="url(#lamp)"/>
+    <path fill="#0a1f33" d="M142 162c-3-24 2-38 15-38s18 14 15 38z"/><path fill="#ff7d5c" d="M141 134c0-16 7-24 16-24s16 8 16 21c-6 9-28 11-32 3z"/><path fill="#d9533f" d="M141 134c0-16 7-24 16-24-6 6-9 14-8 26-4 1-7 0-8-2z"/><path fill="#ffe2c4" d="M158 120c6-1 11 3 11 9-4 3-9 4-13 3-2-5-1-9 2-12z"/><circle cx="164.500" cy="126" r="1.500" fill="#0a1f33"/>
+    <path fill="none" stroke="#0a1f33" stroke-width="4.500" stroke-linecap="round" d="M164 143l25-11"/><path fill="none" stroke="#0a1f33" stroke-width="2.200" d="M184.500 140v-3a5.500 5.500 0 0 1 11 0v3"/><rect x="181" y="139" width="18" height="18" rx="4.500" fill="#fff6cc" stroke="#0a1f33" stroke-width="3"/><path fill="#ff9f3d" d="M190 143c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7z"/>
+    <path fill="#eafff8" d="M126 74l5 2-5 2-2 5-2-5-5-2 5-2 2-5zM200 62l4 2-4 2-1.500 4-1.500-4-4-2 4-2 1.500-4zM104 104l3 1-3 1-1 3-1-3-3-1 3-1 1-3zM206 112l3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/>`,
+  ),
+
   // A burning pier at night.
   emberwharf: cover(
     fade('sky', '#2a0f1f', '#c33a22') + fade('sea', '#7a2419', '#1c0a14') + fade('fire', '#fff0a6', '#ff7a1f'),

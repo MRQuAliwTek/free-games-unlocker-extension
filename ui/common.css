@@ -5,6 +5,9 @@
   --yellow: #ffd23f;
   --pink: #ff6f91;
   --blue: #4fbfff;
+  --violet: #b794ff;
+  --green: #56d68c;
+  --orange: #ff9f52;
   --ink: #15161d;
 
   --bg: #ffffff;
@@ -71,6 +74,15 @@ h3 {
   font-family: var(--display);
   font-weight: 700;
   letter-spacing: -0.015em;
+}
+
+/* Scripts whose letters are joined, or have marks above and below them. */
+:root:is(:lang(ar), :lang(fa), :lang(hi), :lang(bn), :lang(th)) * {
+  letter-spacing: 0 !important;
+}
+
+:root:is(:lang(ar), :lang(fa), :lang(hi), :lang(bn), :lang(th), :lang(vi)) :is(h1, h2, h3) {
+  line-height: 1.35;
 }
 
 a {
@@ -190,6 +202,18 @@ svg.i.fill {
   --store: var(--blue);
 }
 
+[data-platform="gog"] {
+  --store: var(--violet);
+}
+
+[data-platform="indiegala"] {
+  --store: var(--green);
+}
+
+[data-platform="prime"] {
+  --store: var(--orange);
+}
+
 .chip {
   width: 34px;
   height: 34px;
@@ -234,7 +258,7 @@ svg.i.fill {
   position: absolute;
   width: 20px;
   height: 20px;
-  left: 4px;
+  inset-inline-start: 4px;
   top: 4px;
   background: #ffffff;
   border-radius: 50%;
@@ -248,6 +272,10 @@ svg.i.fill {
 .switch input:checked + span::before {
   background: var(--mark);
   transform: translateX(18px);
+}
+
+[dir="rtl"] .switch input:checked + span::before {
+  transform: translateX(-18px);
 }
 
 .switch input:focus-visible + span {

@@ -3,11 +3,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { LANGUAGES } from '../src/lib/i18n.js';
+import { LANGUAGE_CODES } from '../src/lib/i18n.js';
 import { CAPTIONS } from '../tools/screenshot-captions.mjs';
 
 const store = new URL('../store/', import.meta.url);
-const folders = LANGUAGES.map(({ code }) => ({ pt: 'pt_BR', zh: 'zh_CN' })[code] || code);
+// There are pictures for some of the languages; the stores show the English
+// ones to everybody else.
+const folders = Object.keys(CAPTIONS).map((code) => ({ pt: 'pt_BR', zh: 'zh_CN' })[code] || code);
 
 // Color type 2 is RGB, 6 is RGB with transparency.
 function pngInfo(path) {
@@ -26,7 +28,7 @@ test('promotional pictures have the sizes the stores ask for', () => {
   assert.deepEqual(pngInfo('promo-large-1400x560.png'), { width: 1400, height: 560, depth: 8, colorType: 2 });
 });
 
-test('every language has the same screenshots, 1280x800 and without transparency', () => {
+test('every language with pictures has the same ones, 1280x800 and without transparency', () => {
   assert.deepEqual(readdirSync(new URL('screenshots/', store)).sort(), [...folders].sort());
   const expected = readdirSync(new URL('screenshots/en/', store)).sort();
   // Chrome takes 1 to 5 screenshots, Edge up to 6.
@@ -41,7 +43,7 @@ test('every language has the same screenshots, 1280x800 and without transparency
 });
 
 test('every screenshot has a translated headline and sentence', () => {
-  assert.deepEqual(Object.keys(CAPTIONS).sort(), LANGUAGES.map((l) => l.code).sort());
+  assert.deepEqual(Object.keys(CAPTIONS).filter((code) => !LANGUAGE_CODES.includes(code)), []);
   const count = readdirSync(new URL('screenshots/en/', store)).length;
   for (const [lang, captions] of Object.entries(CAPTIONS)) {
     assert.equal(captions.length, count, lang);

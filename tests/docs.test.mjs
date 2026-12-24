@@ -3,24 +3,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { LANGUAGES } from '../src/lib/i18n.js';
+import en from '../src/i18n/en.js';
 
 const root = new URL('../', import.meta.url);
-const FILES = { en: 'README.md', pt: 'docs/README.pt-BR.md', zh: 'docs/README.zh-CN.md' };
-const codes = readdirSync(new URL('src/i18n/', root)).map((name) => name.replace('.js', ''));
-const docs = codes.map((code) => {
-  const file = FILES[code] || `docs/README.${code}.md`;
-  return { code, file, text: readFileSync(new URL(file, root), 'utf8') };
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+// The interface speaks more languages than there are readmes.
+const CODES = { 'pt-BR': 'pt', 'zh-CN': 'zh' };
+const translated = readdirSync(new URL('docs/', root)).flatMap((name) => {
+  const [, language] = name.match(/^README\.(.+)\.md$/) || [];
+  return language ? [{ code: CODES[language] || language, file: `docs/${name}` }] : [];
 });
+const docs = [{ code: 'en', file: 'README.md' }, ...translated].map((d) => ({ ...d, text: read(d.file) }));
+const textsOf = (code) => (code === 'en' ? en : JSON.parse(read(`src/i18n/${code}.json`)));
 const translation = (text) => text.replace(/\n## Development\n[\s\S]*?(?=\n## )/, '');
 const local = (text) => [...text.matchAll(/\]\(([^)]+)\)|src="([^"]+)"/g)].map((m) => m[1] || m[2]).filter((link) => !/^https:/.test(link));
 
-test('there is a readme for every language of the interface, and each links to all others', () => {
-  assert.equal(docs.length, LANGUAGES.length);
-  assert.equal(readdirSync(new URL('docs/', root)).filter((name) => name.startsWith('README')).length, codes.length - 1);
+test('each readme links to all others', () => {
+  assert.ok(docs.length >= 12);
   for (const { file, text } of docs) {
     const row = text.split('\n').find((line) => line.includes(' · '));
-    assert.equal(row.split(' · ').length, codes.length, file);
+    assert.equal(row.split(' · ').length, docs.length, file);
     const linked = [...row.matchAll(/\]\(([^)]+)\)/g)].map((m) => new URL(m[1], new URL(file, root)).href);
     assert.deepEqual(new Set(linked), new Set(docs.filter((d) => d.file !== file).map((d) => new URL(d.file, root).href)), file);
   }
@@ -28,7 +30,7 @@ test('there is a readme for every language of the interface, and each links to a
 
 test('all local links and pictures of the documents exist', () => {
   for (const file of [...docs.map((d) => d.file), 'PRIVACY.md', 'docs/PRIVACY.tr.md']) {
-    const links = local(readFileSync(new URL(file, root), 'utf8'));
+    const links = local(read(file));
     assert.ok(links.length > 0, file);
     for (const link of links) assert.ok(existsSync(new URL(link.replace(/#.*/, ''), new URL(file, root))), `${file}: ${link}`);
   }
@@ -41,12 +43,12 @@ test('the translations have the same parts as the English readme', () => {
   for (const { code, file, text } of docs) if (code !== 'en') assert.equal(shape(text), `${english},text,`, file);
 });
 
-test('the readmes use the real names of the buttons and settings', async () => {
+test('the readmes use the real names of the buttons and settings', () => {
   for (const { code, file, text } of docs) {
-    const t = (await import(`../src/i18n/${code}.js`)).default;
-    for (const key of ['consent.agree', 'popup.startAll', 'popup.stopAll', 'popup.run', 'popup.stop', 'popup.pause']) assert.ok(text.includes(`**${t[key]}**`), `${file}: ${key}`);
+    const t = textsOf(code);
+    for (const key of ['consent.agree', 'popup.startAll', 'popup.stopAll', 'popup.run', 'popup.stop', 'popup.pause', 'popup.redeem', 'popup.codeDone']) assert.ok(text.includes(`**${t[key]}**`), `${file}: ${key}`);
     for (const key of ['opt.modeTitle', 'opt.runOnStartup', 'opt.interval', 'opt.showTabs', 'opt.autoAccept']) assert.ok(text.includes(`| ${t[key]} |`), `${file}: ${key}`);
-    for (const key of ['opt.epicAddons', 'opt.epicMax', 'opt.fabChannel', 'opt.steamMax']) assert.ok(text.includes(`: ${t[key]} |`), `${file}: ${key}`);
+    for (const key of ['opt.epicAddons', 'opt.epicMax', 'opt.fabChannel', 'opt.steamMax', 'opt.gogGiveaways']) assert.ok(text.includes(`: ${t[key]} |`), `${file}: ${key}`);
   }
 });
 

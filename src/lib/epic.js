@@ -1,9 +1,10 @@
 // Epic Games Store: discover free offers and claim them through the regular
 // checkout page, driven by src/content/epic-purchase.js.
 
-import { EPIC, ST } from './constants.js';
-import { addLog, read, write, recordItems, setAccountName, shouldAttempt, setAttention, clearAttention } from './storage.js';
-import { execInTab, navigate, notify, waitForLoad, TabClosedError, tabWhere } from './browser.js';
+import { EPIC, PLATFORM_NAMES, ST } from './constants.js';
+import { addLog, read, write, recordItems, setAccountName, shouldAttempt, clearAttention } from './storage.js';
+import { execInTab, navigate, waitForLoad, TabClosedError, tabWhere } from './browser.js';
+import { requireLogin, requireCheck } from './attention.js';
 import { pageFetch, epicPageInfo, epicProductCta, epicCheckoutFrames } from './page-functions.js';
 import { startCheckoutJob, checkoutJobOfTab } from './checkout.js';
 import {
@@ -26,7 +27,6 @@ import {
 import { sleep, jitter, chunk, countryFromLanguage, errorMessage } from './util.js';
 import { t } from './i18n.js';
 import { describeCheckout, kindLabel } from './messages.js';
-import { PLATFORM_NAMES } from './constants.js';
 
 const PRIORITY = { weekly: 0, featured: 1, games: 2, addons: 3, demos: 4 };
 // Checkout results that can hide a successful order: the checkout may close
@@ -341,14 +341,6 @@ async function claimOne(tabId, c, s) {
   }
 }
 
-async function requireLogin(ctx) {
-  await setAttention('epic', { kind: 'login', msg: t('attn.epic.login') });
-  await addLog('warn', 'epic', t('epic.loginLog'));
-  if (ctx.settings.notifyOnAttention) {
-    await notify('fgu-attn-epic', t('notify.loginTitle', { name: PLATFORM_NAMES.epic }), t('notify.loginBody.epic'), { requireInteraction: true });
-  }
-}
-
 /* ------------------------------------------------------------------------ */
 
 export async function runEpic(ctx) {
@@ -387,8 +379,7 @@ export async function runEpic(ctx) {
       info = await pageInfo();
     }
     if (info && info.challenge) {
-      await setAttention('epic', { kind: 'challenge', msg: t('attn.epic.challenge') });
-      await addLog('warn', 'epic', t('epic.challengeLog'));
+      await requireCheck(ctx);
       summary.stopped = 'challenge';
       return summary;
     }

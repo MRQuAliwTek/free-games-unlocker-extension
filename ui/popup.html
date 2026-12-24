@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,6 +16,7 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.6" /></symbol>
       <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 5v8.5M12 18.5v.01" /></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2.5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></symbol>
     </svg>
 
     <header class="field hero">
@@ -50,54 +51,16 @@
     </header>
 
     <section class="board">
-      <div class="stat" data-platform="epic"><b id="epicCount">0</b><span>Epic</span></div>
-      <div class="stat" data-platform="fab"><b id="fabCount">0</b><span>Fab</span></div>
-      <div class="stat" data-platform="steam"><b id="steamCount">0</b><span>Steam</span></div>
-      <div class="stat next"><b id="nextRun">—</b><span data-i18n="popup.nextCheck"></span></div>
+      <div id="counters" class="counters"></div>
+      <p class="next"><span data-i18n="popup.nextCheck"></span> <b id="nextRun">—</b></p>
     </section>
 
     <section id="attention" class="attention" hidden></section>
 
-    <section class="card" data-platform="epic">
-      <div class="card-head">
-        <span class="chip" aria-hidden="true">E</span>
-        <h2 data-title="popup.epicTitle"></h2>
-        <button class="btn small run-one" data-platform="epic"></button>
-      </div>
-      <p class="phase" hidden></p>
-      <ul id="weeklyList" class="games covers"></ul>
-      <p id="upcoming" class="foot"></p>
-    </section>
-
-    <section class="card" data-platform="fab">
-      <div class="card-head">
-        <span class="chip" aria-hidden="true">F</span>
-        <h2 data-title="popup.fabTitle"></h2>
-        <button class="btn small run-one" data-platform="fab"></button>
-      </div>
-      <p class="phase" hidden></p>
-      <ul id="fabList" class="games"></ul>
-      <p id="fabScan" class="foot"></p>
-      <details id="fabFailed" class="failed" hidden>
-        <summary></summary>
-        <ul id="fabFailedList" class="games"></ul>
-      </details>
-    </section>
-
-    <section class="card" data-platform="steam">
-      <div class="card-head">
-        <span class="chip" aria-hidden="true">S</span>
-        <h2 data-title="popup.steamTitle"></h2>
-        <button class="btn small run-one" data-platform="steam"></button>
-      </div>
-      <p class="phase" hidden></p>
-      <ul id="steamList" class="games"></ul>
-      <p id="steamFoot" class="foot"></p>
-    </section>
+    <div id="stores"></div>
 
     <section class="card activity">
       <h2 data-i18n="popup.activity"></h2>
-      <p id="epicSummary" class="foot"></p>
       <ul id="log" class="log"></ul>
     </section>
 

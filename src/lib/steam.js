@@ -7,8 +7,9 @@
 // are worked through slowly, run after run.
 
 import { STEAM, ST } from './constants.js';
-import { addLog, read, write, recordItems, setAccountName, shouldAttempt, setAttention, clearAttention } from './storage.js';
-import { execInTab, notify } from './browser.js';
+import { addLog, read, write, recordItems, setAccountName, shouldAttempt, clearAttention } from './storage.js';
+import { execInTab } from './browser.js';
+import { requireLogin } from './attention.js';
 import { pageFetch, steamPageInfo } from './page-functions.js';
 import {
   buildSearchUrl,
@@ -29,15 +30,6 @@ import { PLATFORM_NAMES } from './constants.js';
 const GIVEAWAY_QUICK_RETRIES = 4;
 // Stops that only mean "this run's share is used up".
 const QUOTA_STOPS = ['budget', 'limit', 'details', 'cooldown'];
-
-async function requireLogin(ctx) {
-  const msg = t('attn.steam.login');
-  await setAttention('steam', { kind: 'login', msg });
-  await addLog('warn', 'steam', msg);
-  if (ctx.settings.notifyOnAttention) {
-    await notify('fgu-attn-steam', t('notify.loginTitle', { name: PLATFORM_NAMES.steam }), t('notify.loginBody.steam'), { requireInteraction: true });
-  }
-}
 
 // The reason of a classified license result (see classifyLicenseResult).
 function licenseText(k) {

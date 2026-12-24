@@ -1,17 +1,21 @@
 // Runs the platform steps (each in its own worker tab, in parallel), keeps the
 // run state the popup shows, schedules alarms and answers the extension pages.
 
-import { ALARMS, EPIC, FAB, STEAM, PLATFORMS, PLATFORM_NAMES } from './constants.js';
-import { hasConsent, giveConsent, getAccountName, getSettings, saveSettings, read, write, update, addLog, setAttention, clearAttention, bumpStats } from './storage.js';
+import { ALARMS, EPIC, FAB, STEAM, GOG, INDIEGALA, PRIME, PLATFORMS, PLATFORM_NAMES } from './constants.js';
+import { hasConsent, consentedStores, giveConsent, getAccountName, getSettings, saveSettings, read, write, update, addLog, setAttention, clearAttention, bumpStats } from './storage.js';
 import { openWorkerTab, closeWorkerTab, closeOrphanWorkerTabs, keepAlive, setBadge, notify, focusTab } from './browser.js';
 import { runEpic } from './epic.js';
 import { runFab } from './fab.js';
 import { runSteam } from './steam.js';
+import { runGog } from './gog.js';
+import { runIndiegala } from './indiegala.js';
+import { runPrime, openCodes, forgetCode } from './prime.js';
+import { signedOutStores } from './attention.js';
 import { setCheckoutAttentionHandler, checkoutJobFor, cancelCheckoutJobs } from './checkout.js';
 import { errorMessage } from './util.js';
 import { t, applyLanguageSetting } from './i18n.js';
 
-const RUNNERS = { epic: runEpic, fab: runFab, steam: runSteam };
+const RUNNERS = { epic: runEpic, fab: runFab, steam: runSteam, gog: runGog, indiegala: runIndiegala, prime: runPrime };
 
 const reasonLabel = (reason) => (['periodic', 'kickoff', 'promo', 'manual'].includes(reason) ? t(`reason.${reason}`) : reason);
 
@@ -69,14 +73,20 @@ export function isBusy() {
   return live.size > 0;
 }
 
+// The stores that may run: switched on, and the user has agreed to them.
+async function storesInUse(settings, only) {
+  const agreed = await consentedStores();
+  return agreed.filter((p) => settings[p].enabled && (!only || only === p));
+}
+
 // Starts every enabled platform (or only opts.only) that is not already
 // running; each one runs in its own tab at the same time as the others.
 export async function runAll(reason, opts = {}) {
   if (!(await hasConsent())) return { skipped: 'consent' };
   const settings = await getSettings();
-  applyLanguageSetting(settings.language);
+  await applyLanguageSetting(settings.language);
   if (!settings.enabled && !opts.force) return { skipped: 'disabled' };
-  const wanted = PLATFORMS.filter((p) => settings[p].enabled && (!opts.only || opts.only === p));
+  const wanted = await storesInUse(settings, opts.only);
   if (!wanted.length) return { skipped: 'nothing' };
   const platforms = wanted.filter((p) => !live.has(p));
   if (!platforms.length) return { skipped: 'running' };
@@ -228,36 +238,52 @@ export async function recoverInterruptedRun() {
 
 /* --------------------------- attention UI ----------------------------- */
 
+const IN_TAB_KINDS = ['captcha', 'pin', 'agreement'];
+
 export function installAttentionHandler() {
   setCheckoutAttentionHandler(async (job, msg) => {
     const platform = PLATFORMS.includes(job.platform) ? job.platform : 'epic';
-    const name = PLATFORM_NAMES[platform];
     const kind = IN_TAB_KINDS.includes(msg.kind) ? msg.kind : 'captcha';
-    const text = t(`attn.${kind}`);
-    await setAttention(platform, { kind, msg: text, title: job.title, tabId: job.tabId });
-    await addLog('warn', platform, `${job.title}: ${text}`);
+    const key = `attn.${kind}`;
+    const text = `${job.title}: ${t(key)}`;
+    await setAttention(platform, { kind, key, title: job.title, tabId: job.tabId });
+    await addLog('warn', platform, text);
     const s = await getSettings();
     if (s.notifyOnAttention) {
-      await notify(`fgu-attn-${platform}`, t('notify.attnTitle', { name }), `${job.title}: ${text}`, { requireInteraction: true });
+      await notify(`fgu-attn-${platform}`, t('notify.attnTitle', { name: PLATFORM_NAMES[platform] }), text, { requireInteraction: true });
     }
     await refreshBadge();
   });
 }
 
-const IN_TAB_KINDS = ['captcha', 'pin', 'agreement'];
+// The page that is opened when a store needs the user.
+const PAGES = {
+  epic: { login: EPIC.LOGIN_PAGE, home: EPIC.FREE_GAMES_PAGE },
+  fab: { home: FAB.HOME },
+  steam: { login: STEAM.LOGIN_PAGE, home: STEAM.HOME },
+  gog: { login: GOG.LOGIN_PAGE, home: GOG.HOME },
+  indiegala: { login: INDIEGALA.LOGIN_PAGE, home: INDIEGALA.HOME },
+  prime: { home: PRIME.HOME },
+};
 
 export async function openAttention(platform) {
-  const attention = await read('attention', {});
-  const a = attention[platform];
+  const a = (await read('attention', {}))[platform];
   // Checkout steps (captcha, PIN, agreement) are done in the worker tab.
   if (a && IN_TAB_KINDS.includes(a.kind)) {
     const job = checkoutJobFor(platform);
     const tab = job ? job.tabId : a.tabId;
     if (tab !== null && tab !== undefined && (await focusTab(tab))) return;
   }
-  const login = a && a.kind === 'login';
-  const url = { epic: login ? EPIC.LOGIN_PAGE : EPIC.FREE_GAMES_PAGE, fab: FAB.HOME, steam: login ? STEAM.LOGIN_PAGE : STEAM.HOME }[platform];
-  if (url) await chrome.tabs.create({ url, active: true });
+  const pages = PAGES[platform];
+  if (pages) await chrome.tabs.create({ url: (a && (a.url || pages[a.kind])) || pages.home, active: true });
+}
+
+// The page of the store that waits for a sign-in; for several of them the
+// settings page, which links to all.
+export async function openSignIn() {
+  const stores = await signedOutStores();
+  if (stores.length === 1) return openAttention(stores[0]);
+  return chrome.runtime.openOptionsPage();
 }
 
 /* ------------------------------ status -------------------------------- */
@@ -270,7 +296,8 @@ function withItemStatus(list, items) {
 }
 
 export async function getStatus() {
-  const keys = ['run', 'stats', 'attention', 'log', 'epic:weekly', 'fab:limited', 'fab:state', 'epic:items', 'epic:catalog', 'steam:giveaways', 'steam:items', 'steam:state'];
+  const keys = ['run', 'state', 'stats', 'attention', 'log', 'epic:weekly', 'fab:limited', 'fab:state', 'epic:items', 'epic:catalog', 'steam:state', 'gog:scan'];
+  for (const p of ['steam', 'gog', 'indiegala', 'prime']) keys.push(`${p}:giveaways`, `${p}:items`);
   const data = await chrome.storage.local.get(keys);
   const settings = await getSettings();
   const items = data['epic:items'] || {};
@@ -281,14 +308,17 @@ export async function getStatus() {
   const fabFailed = Object.entries((data['fab:state'] && data['fab:state'].failed) || {})
     .map(([uid, f]) => ({ uid, title: f.t || uid, message: f.m || '', retryAt: f.retryAt || null, url: `${FAB.ORIGIN}/listings/${uid}` }))
     .sort((a, b) => (a.retryAt || 0) - (b.retryAt || 0));
-  const steamGiveaways = data['steam:giveaways'] ? { ...data['steam:giveaways'], items: withItemStatus(data['steam:giveaways'].items, data['steam:items'] || {}) } : null;
+  const giveaways = (p) => data[`${p}:giveaways`] && { ...data[`${p}:giveaways`], items: withItemStatus(data[`${p}:giveaways`].items, data[`${p}:items`] || {}) };
   const steamState = data['steam:state'] || {};
   const catalog = data['epic:catalog'];
   const catalogSize = catalog && catalog.lists ? Object.values(catalog.lists).reduce((n, l) => n + l.length, 0) : 0;
   const alarms = await chrome.alarms.getAll();
   const upcoming = alarms.map((a) => a.scheduledTime).filter((t) => t > Date.now());
+  const agreed = await consentedStores();
   return {
-    consent: await hasConsent(),
+    consent: agreed.length > 0,
+    newStores: PLATFORMS.filter((p) => !agreed.includes(p)), // the user has not agreed to these yet
+    newStoresHidden: !!(data.state && data.state.newStoresHidden),
     settings,
     busy: live.size > 0,
     runningPlatforms: [...live.keys()],
@@ -303,23 +333,46 @@ export async function getStatus() {
     fabLimited: data['fab:limited'] || null,
     fabScan: (data['fab:state'] && data['fab:state'].scan) || null,
     fabFailed,
-    steamGiveaways,
+    steamGiveaways: giveaways('steam') || null,
     steamScan: steamState.scan || null,
     steamCooldownUntil: steamState.cooldownUntil && steamState.cooldownUntil > Date.now() ? steamState.cooldownUntil : null,
     steamAccount: await getAccountName('steam'),
+    gogGiveaways: giveaways('gog') || null,
+    gogScan: data['gog:scan'] || null,
+    gogAccount: await getAccountName('gog'),
+    indiegalaGiveaways: giveaways('indiegala') || null,
+    primeGiveaways: giveaways('prime') || null,
+    primeCodes: await openCodes(),
     nextRunAt: upcoming.length ? Math.min(...upcoming) : null,
   };
 }
 
 /* --------------------------- UI commands ------------------------------ */
 
+// Forgets what was done with a store's items, so that everything is looked at
+// again. Kept: Steam's counter of added licenses, which is the store's own
+// limit, and codes of Prime Gaming that have not been redeemed.
+const forget = (...keys) => chrome.storage.local.remove(keys);
+const RESET = {
+  epic: () => forget('epic:items', 'epic:catalog'),
+  fab: () => forget('fab:state', 'fab:limited'),
+  steam: async () => {
+    await update('steam:state', {}, (st) => ({ activations: st.activations || [], cooldownUntil: st.cooldownUntil || 0 }));
+    await forget('steam:items', 'steam:giveaways');
+  },
+  gog: () => forget('gog:items', 'gog:catalog', 'gog:scan', 'gog:giveaways'),
+  indiegala: () => forget('indiegala:items', 'indiegala:giveaways'),
+  prime: () => forget('prime:items', 'prime:giveaways'),
+};
+
 // Starts what is not running yet, because the user asked for it.
 async function startNow(only) {
   if (!(await hasConsent())) return { started: false, reason: 'consent' };
-  const settings = await getSettings();
-  const wanted = PLATFORMS.filter((p) => settings[p].enabled && (!only || only === p));
+  const wanted = await storesInUse(await getSettings(), only);
   const free = wanted.filter((p) => !live.has(p));
   if (!free.length) return { started: false, reason: wanted.length ? 'running' : 'nothing' };
+  // Takes the place of the run that is planned after a start or an update.
+  if (!only) await chrome.alarms.clear(ALARMS.KICKOFF);
   runAll('manual', { force: true, only }).catch((e) => addLog('error', 'system', errorMessage(e)));
   return { started: true, platforms: free };
 }
@@ -329,16 +382,21 @@ export async function handleUiMessage(msg) {
     case 'ui:getStatus':
       return getStatus();
     case 'ui:consent':
+      // About every store of this version; which ones are used is a setting.
       await giveConsent();
       await scheduleAlarms();
       return startNow(null);
+    case 'ui:hideNewStores':
+      await update('state', {}, (st) => ({ ...st, newStoresHidden: true }));
+      return { ok: true };
     case 'ui:runNow':
       return startNow(PLATFORMS.includes(msg.only) ? msg.only : null);
     case 'ui:stop':
       return { stopped: stopRun(PLATFORMS.includes(msg.platform) ? msg.platform : null) };
     case 'ui:saveSettings': {
       const s = await saveSettings(msg.patch || {});
-      applyLanguageSetting(s.language);
+      await applyLanguageSetting(s.language);
+      for (const p of PLATFORMS) if (!s[p].enabled) await clearAttention(p);
       await scheduleAlarms();
       await refreshBadge();
       return { settings: s };
@@ -354,21 +412,13 @@ export async function handleUiMessage(msg) {
       await clearAttention(msg.platform);
       await refreshBadge();
       return { ok: true };
-    case 'ui:resetFab':
-      await write('fab:state', {});
-      await write('fab:limited', null);
-      await addLog('info', 'fab', t('log.resetFab'));
+    case 'ui:codeDone':
+      await forgetCode(String(msg.key));
       return { ok: true };
-    case 'ui:resetEpic':
-      await write('epic:items', {});
-      await write('epic:catalog', null);
-      await addLog('info', 'epic', t('log.resetEpic'));
-      return { ok: true };
-    case 'ui:resetSteam':
-      await update('steam:state', {}, (st) => ({ activations: st.activations || [], cooldownUntil: st.cooldownUntil || 0 }));
-      await write('steam:items', {});
-      await write('steam:giveaways', null);
-      await addLog('info', 'steam', t('log.resetSteam'));
+    case 'ui:reset':
+      if (!RESET[msg.platform]) return { error: 'unknown store' };
+      await RESET[msg.platform]();
+      await addLog('info', msg.platform, t('log.reset', { name: PLATFORM_NAMES[msg.platform] }));
       return { ok: true };
     case 'ui:clearLog':
       await write('log', []);

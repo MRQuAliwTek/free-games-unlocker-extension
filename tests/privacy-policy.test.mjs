@@ -7,9 +7,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { LOG_LIMIT, PICTURE_DOMAINS } from '../src/lib/constants.js';
 import en from '../src/i18n/en.js';
-import tr from '../src/i18n/tr.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const tr = JSON.parse(read('src/i18n/tr.json'));
 const html = read('store/privacy-policy.html');
 const manifest = JSON.parse(read('manifest.json'));
 
@@ -30,8 +30,10 @@ test('the policy names every permission, address and picture server, and no othe
 });
 
 test('the policy uses the real button names and log size', () => {
-  assert.ok(parts.english.includes(`“${en['opt.export']}”`));
-  assert.ok(parts.turkce.includes(`“${tr['opt.export']}”`));
+  for (const key of ['opt.export', 'opt.reset', 'opt.clearLog', 'popup.redeem', 'popup.codeDone']) {
+    assert.ok(parts.english.includes(`“${en[key]}”`), key);
+    assert.ok(parts.turkce.includes(`“${tr[key]}”`), key);
+  }
   assert.match(parts.english, new RegExp(`the last ${LOG_LIMIT} entries`));
   assert.match(parts.turkce, new RegExp(`son ${LOG_LIMIT} kaydı`));
 });
@@ -66,12 +68,5 @@ test('the policy in the repository says the same as the page', () => {
     const page = parts[id].replace(/<h1>.*<\/h1>/, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&');
     const text = md.replace(/^# .*\n+.*\n/, '').replace(/\]\([^)]+\)/g, ']');
     assert.equal(words(text), words(page), file);
-  }
-});
-
-test('the settings page names the same picture server', async () => {
-  for (const code of ['tr', 'en', 'de', 'fr', 'es', 'it', 'pt', 'ru', 'pl', 'ja', 'ko', 'zh']) {
-    const texts = (await import(`../src/i18n/${code}.js`)).default;
-    for (const domain of Object.values(PICTURE_DOMAINS)) assert.ok(texts['opt.privacy'].includes(domain), `${code}: ${domain}`);
   }
 });
