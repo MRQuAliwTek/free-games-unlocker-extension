@@ -82,6 +82,13 @@ test('any other total is never ordered', async () => {
   assert.deepEqual(r, { status: 'not_free', code: 'notFree', clicks: [] });
 });
 
+test('something that costs money beside the free item is never ordered', async () => {
+  for (const button of ['Place Order', 'Add to library']) {
+    const r = await checkout(() => ({ button, text: 'Some Game $0.00 This is free. Something out of the cart $19.99', total: '$19.99' }));
+    assert.deepEqual(r, { status: 'not_free', code: 'notFree', clicks: [] });
+  }
+});
+
 test('without a readable total nothing is ordered', async () => {
   const r = await checkout(() => order(undefined));
   assert.deepEqual(r, { status: 'error', code: 'noTotal', clicks: [] });

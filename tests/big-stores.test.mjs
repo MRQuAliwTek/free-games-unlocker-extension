@@ -355,7 +355,7 @@ test('Fab: limited-time items and bundles are ordered for 0, the bundles last', 
   assert.deepEqual(orders, ['Castle offer-Castle', 'Some Bundle offer-Some Bundle']);
   assert.equal(library.size, 3);
   assert.equal(local.data['fab:limited'].items[0].status, 'claimed');
-  assert.deepEqual(asked(/finalize/).map((r) => r.body.offer_ids), ['offer-Castle', 'offer-Some Bundle']);
+  for (const step of [/validate/, /finalize/]) assert.deepEqual(asked(step).map((r) => r.body), [{ offer_ids: 'offer-Castle' }, { offer_ids: 'offer-Some Bundle' }], 'each on its own');
 
   await run('fab');
   assert.deepEqual([orders.length, browser.created], [2, []]);

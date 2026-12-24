@@ -79,7 +79,7 @@ test('isFreeClaimable', () => {
 test('purchase and product URLs', () => {
   const u = new URL(purchaseUrl('crab', 'cda259eee9b148ccbfebfacad690c881'));
   assert.equal(u.origin + u.pathname, 'https://store.epicgames.com/purchase');
-  assert.equal(u.searchParams.get('offers'), '1-crab-cda259eee9b148ccbfebfacad690c881');
+  assert.deepEqual(u.searchParams.getAll('offers'), ['1-crab-cda259eee9b148ccbfebfacad690c881'], 'the one item and nothing else');
   assert.equal(u.searchParams.get('lang'), 'en-US');
   assert.equal(productUrl('fall-guys'), 'https://store.epicgames.com/p/fall-guys?lang=en-US');
   assert.equal(productUrl('x', 'bundles'), 'https://store.epicgames.com/bundles/x?lang=en-US');

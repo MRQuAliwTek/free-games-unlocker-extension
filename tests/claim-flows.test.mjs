@@ -16,9 +16,10 @@ const TOKEN = 'token-of-the-account';
 const freeGame = (id, more = {}) => ({ id: String(id), slug: `game_${id}`, title: `Game ${id}`, productType: 'game', productState: 'default', price: { finalMoney: { amount: '0.00' } }, tags: [], ...more });
 
 // token: whether GOG gives one to somebody who is signed in. expires: when it is
-// asked for one, the session has just ended.
-function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase = [], total = 0, signedIn = true, token = true, expires = false, claimed = false, confirms = true } = {}) {
-  const state = { signedIn, claimed, orders: [], owned: new Set(owned), cart: ['something of the user'] };
+// asked for one, the session has just ended. mixes: whether an order comes with
+// what is in the cart, although it was asked for without.
+function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase = [], total = 0, signedIn = true, token = true, expires = false, claimed = false, confirms = true, mixes = false } = {}) {
+  const state = { signedIn, claimed, orders: [], owned: new Set(owned), cart: ['999'] };
   const sections = [{ sectionType: 'BANNER', sectionId: 'b' }, ...(giveaway ? [{ sectionType: 'GIVEAWAY_SECTION', sectionId: 'g' }] : [])];
   const store = { 'https://sections.gog.com/v1/pages/2f?locale=en-US': { body: { sections } } };
   if (giveaway) store['https://sections.gog.com/v1/pages/2f/sections/g?locale=en-US'] = { body: { properties: { endDate: '2099-01-01T00:00:00Z', product: giveaway } } };
@@ -48,7 +49,7 @@ function gog({ catalog = [], owned = [], giveaway = null, refuses = [], needBase
     }
     const [, id, , gameId] = /^api\.gog\.com\/v1\/checkout(?:\/([^/]+)(\/add\/(\d+)|\/payment)?)?$/.exec(place) || [];
     if (method === 'POST' && place === 'api.gog.com/v1/checkout') {
-      const order = { items: query.get('empty') === '1' ? [] : [...state.cart], status: 'IN_PROGRESS', paid: false };
+      const order = { items: query.get('empty') === '1' && !mixes ? [] : [...state.cart], status: 'IN_PROGRESS', paid: false };
       return [201, { publicOrderId: `o${state.orders.push(order)}` }];
     }
     const order = state.orders[Number(id.slice(1)) - 1];
@@ -121,7 +122,8 @@ test('GOG: free games are ordered ten at a time, outside of the user’s cart', 
   const summary = await run('gog', { gog: { maxClaimsPerRun: 100 } });
   assert.deepEqual(state.orders.map((o) => [o.items.length, o.paid]), [[9, true], [2, true], [1, true]], '12 games, one of them refused, and the pack on its own');
   assert.equal(summary.claimed.length, 12);
-  assert.ok(!state.orders.some((o) => o.items.includes('60') || o.items.includes('70') || o.items.includes('something of the user')));
+  assert.ok(!state.orders.some((o) => o.items.includes('60') || o.items.includes('70') || o.items.includes('999')));
+  assert.deepEqual(state.cart, ['999']);
   assert.equal(results('gog')['2'], 'unavailable');
   assert.equal(results('gog')['50'], 'claimed');
   assert.deepEqual([local.data['gog:scan'].done, local.data['gog:scan'].total], [13, 14]);
@@ -162,6 +164,15 @@ test('GOG: an order that is not free is never completed', async () => {
   await run('gog');
   assert.deepEqual(state.orders.map((o) => o.items), [['1', '2'], ['1'], ['2']]);
   assert.deepEqual(asked(/payment/), []);
+});
+
+test('GOG: an order with something out of the cart in it is never completed', async () => {
+  fresh();
+  const state = gog({ catalog: [freeGame(1), freeGame(2)], mixes: true });
+  const summary = await run('gog');
+  assert.deepEqual(state.orders.map((o) => [o.items, o.paid]), [[['999', '1', '2'], false]]);
+  assert.deepEqual([asked(/payment/), summary.claimed, summary.failed], [[], [], 2]);
+  assert.equal(logged(/contained something else/), 1);
 });
 
 test('GOG: without a sign-in nothing is claimed, and the user is told once', async () => {
