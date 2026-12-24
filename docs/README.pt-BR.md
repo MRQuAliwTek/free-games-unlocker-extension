@@ -4,10 +4,10 @@
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · **Português (Brasil)** · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
 
-O Free Games Unlocker enche sua biblioteca automaticamente com o que a Epic Games Store, a Fab e o Steam dão de graça. Você não precisa mais conferir três lojas toda semana nem clicar em cada oferta.
+O Free Games Unlocker enche sua biblioteca automaticamente com o que a Epic Games Store, a Fab, o Steam, a GOG, a IndieGala e o Prime Gaming dão de graça. Você não precisa mais conferir seis lojas toda semana nem clicar em cada oferta.
 
 <p align="center">
-  <img src="../store/screenshots/pt_BR/1-three-stores.png" width="49%" alt="">
+  <img src="../store/screenshots/pt_BR/1-one-button.png" width="49%" alt="">
   <img src="../store/screenshots/pt_BR/2-automatic.png" width="49%" alt="">
   <img src="../store/screenshots/pt_BR/4-no-cost.png" width="49%" alt="">
   <img src="../store/screenshots/pt_BR/3-settings.png" width="49%" alt="">
@@ -18,6 +18,9 @@ O Free Games Unlocker enche sua biblioteca automaticamente com o que a Epic Game
 - **Epic Games Store**: os jogos grátis semanais e diários, além dos títulos e DLCs sempre gratuitos
 - **Fab**, o mercado de assets para Unreal Engine e outros motores: ofertas por tempo limitado e todos os outros assets que não custam nada
 - **Steam**: jogos e DLCs distribuídos de graça durante uma promoção e que ficam com você para sempre, além de títulos free-to-play
+- **GOG**: promoções e os jogos que nunca custam nada
+- **IndieGala**: os jogos que ela distribui
+- **Prime Gaming**: os jogos incluídos na assinatura Amazon Prime, se você tiver uma
 
 Por padrão, adiciona tudo o que não custa nada, o que com o tempo pode somar milhares de títulos. Se você só quer as promoções por tempo limitado, escolha isso nas configurações.
 
@@ -32,7 +35,7 @@ Por padrão, adiciona tudo o que não custa nada, o que com o tempo pode somar m
 1. Baixe este repositório (**Code → Download ZIP**) e descompacte-o em uma pasta que você vai manter. O navegador carrega a extensão dessa pasta, então não a mova nem a apague depois.
 2. Abra `chrome://extensions` (no Edge, `edge://extensions`) e ative o **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação** e escolha a pasta que contém `manifest.json`.
-4. No mesmo navegador, entre nas lojas que você usa: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/).
+4. No mesmo navegador, entre nas lojas que você usa: [Epic Games Store](https://store.epicgames.com/login), [Fab](https://www.fab.com/), [Steam](https://store.steampowered.com/login/), [GOG](https://www.gog.com/en/#openlogin), [IndieGala](https://www.indiegala.com/login), [Prime Gaming](https://luna.amazon.com/claims/home).
 5. A página de configurações abre sozinha e explica o que a extensão usa. Clique em **Aceitar e iniciar** e a primeira execução começa.
 
 Funciona no Chrome, no Edge e em outros navegadores Chromium a partir da versão 116. Os nomes dos botões podem variar um pouco de um navegador para outro.
@@ -42,9 +45,9 @@ Para atualizar, substitua os arquivos da pasta pelos novos e clique no botão de
 ## Como usar
 
 - Depois disso, ela funciona sozinha. Clique no ícone da extensão para ver o que está grátis agora, o que foi adicionado e quando será a próxima verificação.
-- **Iniciar tudo** / **Parar tudo** controla as três lojas juntas; **Iniciar** / **Parar**, ao lado de uma loja, só aquela. **Pausar** desativa as execuções automáticas.
+- **Iniciar tudo** / **Parar tudo** controla todas as lojas juntas; **Iniciar** / **Parar**, ao lado de uma loja, só aquela. **Pausar** desativa as execuções automáticas.
 - Nas configurações, “O que pegar?” permite escolher entre tudo o que é grátis e só as promoções por tempo limitado. Você também pode desativar lojas, mudar a frequência das verificações e definir limites por execução.
-- A extensão está disponível em 12 idiomas. Ela usa o idioma do navegador; você pode escolher outro nas configurações.
+- A extensão está disponível em 44 idiomas. Ela usa o idioma do navegador; você pode escolher outro nas configurações.
 
 ### Quando ela precisa de você
 
@@ -58,12 +61,14 @@ A extensão não resolve captchas nem digita senhas. Ela para, mostra **!** no �
 | PIN do controle parental | Digite-o na aba. |
 | Verificação do navegador (“Um momento…”) | A extensão espera cerca de um minuto. Se a página não avançar, abra a loja uma vez e conclua a verificação. |
 | A Fab recusa a adição (401) | Adicione uma vez à mão qualquer conteúdo gratuito em fab.com para aceitar os termos. |
+| Um jogo do Prime exige uma conta vinculada | Abra a página do jogo e vincule uma vez sua conta nessa loja à Amazon. A próxima execução pega o jogo. |
+| Um jogo do Prime vem com um código | A janela da extensão mostra o código. Clique em **Resgatar**, digite-o nessa loja e depois clique em **Concluído**. |
 
 ### Configurações
 
 | Configuração | Padrão | Descrição |
 |---|---|---|
-| O que pegar? | Pegar todos os jogos grátis | A escolha vale para as três plataformas; uma das duas opções está sempre selecionada. |
+| O que pegar? | Pegar todos os jogos grátis | A escolha vale para todas as lojas. IndieGala e Prime Gaming só têm promoções, então nelas as duas opções fazem o mesmo. |
 | Executar ao abrir o navegador | Ativado | Inicia todas as plataformas juntas alguns segundos depois que o navegador (ou a primeira janela dele) abre. |
 | Intervalo de verificação (horas) | 4 | Também executa sozinha quando começa uma nova promoção. As plataformas executam ao mesmo tempo em abas separadas. |
 | Trazer as abas de trabalho para a frente | Desativado | Por padrão elas abrem em segundo plano. Ative para ver o que acontece. |
@@ -72,6 +77,7 @@ A extensão não resolve captchas nem digita senhas. Ela para, mostra **!** no �
 | Aceitar automaticamente janelas de acordo e confirmação | Desativado | Janelas da página de pagamento (Epic e Fab), como o contrato de licença de uma editora (EULA) ou a renúncia ao direito de arrependimento da UE, são aceitas por você. Se desativado, a extensão para e pergunta. |
 | Fab: Canal | Todos (qualquer motor / formato) | Escolha um se quiser só conteúdos gratuitos para um motor ou formato específico. |
 | Steam: Máximo de licenças por execução | 20 | O Steam deixa uma conta adicionar cerca de 30 licenças gratuitas a cada 1,5 hora; a extensão fica em no máximo 25 nesse período e espera 1 hora se atingir o limite. |
+| GOG: Pegar promoções | Ativado | A GOG pede isto em troca: quem pega uma promoção aceita e-mails de marketing da GOG e dos parceiros dela. Você pode cancelar os e-mails na sua conta GOG. |
 
 ## Segurança e privacidade
 
@@ -84,15 +90,16 @@ Os detalhes estão na [política de privacidade](../PRIVACY.md) (em inglês).
 
 ## Bom saber
 
-- Você precisa de uma conta em cada loja que usar: Epic Games (vale também para a Fab) e Steam. As lojas que você não usa podem ser desativadas.
+- Você precisa de uma conta em cada loja que usar. A Fab funciona com a conta da Epic Games; o Prime Gaming, com uma conta Amazon que tenha Prime. As lojas que você não usa podem ser desativadas.
 - Só funciona enquanto o navegador está aberto.
 - Os catálogos grandes são adicionados aos poucos, sempre com as promoções primeiro. O Steam limita quantas licenças uma conta pode adicionar em pouco tempo.
 - Um DLC é ignorado se você não tem o jogo base necessário.
+- Na GOG, pegar uma promoção significa aceitar e-mails de marketing da loja e dos parceiros dela. Você pode desativar as promoções.
 
 ## Licença
 
 [GPL-3.0](../LICENSE)
 
-Este é um projeto independente. Não é afiliado à Epic Games nem à Valve e não tem o apoio delas. Os termos de uso das lojas podem não permitir o resgate automático; você usa a extensão por sua conta e risco.
+Este é um projeto independente. Não é afiliado à Epic Games, à Valve, à GOG, à IndieGala nem à Amazon e não tem o apoio dessas empresas. Os termos de uso das lojas podem não permitir o resgate automático; você usa a extensão por sua conta e risco.
 
 As notas de desenvolvimento estão no [README em inglês](../README.md#development).
