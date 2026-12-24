@@ -139,7 +139,7 @@ globalThis.chrome = {
   runtime: {
     id: 'self',
     getURL: (path) => `chrome-extension://self/${path}`,
-    getManifest: () => ({ version: '1.8.0' }),
+    getManifest: () => ({ version: '1.8.1' }),
     getPlatformInfo: async () => ({}),
     openOptionsPage: async () => browser.opened.push('settings page'),
     onInstalled: event(),

@@ -1,7 +1,7 @@
 // Tab, scripting, notification and badge helpers for the service worker.
 
 import { STORE_HOSTS } from './constants.js';
-import { read, update } from './storage.js';
+import { update } from './storage.js';
 import { inTime } from './util.js';
 import { t } from './i18n.js';
 
@@ -97,19 +97,25 @@ export async function closeWorkerTab(tabId) {
 // Closes tabs left behind by a run that was interrupted (browser crash,
 // service worker killed ...). A browser that brings its last tabs back when it
 // starts gives them new ids; those are known by the group they are in.
-export async function closeOrphanWorkerTabs() {
-  const ids = new Set(await read('workerTabs', []));
-  for (const group of await ownGroups()) {
-    for (const tab of await chrome.tabs.query({ groupId: group.id })) if (!tab.active && isStorePage(tab.url)) ids.add(tab.id);
-  }
-  for (const id of ids) {
-    try {
-      await chrome.tabs.remove(id);
-    } catch {
-      /* gone */
+//   unlessActive: not the tab that the user is looking at.
+export async function closeOrphanWorkerTabs({ unlessActive = false } = {}) {
+  // No new tab can be opened until this is done.
+  await update('workerTabs', [], async (known) => {
+    const ids = new Set(known);
+    for (const group of await ownGroups()) {
+      for (const tab of await chrome.tabs.query({ groupId: group.id })) if (!tab.active && isStorePage(tab.url)) ids.add(tab.id);
     }
-  }
-  await update('workerTabs', [], () => []);
+    const left = [];
+    for (const id of ids) {
+      try {
+        if (unlessActive && (await chrome.tabs.get(id)).active) left.push(id);
+        else await inTime(chrome.tabs.remove(id), 5000);
+      } catch {
+        /* gone, or its page does not let it go */
+      }
+    }
+    return left;
+  });
 }
 
 function isStorePage(url) {

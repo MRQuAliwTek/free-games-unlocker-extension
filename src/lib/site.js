@@ -118,6 +118,8 @@ async function openSite(ctx, { home, origin, look }) {
     return info;
   };
 
+  const claimsDirectly = () => site.direct && ctx.settings.tabs === 'none' && !lately(known.claimInTab);
+
   const site = {
     info: null, // what look() has found
     stopped: null, // why the store cannot be used right now; the user has been told by then
@@ -150,14 +152,15 @@ async function openSite(ctx, { home, origin, look }) {
       await ctx.closeTab(id);
     },
 
-    // There is nothing to claim at the moment: the tab goes when that lasts.
+    // There is nothing to claim at the moment: the tab goes when that lasts, and
+    // at once when the next claim can do without it.
     async rest() {
-      if (site.direct && Date.now() - usedAt > IDLE_MS) await site.close();
+      if (claimsDirectly() || (site.direct && Date.now() - usedAt > IDLE_MS)) await site.close();
     },
 
     // attempt(api, tabId) claims something -> { kind, … }
     async claim(attempt) {
-      const direct = site.direct && ctx.settings.tabs === 'none' && !lately(known.claimInTab);
+      const direct = claimsDirectly();
       if (direct) {
         const answer = await attempt(directly, null);
         if (answer.kind === 'ok' && !lately(known.claimed)) await remember('claimed');

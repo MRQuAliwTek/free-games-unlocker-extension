@@ -3,7 +3,7 @@
 // the sites had on 2026-12-24.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { browser, local, session, visit, fresh, requests, asked } from './fixtures/browser.mjs';
+import { browser, local, session, visit, fresh, requests, asked, allowCookies } from './fixtures/browser.mjs';
 import { run, results, logged } from './fixtures/run.mjs';
 import { openCodes } from '../src/lib/prime.js';
 import { openAttention } from '../src/lib/runner.js';
@@ -193,9 +193,10 @@ const uuid = (n) => `9303ce41-0000-4000-8000-00000000000${n}`;
 const card = (n) =>
   `<div class="col-3 products-col"><div class="products-col-inner box-shadow-1 relative"><a class="fit-click" href="https://freebies.indiegala.com/game-${n}" title="Go to Game ${n} page"></a><figure class="product-img"><img alt="Game ${n}" class="display-none async-img-load" data-img-src="https://www.indiegalacdn.com/imgs/devs/x/products/${uuid(n)}/prodcover/a.jpg"/></figure><figcaption class="product-title-cont"><div class="left product-title">Game ${n}</div><div class="right product-get-btn">get</div></figcaption></div></div>`;
 
-function indiegala({ count = 3, owned = [], signedIn = true, added } = {}) {
+// cookie, field: the token in the cookie and in the page, which is from a cache.
+function indiegala({ count = 3, owned = [], signedIn = true, cookie = 'csrf', field = 'of somebody else', added } = {}) {
   const library = new Set(owned);
-  const home = `<html><script>\n\tconst userIsLogged = ${signedIn};\n</script><input name="csrfmiddlewaretoken" type="hidden" value="csrf"/>${Array.from({ length: count }, (_, i) => card(i + 1)).join('')}</html>`;
+  const home = `<html><script>\n\tconst userIsLogged = ${signedIn};\n</script><input name="csrfmiddlewaretoken" type="hidden" value="${field}"/>${Array.from({ length: count }, (_, i) => card(i + 1)).join('')}</html>`;
   const answer = ({ method, path, header, cookies, origin }) => {
     assert.equal(cookies, true);
     if (path === '/') return [200, home];
@@ -209,7 +210,7 @@ function indiegala({ count = 3, owned = [], signedIn = true, added } = {}) {
     library.add(slug);
     return [200, { status: 'ok' }];
   };
-  visit({ answer });
+  visit({ answer, cookies: () => (cookie ? { csrftoken: cookie } : {}) });
   return library;
 }
 
@@ -217,6 +218,7 @@ test('IndieGala: every game of the freebies page is added once', async () => {
   for (const tabs of ['group', 'none']) {
     fresh();
     const library = indiegala({ owned: ['game-2'] });
+    allowCookies(tabs === 'none');
     const summary = await run('indiegala', { tabs });
     assert.deepEqual([summary.claimed, summary.owned], [['Game 1', 'Game 3'], 1]);
     assert.equal(library.size, 3);
@@ -228,6 +230,17 @@ test('IndieGala: every game of the freebies page is added once', async () => {
     assert.deepEqual(requests.map((r) => r.what), ['GET freebies.indiegala.com/'], 'nothing is asked for twice');
     assert.deepEqual(browser.created, []);
   }
+});
+
+test('IndieGala: the token in the page is what is left without the cookie', async () => {
+  fresh();
+  indiegala({ cookie: null, field: 'csrf' });
+  assert.equal((await run('indiegala')).claimed.length, 3);
+
+  fresh();
+  indiegala();
+  assert.equal((await run('indiegala', { tabs: 'none' })).claimed.length, 3, 'the extension may not read the cookie');
+  assert.equal(browser.created.length, 1, 'so a tab does it');
 });
 
 test('IndieGala: stops for a sign-in and for the site’s own browser check', async () => {

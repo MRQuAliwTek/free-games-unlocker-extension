@@ -82,8 +82,8 @@ function readValue(input) {
   return input.value.trim();
 }
 
-// Without tabs the extension needs a token that two stores keep in a cookie. It
-// may read cookies only as long as that is chosen.
+// Without tabs the extension needs the tokens that Fab and IndieGala keep in a
+// cookie. It may read cookies only as long as that is chosen.
 async function useCookies(on) {
   const cookies = { permissions: ['cookies'] };
   if (on) return chrome.permissions.request(cookies).catch(() => false);

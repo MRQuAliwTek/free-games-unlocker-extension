@@ -58,6 +58,7 @@ export const INDIEGALA = {
   ORIGIN: 'https://freebies.indiegala.com',
   HOME: 'https://freebies.indiegala.com/',
   LOGIN_PAGE: 'https://www.indiegala.com/login',
+  CSRF_COOKIE: 'csrftoken',
 };
 
 export const PRIME = {

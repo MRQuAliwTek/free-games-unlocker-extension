@@ -245,12 +245,14 @@ export async function kickoff(delayMinutes = 1) {
 }
 
 // A persisted "running" state without a live run means the previous service
-// worker instance died mid-run.
+// worker instance died mid-run. The tabs of that run are still open.
 export async function recoverInterruptedRun() {
+  let died = false;
   await update('run', {}, (r) => {
-    const stale = r.running || (r.active && Object.keys(r.active).length > 0);
-    return stale && live.size === 0 ? { ...r, running: false, active: {}, lastFinishedAt: Date.now(), lastSummary: t('log.interrupted') } : r;
+    died = live.size === 0 && (r.running || Object.keys(r.active || {}).length > 0);
+    return died ? { ...r, running: false, active: {}, lastFinishedAt: Date.now(), lastSummary: t('log.interrupted') } : r;
   });
+  if (died) await closeOrphanWorkerTabs({ unlessActive: true });
 }
 
 /* --------------------------- attention UI ----------------------------- */

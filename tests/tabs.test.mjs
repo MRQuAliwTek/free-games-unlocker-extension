@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { browser, local, visit, fresh } from './fixtures/browser.mjs';
 import { run } from './fixtures/run.mjs';
 import { openWorkerTab, closeWorkerTab, closeOrphanWorkerTabs, focusTab } from '../src/lib/browser.js';
+import { recoverInterruptedRun } from '../src/lib/runner.js';
 
 const PAGES = ['https://www.fab.com/', 'https://www.gog.com/en/', 'https://itch.io/games/on-sale'];
 const open = (url, more) => openWorkerTab(url, { grouped: true, ...more });
@@ -67,6 +68,19 @@ test('what an earlier run has left open is closed, and nothing of the user', asy
   await closeOrphanWorkerTabs();
   assert.deepEqual([...browser.tabs.values()].map((tab) => tab.url), ['https://example.com/', PAGES[1], PAGES[2]]);
   assert.equal(browser.tabs.get(user.id).groupId, -1);
+});
+
+test('the tabs of an interrupted run go as soon as the extension is awake again', async () => {
+  fresh();
+  const [, watched] = [await open(PAGES[0]), await open(PAGES[1], { active: true })];
+  await recoverInterruptedRun();
+  assert.equal(browser.tabs.size, 2, 'no run was interrupted');
+
+  local.data.run = { running: true, active: { fab: { startedAt: 1 } } };
+  await recoverInterruptedRun();
+  assert.deepEqual([[...browser.tabs.keys()], local.data.workerTabs], [[watched], [watched]], 'but not the one that the user is looking at');
+  assert.deepEqual([local.data.run.running, local.data.run.active], [false, {}]);
+  await run('itch'); // which closes that one, too
 });
 
 test('a tab that needs the user comes out of a collapsed group', async () => {

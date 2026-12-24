@@ -290,6 +290,12 @@ test('Fab: without tabs the token comes from its cookie, and a tab is what is le
   assert.deepEqual([browser.created, asked(/POST/).length], [[], 3]);
 
   fresh();
+  fab({ limited: ['Castle'], listings: models(3, 2025) });
+  allowCookies(true);
+  assert.equal((await run('fab', { tabs: 'none' })).claimed.length, 4);
+  assert.deepEqual([browser.created.length, asked(/add-to-library/).map((r) => r.tabs)], [1, [0, 0, 0]], 'only the order needs a tab, which is gone right after it');
+
+  fresh();
   fab({ listings: models(3, 2025) });
   assert.equal((await run('fab', { tabs: 'none' })).claimed.length, 3, 'the browser does not let the extension read cookies');
   assert.deepEqual([browser.created.length, logged(/without a tab/)], [1, 1]);

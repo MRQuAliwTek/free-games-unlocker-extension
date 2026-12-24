@@ -34,10 +34,12 @@ export const runIndiegala = (ctx) =>
     return null;
   });
 
+// token: the one in the page. The site keeps it in a cookie, too, and that one
+// counts: its pages can come from a cache, with the token of somebody else.
 async function add(api, game, token) {
   const { found } = await api(game.url, { grab: { id: PRODUCT_ID } });
   const id = (found && found.id) || game.id;
   if (!id) return { kind: 'failed', message: t('indiegala.noId') };
-  const headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRFToken': token, 'X-CSRF-Token': token };
-  return classifyAdd(await api(addUrl(id, game.key), { method: 'POST', headers }));
+  const headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRFToken': token };
+  return classifyAdd(await api(addUrl(id, game.key), { method: 'POST', headers, csrfCookie: INDIEGALA.CSRF_COOKIE }));
 }
