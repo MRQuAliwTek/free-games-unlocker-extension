@@ -8,6 +8,8 @@
   --violet: #b794ff;
   --green: #56d68c;
   --orange: #ff9f52;
+  --orchid: #f08fe0;
+  --lime: #b9e34f;
   --ink: #15161d;
 
   --bg: #ffffff;
@@ -212,6 +214,14 @@ svg.i.fill {
 
 [data-platform="prime"] {
   --store: var(--orange);
+}
+
+[data-platform="itch"] {
+  --store: var(--orchid);
+}
+
+[data-platform="humble"] {
+  --store: var(--lime);
 }
 
 .chip {

@@ -1,9 +1,9 @@
 {
   "name": "free-games-unlocker",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "private": true,
   "license": "GPL-3.0-only",
-  "description": "Chromium (MV3) extension that adds free games and other free items from the Epic Games Store, Fab, Steam, GOG, IndieGala and Prime Gaming to your library.",
+  "description": "Chromium (MV3) extension that adds free games and other free items from the Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming and itch.io to your library.",
   "type": "module",
   "scripts": {
     "test": "node --test tests/",

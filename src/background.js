@@ -55,7 +55,7 @@ async function forgetSavedAccountNames() {
 // An update usually fixes what made items fail, so their back-off is dropped.
 async function retryFailedAfterUpdate() {
   await update('fab:state', {}, (st) => ({ ...st, failed: {} }));
-  for (const key of ['epic', 'steam', 'gog', 'indiegala', 'prime'].map((p) => `${p}:items`)) {
+  for (const key of ['epic', 'steam', 'gog', 'indiegala', 'prime', 'itch'].map((p) => `${p}:items`)) {
     await update(key, {}, (items) => {
       for (const [id, rec] of Object.entries(items)) {
         if (rec && rec.s === 'failed') delete items[id];

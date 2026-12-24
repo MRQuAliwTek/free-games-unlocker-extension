@@ -18,7 +18,9 @@ test('the content security policy allows pictures from exactly those domains', (
   const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
   const policy = Object.fromEntries(manifest.content_security_policy.extension_pages.split(';').map((part) => part.trim().split(/\s+/)).map(([name, ...sources]) => [name, sources]));
   assert.deepEqual(Object.keys(PICTURE_DOMAINS).sort(), [...PLATFORMS].sort());
-  assert.deepEqual(policy['img-src'].sort(), ["'self'", 'data:', ...Object.values(PICTURE_DOMAINS).map((d) => `https://*.${d}`)].sort());
+  // Humble Bundle rents its picture server; the other hosts there are not its own.
+  const source = (platform, domain) => `https://${platform === 'humble' ? '' : '*.'}${domain}`;
+  assert.deepEqual(policy['img-src'].sort(), ["'self'", 'data:', ...Object.entries(PICTURE_DOMAINS).map((x) => source(...x))].sort());
   assert.deepEqual(policy['script-src'], ["'self'"]);
   assert.deepEqual(policy['object-src'], ["'none'"]);
 });

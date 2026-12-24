@@ -61,14 +61,39 @@ export const PRIME = {
   HOSTS: ['com', 'ca', 'co.uk', 'com.be', 'com.br', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'se'].map((end) => `luna.amazon.${end}`),
 };
 
-export const PLATFORMS = ['epic', 'fab', 'steam', 'gog', 'indiegala', 'prime'];
-export const PLATFORM_NAMES = { epic: 'Epic Games', fab: 'Fab', steam: 'Steam', gog: 'GOG', indiegala: 'IndieGala', prime: 'Prime Gaming' };
+export const ITCH = {
+  HOME: 'https://itch.io/games/on-sale',
+  LOGIN_PAGE: 'https://itch.io/login',
+  // The lists of sales: games, and with a setting everything else.
+  GAMES: ['games'],
+  OTHERS: ['game-assets', 'tools', 'comics', 'books', 'soundtracks', 'physical-games', 'game-mods', 'misc'],
+  PAGES_PER_RUN: 40, // of 36 items
+  RESCAN_MS: 20 * 3600e3,
+};
+
+export const HUMBLE = {
+  HOME: 'https://www.humblebundle.com/store',
+  LOOK_EVERY_MS: 20 * 3600e3,
+};
+
+export const PLATFORMS = ['epic', 'fab', 'steam', 'gog', 'indiegala', 'prime', 'itch', 'humble'];
+export const PLATFORM_NAMES = {
+  epic: 'Epic Games',
+  fab: 'Fab',
+  steam: 'Steam',
+  gog: 'GOG',
+  indiegala: 'IndieGala',
+  prime: 'Prime Gaming',
+  itch: 'itch.io',
+  humble: 'Humble Bundle',
+};
 
 // The stores that a consent given before version 1.6 is about.
 export const FIRST_PLATFORMS = ['epic', 'fab', 'steam'];
 
-// Where the popup's cover pictures may come from: the domain each store keeps
-// its own pictures on. The manifest's content security policy allows no other.
+// Where the popup's cover pictures may come from: the domain (or the one host)
+// each store keeps its own pictures on. The manifest's content security policy
+// allows no other.
 export const PICTURE_DOMAINS = {
   epic: 'epicgames.com',
   fab: 'fab.com',
@@ -76,6 +101,8 @@ export const PICTURE_DOMAINS = {
   gog: 'gog-statics.com',
   indiegala: 'indiegalacdn.com',
   prime: 'media-amazon.com',
+  itch: 'itch.zone',
+  humble: 'hb-prd.imgix.net',
 };
 
 // What to claim: only what is free through a time-limited 100% discount
@@ -153,6 +180,14 @@ export const DEFAULT_SETTINGS = {
   },
   prime: {
     enabled: true,
+  },
+  itch: {
+    enabled: true,
+    others: false,          // assets, tools, comics, books ... too
+    maxClaimsPerRun: 20,
+  },
+  humble: {
+    enabled: false,         // the site does not allow automatic tools
   },
 };
 

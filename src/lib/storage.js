@@ -139,6 +139,12 @@ export function sanitizeSettings(s) {
 
   out.indiegala.enabled = !!out.indiegala.enabled;
   out.prime.enabled = !!out.prime.enabled;
+
+  const i = out.itch;
+  for (const k of ['enabled', 'others']) i[k] = !!i[k];
+  i.maxClaimsPerRun = Math.round(clampNumber(i.maxClaimsPerRun, 0, 100, d.itch.maxClaimsPerRun));
+
+  out.humble.enabled = !!out.humble.enabled;
   return out;
 }
 

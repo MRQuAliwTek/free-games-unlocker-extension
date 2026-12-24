@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_extensionName__",
   "short_name": "FG Unlocker",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "__MSG_extensionDescription__",
   "minimum_chrome_version": "116",
   "icons": {
@@ -29,7 +29,7 @@
     "type": "module"
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; img-src 'self' data: https://*.epicgames.com https://*.fab.com https://*.steamstatic.com https://*.gog-statics.com https://*.indiegalacdn.com https://*.media-amazon.com"
+    "extension_pages": "script-src 'self'; object-src 'none'; img-src 'self' data: https://*.epicgames.com https://*.fab.com https://*.steamstatic.com https://*.gog-statics.com https://*.indiegalacdn.com https://*.media-amazon.com https://*.itch.zone https://hb-prd.imgix.net"
   },
   "permissions": [
     "storage",
@@ -57,7 +57,9 @@
     "https://luna.amazon.it/*",
     "https://luna.amazon.nl/*",
     "https://luna.amazon.pl/*",
-    "https://luna.amazon.se/*"
+    "https://luna.amazon.se/*",
+    "https://*.itch.io/*",
+    "https://www.humblebundle.com/*"
   ],
   "content_scripts": [
     {

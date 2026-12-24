@@ -1,6 +1,7 @@
 // Tab, scripting, notification and badge helpers for the service worker.
 
-import { read, update } from './storage.js';
+import { PLATFORM_NAMES } from './constants.js';
+import { addLog, read, update } from './storage.js';
 import { t } from './i18n.js';
 
 export class TabClosedError extends Error {
@@ -188,6 +189,16 @@ export async function execInTab(tabId, func, args = [], world = 'MAIN') {
   if (!first) throw new Error(t('error.noScriptResult'));
   if (first.error) throw new Error(first.error.message || String(first.error));
   return first.result;
+}
+
+// What a page script says about the page of a store, or null when the page did
+// not load properly (the log says so).
+export async function storePageInfo(ctx, tabId, func, waitMs = 15000) {
+  const info = await execInTab(tabId, func, [waitMs]).catch(() => null);
+  if (info && (info.loaded || info.challenge)) return info;
+  const what = info ? `“${info.title || t('common.untitled')}”` : t('common.scriptFailed');
+  await addLog('warn', ctx.platform, t('log.pageNotLoaded', { name: PLATFORM_NAMES[ctx.platform], what }));
+  return null;
 }
 
 /* ----------------------------- keep-alive ----------------------------- */

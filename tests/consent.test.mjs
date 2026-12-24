@@ -39,7 +39,12 @@ const PAGES = {
   gogPageInfo: { loaded: true, loggedIn: false, sections: 9, giveaway: null },
   indiegalaPageInfo: { loaded: true, loggedIn: false, cards: [] },
   primePageInfo: { loaded: true, host: 'luna.amazon.com' },
-  pageFetch: (url) => (url === '/graphql' ? { ok: true, status: 200, json: { data: { currentUser: { isSignedIn: false }, games: { items: [] } } } } : { ok: false, status: 401 }),
+  itchPageInfo: { loaded: true, loggedIn: false },
+  humblePageInfo: { loaded: true, data: '' },
+  pageFetch: (url) => {
+    if (url === '/graphql') return { ok: true, status: 200, json: { data: { currentUser: { isSignedIn: false }, games: { items: [] } } } };
+    return url.startsWith('/games/on-sale.xml') ? { ok: true, status: 200, text: '<rss></rss>' } : { ok: false, status: 401 };
+  },
 };
 const HOSTS = {
   epic: 'store.epicgames.com',
@@ -48,7 +53,11 @@ const HOSTS = {
   gog: 'www.gog.com',
   indiegala: 'freebies.indiegala.com',
   prime: 'luna.amazon.com',
+  itch: 'itch.io',
+  humble: 'www.humblebundle.com',
 };
+// Humble Bundle does not allow automatic tools: off until the user turns it on.
+const IN_USE = PLATFORMS.filter((p) => p !== 'humble');
 
 globalThis.fetch = async (url) => {
   opened.push(String(url));
@@ -143,17 +152,17 @@ test('a new installation opens the settings page and does nothing else until the
 test('agreeing starts the first run and the schedule', async () => {
   startWith({});
   session.data = { 'account:epic': 'Someone', 'account:steam': 'Someone' }; // signed out since
-  assert.deepEqual(await send('ui:consent'), { started: true, platforms: PLATFORMS });
+  assert.deepEqual(await send('ui:consent'), { started: true, platforms: IN_USE });
   assert.ok(local.data.consent.at > Date.now() - 5000, 'the time of the consent is kept');
   assert.deepEqual(local.data.consent.stores, PLATFORMS, 'and which stores it is about');
   assert.ok(alarms.has('periodic'));
   await finished();
-  assert.deepEqual(visited(), PLATFORMS);
+  assert.deepEqual(visited(), IN_USE);
   const status = await send('ui:getStatus');
   assert.equal(status.consent, true);
   assert.deepEqual(status.newStores, []);
   assert.deepEqual([status.epicAccount, status.steamAccount], [null, null], 'names of signed-out accounts are gone');
-  for (const p of PLATFORMS) assert.equal(status.attention[p].kind, 'login', `${p} asks for a sign-in`);
+  for (const p of IN_USE) assert.equal(status.attention[p].kind, 'login', `${p} asks for a sign-in`);
   assert.deepEqual([...new Set(notified)], ['fgu-login'], 'one notification for all of them');
 });
 
@@ -164,10 +173,12 @@ test('a run that the user starts replaces the one that was planned', async () =>
   assert.deepEqual((await send('ui:runNow', { only: 'fab' })).platforms, ['fab']);
   assert.ok(alarms.has('kickoff'), 'the other stores still wait for it');
   await finished();
-  assert.deepEqual((await send('ui:runNow')).platforms, PLATFORMS);
+  assert.deepEqual((await send('ui:runNow')).platforms, IN_USE);
   assert.ok(!alarms.has('kickoff'), 'all of them have just been started');
   await finished();
 });
+
+const NEW = PLATFORMS.filter((p) => !['epic', 'fab', 'steam'].includes(p)); // since 1.5
 
 test('stores that a new version adds wait until the user has agreed to them', async () => {
   startWith({ consent: { at: 1 } }); // given to 1.4 or 1.5, which had three stores
@@ -177,22 +188,22 @@ test('stores that a new version adds wait until the user has agreed to them', as
   assert.deepEqual(visited(), ['epic', 'fab', 'steam']);
   assert.deepEqual(await send('ui:runNow', { only: 'gog' }), { started: false, reason: 'nothing' });
   let status = await send('ui:getStatus');
-  assert.deepEqual([status.newStores, status.newStoresHidden], [['gog', 'indiegala', 'prime'], false]);
+  assert.deepEqual([status.newStores, status.newStoresHidden], [NEW, false]);
 
   await send('ui:hideNewStores');
   status = await send('ui:getStatus');
-  assert.deepEqual([status.newStores.length, status.newStoresHidden], [3, true], 'hiding the note is no consent');
+  assert.deepEqual([status.newStores, status.newStoresHidden], [NEW, true], 'hiding the note is no consent');
 
   opened = [];
-  assert.deepEqual((await send('ui:consent')).platforms, PLATFORMS);
+  assert.deepEqual((await send('ui:consent')).platforms, IN_USE);
   await finished();
-  assert.deepEqual(visited(), PLATFORMS);
+  assert.deepEqual(visited(), IN_USE);
   assert.deepEqual((await send('ui:getStatus')).newStores, []);
 });
 
 test('a store that is switched off is left alone', async () => {
   startWith({ consent: { at: 1, stores: PLATFORMS }, attention: { gog: { kind: 'login' } } });
-  await send('ui:saveSettings', { patch: { gog: { enabled: false }, prime: { enabled: false } } });
+  await send('ui:saveSettings', { patch: { gog: { enabled: false }, prime: { enabled: false }, itch: { enabled: false } } });
   assert.equal(local.data.attention.gog, null, 'and does not ask for a sign-in any more');
   assert.deepEqual(await send('ui:runNow', { only: 'gog' }), { started: false, reason: 'nothing' });
   assert.deepEqual((await send('ui:runNow')).platforms, ['epic', 'fab', 'steam', 'indiegala']);
@@ -200,10 +211,26 @@ test('a store that is switched off is left alone', async () => {
   assert.deepEqual(visited(), ['epic', 'fab', 'steam', 'indiegala']);
 });
 
+test('Humble Bundle is only opened once the user has turned it on', async () => {
+  startWith({ consent: { at: 1, stores: PLATFORMS } });
+  await listeners.alarm({ name: 'periodic' });
+  await until(() => outside().length > 0);
+  await finished();
+  assert.deepEqual(await send('ui:runNow', { only: 'humble' }), { started: false, reason: 'nothing' });
+  assert.deepEqual(visited(), IN_USE);
+
+  opened = [];
+  await send('ui:saveSettings', { patch: { humble: { enabled: true } } });
+  assert.deepEqual((await send('ui:runNow')).platforms, PLATFORMS);
+  await finished();
+  assert.deepEqual(visited(), PLATFORMS);
+  assert.ok(!(await send('ui:getStatus')).attention.humble, 'nothing is free there, and no sign-in is needed');
+});
+
 test('resetting a store forgets its items, but no code that is still to be redeemed', async () => {
-  const items = Object.fromEntries(PLATFORMS.filter((p) => p !== 'fab').map((p) => [`${p}:items`, { x: { t: 'X', s: 'claimed', at: 1, n: 0 } }]));
+  const items = Object.fromEntries(PLATFORMS.filter((p) => !['fab', 'humble'].includes(p)).map((p) => [`${p}:items`, { x: { t: 'X', s: 'claimed', at: 1, n: 0 } }]));
   const codes = { x: { title: 'X', store: 'GOG', url: 'https://luna.amazon.com/', code: 'ABCD-EFGH', at: 1 } };
-  startWith({ consent: { at: 1, stores: PLATFORMS }, ...items, 'fab:state': { failed: { x: {} } }, 'steam:state': { activations: [1], scan: {} }, 'gog:catalog': {}, 'gog:scan': {}, 'prime:codes': codes });
+  startWith({ consent: { at: 1, stores: PLATFORMS }, ...items, 'fab:state': { failed: { x: {} } }, 'steam:state': { activations: [1], scan: {} }, 'gog:catalog': {}, 'gog:scan': {}, 'itch:scan': {}, 'itch:giveaways': { items: [] }, 'humble:giveaways': { items: [] }, 'prime:codes': codes });
   for (const platform of PLATFORMS) assert.deepEqual(await send('ui:reset', { platform }), { ok: true }, platform);
   const left = Object.keys(local.data).filter((k) => k.includes(':'));
   assert.deepEqual(left.sort(), ['prime:codes', 'steam:state']);
@@ -216,12 +243,30 @@ test('resetting a store forgets its items, but no code that is still to be redee
   assert.equal((await send('ui:reset', { platform: 'other' })).error, 'unknown store');
 });
 
+test('the popup shows what itch.io lets one keep, and leaves Humble Bundle to the user', async () => {
+  const game = (key, endDate = null) => ({ key, title: key, url: `https://example.com/${key}`, image: null, endDate });
+  startWith({
+    consent: { at: 1, stores: PLATFORMS },
+    'itch:giveaways': { fetchedAt: 1, items: [game('open'), game('added'), game('download'), game('over', 1)] },
+    'itch:items': { added: { t: 'added', s: 'claimed', at: 1, n: 0 }, download: { t: 'download', s: 'unavailable', at: 1, n: 0 } },
+    'humble:giveaways': { fetchedAt: 1, items: [game('free'), game('over', 1)] },
+    attention: { humble: { kind: 'claim', key: 'attn.humble.free', params: { titles: 'free' }, url: 'https://www.humblebundle.com/store/free' } },
+  });
+  const { itchGiveaways, humbleGiveaways } = await send('ui:getStatus');
+  assert.deepEqual(itchGiveaways.items.map((g) => [g.key, g.status]), [['open', null], ['added', 'claimed']]);
+  assert.deepEqual(humbleGiveaways.items.map((g) => [g.key, g.status]), [['free', 'needs_user']]);
+
+  await send('ui:openAttention', { platform: 'humble' });
+  assert.deepEqual(opened, ['https://www.humblebundle.com/store/free']);
+  assert.equal((await send('ui:getStatus')).attention.humble, null, 'opening the page is all the note asks for');
+});
+
 test('an installation that an earlier version has already run carries on without asking', async () => {
   startWith({ run: { lastFinishedAt: 1 }, state: { epicAccount: 'Someone', steamAccount: 'Someone', unseenClaims: 2 } });
   await listeners.installed({ reason: 'update', previousVersion: '1.3.4' });
   const status = await send('ui:getStatus');
   assert.equal(status.consent, true);
-  assert.deepEqual(status.newStores, ['gog', 'indiegala', 'prime'], 'with the stores that it knew');
+  assert.deepEqual(status.newStores, NEW, 'with the stores that it knew');
   assert.deepEqual([...alarms.keys()].sort(), ['kickoff', 'periodic']);
   assert.deepEqual(opened, [], 'the settings page does not open');
   assert.deepEqual(local.data.state, { unseenClaims: 2 }, 'account names are removed from the disk');
@@ -229,17 +274,18 @@ test('an installation that an earlier version has already run carries on without
 
 test('account names are never written to the disk', async () => {
   startWith({ consent: { at: 1, stores: PLATFORMS } });
-  const { epicPageInfo, steamPageInfo, gogPageInfo } = PAGES;
+  const { epicPageInfo, steamPageInfo, gogPageInfo, itchPageInfo } = PAGES;
   PAGES.epicPageInfo = { navFound: true, loggedIn: true, displayName: 'EpicName' };
   PAGES.steamPageInfo = { storeLoaded: true, loggedIn: true, accountName: 'SteamName' };
   PAGES.gogPageInfo = { ...gogPageInfo, loggedIn: true, accountName: 'GogName' };
+  PAGES.itchPageInfo = { ...itchPageInfo, loggedIn: true, accountName: 'ItchName' };
   try {
     await send('ui:runNow');
     await finished();
     const status = await send('ui:getStatus');
-    assert.deepEqual([status.epicAccount, status.steamAccount, status.gogAccount], ['EpicName', 'SteamName', 'GogName']);
-    assert.doesNotMatch(JSON.stringify(await send('ui:export')), /EpicName|SteamName|GogName/);
+    assert.deepEqual([status.epicAccount, status.steamAccount, status.gogAccount, status.itchAccount], ['EpicName', 'SteamName', 'GogName', 'ItchName']);
+    assert.doesNotMatch(JSON.stringify(await send('ui:export')), /EpicName|SteamName|GogName|ItchName/);
   } finally {
-    Object.assign(PAGES, { epicPageInfo, steamPageInfo, gogPageInfo });
+    Object.assign(PAGES, { epicPageInfo, steamPageInfo, gogPageInfo, itchPageInfo });
   }
 });

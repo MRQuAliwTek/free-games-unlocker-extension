@@ -1,7 +1,7 @@
 // Runs the platform steps (each in its own worker tab, in parallel), keeps the
 // run state the popup shows, schedules alarms and answers the extension pages.
 
-import { ALARMS, EPIC, FAB, STEAM, GOG, INDIEGALA, PRIME, PLATFORMS, PLATFORM_NAMES } from './constants.js';
+import { ALARMS, EPIC, FAB, STEAM, GOG, INDIEGALA, PRIME, ITCH, HUMBLE, PLATFORMS, PLATFORM_NAMES, ST } from './constants.js';
 import { hasConsent, consentedStores, giveConsent, getAccountName, getSettings, saveSettings, read, write, update, addLog, setAttention, clearAttention, bumpStats } from './storage.js';
 import { openWorkerTab, closeWorkerTab, closeOrphanWorkerTabs, keepAlive, setBadge, notify, focusTab } from './browser.js';
 import { runEpic } from './epic.js';
@@ -10,12 +10,14 @@ import { runSteam } from './steam.js';
 import { runGog } from './gog.js';
 import { runIndiegala } from './indiegala.js';
 import { runPrime, openCodes, forgetCode } from './prime.js';
+import { runItch } from './itch.js';
+import { runHumble } from './humble.js';
 import { signedOutStores } from './attention.js';
 import { setCheckoutAttentionHandler, checkoutJobFor, cancelCheckoutJobs } from './checkout.js';
 import { errorMessage } from './util.js';
 import { t, applyLanguageSetting } from './i18n.js';
 
-const RUNNERS = { epic: runEpic, fab: runFab, steam: runSteam, gog: runGog, indiegala: runIndiegala, prime: runPrime };
+const RUNNERS = { epic: runEpic, fab: runFab, steam: runSteam, gog: runGog, indiegala: runIndiegala, prime: runPrime, itch: runItch, humble: runHumble };
 
 const reasonLabel = (reason) => (['periodic', 'kickoff', 'promo', 'manual'].includes(reason) ? t(`reason.${reason}`) : reason);
 
@@ -23,13 +25,14 @@ const live = new Map(); // platform -> context of its running step
 
 /* ------------------------------ context ------------------------------- */
 
-function makeContext(platform, settings) {
+function makeContext(platform, settings, reason) {
   const tabs = new Set();
   let phaseTimer = null;
   let pendingPhase = null;
   const ctx = {
     platform,
     settings,
+    manual: reason === 'manual',
     cancelled: false,
     nextChanges: [],
     async openTab(url) {
@@ -94,7 +97,7 @@ export async function runAll(reason, opts = {}) {
   const nothingRunning = live.size === 0;
   // Reserve the platforms right away (no await in between), so two quick
   // "run now" clicks cannot start the same platform twice.
-  const ctxs = platforms.map((p) => makeContext(p, settings));
+  const ctxs = platforms.map((p) => makeContext(p, settings, reason));
   for (const c of ctxs) live.set(c.platform, c);
   keepAlive(true);
   try {
@@ -264,6 +267,8 @@ const PAGES = {
   gog: { login: GOG.LOGIN_PAGE, home: GOG.HOME },
   indiegala: { login: INDIEGALA.LOGIN_PAGE, home: INDIEGALA.HOME },
   prime: { home: PRIME.HOME },
+  itch: { login: ITCH.LOGIN_PAGE, home: ITCH.HOME },
+  humble: { home: HUMBLE.HOME },
 };
 
 export async function openAttention(platform) {
@@ -274,6 +279,8 @@ export async function openAttention(platform) {
     const tab = job ? job.tabId : a.tabId;
     if (tab !== null && tab !== undefined && (await focusTab(tab))) return;
   }
+  // A game that the user claims themselves: the page is all they need.
+  if (a && a.kind === 'claim') await clearAttention(platform);
   const pages = PAGES[platform];
   if (pages) await chrome.tabs.create({ url: (a && (a.url || pages[a.kind])) || pages.home, active: true });
 }
@@ -295,9 +302,15 @@ function withItemStatus(list, items) {
   });
 }
 
+const stillFree = (g) => !g.endDate || g.endDate > Date.now();
+// Not shown: what itch.io only gives as a download.
+const toKeep = (found) => found && { ...found, items: found.items.filter((g) => stillFree(g) && g.status !== ST.UNAVAILABLE) };
+// Everything that is free at Humble Bundle is left to the user.
+const forUser = (found) => found && { ...found, items: found.items.filter(stillFree).map((g) => ({ ...g, status: ST.NEEDS_USER })) };
+
 export async function getStatus() {
   const keys = ['run', 'state', 'stats', 'attention', 'log', 'epic:weekly', 'fab:limited', 'fab:state', 'epic:items', 'epic:catalog', 'steam:state', 'gog:scan'];
-  for (const p of ['steam', 'gog', 'indiegala', 'prime']) keys.push(`${p}:giveaways`, `${p}:items`);
+  for (const p of ['steam', 'gog', 'indiegala', 'prime', 'itch', 'humble']) keys.push(`${p}:giveaways`, `${p}:items`);
   const data = await chrome.storage.local.get(keys);
   const settings = await getSettings();
   const items = data['epic:items'] || {};
@@ -343,6 +356,9 @@ export async function getStatus() {
     indiegalaGiveaways: giveaways('indiegala') || null,
     primeGiveaways: giveaways('prime') || null,
     primeCodes: await openCodes(),
+    itchGiveaways: toKeep(giveaways('itch')) || null,
+    itchAccount: await getAccountName('itch'),
+    humbleGiveaways: forUser(giveaways('humble')) || null,
     nextRunAt: upcoming.length ? Math.min(...upcoming) : null,
   };
 }
@@ -363,6 +379,8 @@ const RESET = {
   gog: () => forget('gog:items', 'gog:catalog', 'gog:scan', 'gog:giveaways'),
   indiegala: () => forget('indiegala:items', 'indiegala:giveaways'),
   prime: () => forget('prime:items', 'prime:giveaways'),
+  itch: () => forget('itch:items', 'itch:giveaways', 'itch:scan'),
+  humble: () => forget('humble:giveaways'),
 };
 
 // Starts what is not running yet, because the user asked for it.

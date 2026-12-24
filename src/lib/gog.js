@@ -7,7 +7,7 @@
 
 import { GOG, PLATFORM_NAMES, ST } from './constants.js';
 import { addLog, read, write, setAccountName, clearAttention } from './storage.js';
-import { execInTab } from './browser.js';
+import { execInTab, storePageInfo } from './browser.js';
 import { requireLogin } from './attention.js';
 import { openLedger, newSummary } from './ledger.js';
 import { pageFetch, gogPageInfo } from './page-functions.js';
@@ -36,10 +36,8 @@ export async function runGog(ctx) {
     const api = (url, opts) => execInTab(tabId, pageFetch, [url, opts || {}]);
 
     // 1) Session, and the giveaway, which the popup shows while signed out too.
-    const info = await execInTab(tabId, gogPageInfo, [15000]).catch(() => null);
-    if (!info || !info.loaded) {
-      const what = info ? `“${info.title || t('common.untitled')}”` : t('common.scriptFailed');
-      await addLog('warn', 'gog', t('log.pageNotLoaded', { name: PLATFORM_NAMES.gog, what }));
+    const info = await storePageInfo(ctx, tabId, gogPageInfo);
+    if (!info) {
       summary.stopped = 'unreachable';
       return summary;
     }

@@ -50,10 +50,11 @@ function redraw(node, data, build) {
 
 const chip = (p) => el('span', { class: 'chip', 'aria-hidden': 'true', text: PLATFORM_NAMES[p][0] });
 
-// Every store has a counter that leads to its card.
+// Every store has a counter that leads to its card. There is only room for the
+// first word of its name.
 function buildStore(p) {
   const count = el('b', { text: '0' });
-  $('counters').append(el('a', { class: 'stat', 'data-platform': p, href: `#${p}` }, count, el('span', { text: PLATFORM_NAMES[p] })));
+  $('counters').append(el('a', { class: 'stat', 'data-platform': p, href: `#${p}`, title: PLATFORM_NAMES[p] }, count, el('span', { text: PLATFORM_NAMES[p].split(' ')[0] })));
   const parts = {
     count,
     about: el('small'),
@@ -102,7 +103,8 @@ function renderStores(s) {
   const active = (s.run && s.run.active) || {};
   for (const p of PLATFORMS) {
     const { count, card, button, about } = stores[p];
-    count.textContent = ((s.stats[p] && s.stats[p].claimed) || 0).toLocaleString(localeTag());
+    // Nothing to count at Humble Bundle, where the user claims the games.
+    count.textContent = p === 'humble' ? '–' : ((s.stats[p] && s.stats[p].claimed) || 0).toLocaleString(localeTag());
     const on = usable(s, p);
     const running = isRunning(s, p);
     const text = t(running ? 'popup.stop' : on ? 'popup.run' : 'popup.turnOn');
@@ -132,8 +134,8 @@ function nameOf({ title, url }, sub, note) {
 
 // A free item with the store's picture of it. large: a big picture with the
 // status written on it; otherwise a small one beside the text.
-function gameItem(g, { large = false } = {}) {
-  const picture = g.image && el('img', { src: g.image, alt: '', decoding: 'async', referrerpolicy: 'no-referrer', draggable: 'false', onerror: (e) => e.target.remove() });
+function gameItem(g, { large = false, lazy = false } = {}) {
+  const picture = g.image && el('img', { src: g.image, alt: '', decoding: 'async', loading: lazy && 'lazy', referrerpolicy: 'no-referrer', draggable: 'false', onerror: (e) => e.target.remove() });
   const until = g.endDate ? t('popup.lastDay', { date: dateTime(g.endDate) }) : '';
   return el(
     'li',
@@ -155,7 +157,7 @@ function renderGames(p, found, options) {
     if (!items.length) return [el('li', { class: 'empty', text: t(found ? 'popup.none' : 'popup.notChecked') })];
     const shown = all ? items : [...items].sort((a, b) => inLibrary(a) - inLibrary(b)).slice(0, FIRST_ITEMS);
     const more = el('button', { class: 'btn small', text: t('popup.showAll', { count: items.length }), onclick: () => expanded.add(p) && renderGames(p, found, options) });
-    return [...shown.map((g) => gameItem(g, options)), all ? null : el('li', { class: 'more' }, more)].filter(Boolean);
+    return [...shown.map((g) => gameItem(g, { ...options, lazy: expanded.has(p) })), all ? null : el('li', { class: 'more' }, more)].filter(Boolean);
   });
 }
 
@@ -376,6 +378,9 @@ async function render(s) {
   renderGog(s);
   renderGames('indiegala', s.indiegalaGiveaways);
   renderPrime(s);
+  renderGames('itch', s.itchGiveaways);
+  renderFoot('itch', account(s.itchAccount));
+  renderGames('humble', s.humbleGiveaways);
   renderLog(s);
 }
 

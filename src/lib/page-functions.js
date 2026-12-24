@@ -9,6 +9,7 @@
 //     a token of the page (a form field or a variable); it stays in the page.
 //   grab: { name: regular expression } returns those pieces of a long page.
 //   anonymous: sends no cookies (for services that answer only such requests).
+//   maxText: how much of an answer that is no JSON comes back.
 export async function pageFetch(url, opts) {
   try {
     const o = opts || {};
@@ -74,7 +75,7 @@ export async function pageFetch(url, opts) {
       retryAfter: res.headers.get('Retry-After'),
       challenge,
       json,
-      text: json === null ? text.slice(0, 500) : null,
+      text: json === null ? text.slice(0, o.maxText || 500) : null,
       found,
     };
   } catch (e) {
@@ -333,4 +334,84 @@ export async function primePageInfo(waitMs) {
   const token = () => document.querySelector('input[name="csrf-key"]');
   while (Date.now() < limit && !token()) await new Promise((r) => setTimeout(r, 400));
   return { loaded: !!token(), host: location.hostname, title: document.title.slice(0, 80) };
+}
+
+// itch.io: who is signed in, as the header of its own pages says. The pages of
+// the games have none.
+export async function itchPageInfo(waitMs) {
+  const limit = Date.now() + (waitMs || 15000);
+  const panel = () => document.querySelector('.user_panel_widget');
+  while (Date.now() < limit && !panel()) await new Promise((r) => setTimeout(r, 400));
+  const name = document.querySelector('.user_panel_widget .user_name');
+  return {
+    loaded: !!panel(),
+    challenge: !panel() && !!(window._cf_chl_opt || document.querySelector('script[src*="/cdn-cgi/challenge-platform/"], #challenge-form, .cf-turnstile')),
+    loggedIn: !!panel() && !document.querySelector('.user_panel_widget a[href$="/login"]'),
+    accountName: name ? name.textContent.trim().slice(0, 60) : null,
+    title: document.title.slice(0, 80),
+  };
+}
+
+// The page of a game on itch.io: adds it to the library with the steps of a
+// visitor who wants it for free. The button leads to the download page, and
+// what one may keep has a form for that there. Nothing is done with the form
+// for payments. Runs in the ISOLATED world.
+//   -> { state: 'claimed' | 'owned' | 'download' | 'login' | 'failed', message }
+// download: it can only be downloaded, not kept.
+export async function itchClaim() {
+  const get = async (url) => {
+    const res = await fetch(url, { credentials: 'include' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return new DOMParser().parseFromString(await res.text(), 'text/html');
+  };
+  const post = (url, fields, redirect) => fetch(url, { method: 'POST', credentials: 'include', body: new URLSearchParams(fields), redirect });
+  const owned = (doc) => !!doc.querySelector('.purchase_banner .ownership_reason');
+  const formOf = (doc) => doc.querySelector('.claim_to_download_box form');
+  try {
+    if (owned(document)) return { state: 'owned' };
+    const page = location.origin + location.pathname.replace(/\/$/, '');
+    const token = document.querySelector('meta[name="csrf_token"]');
+    const res = await post(page + '/download_url', { csrf_token: (token && token.getAttribute('value')) || '' }, 'follow');
+    const answer = await res.json().catch(() => null);
+    if (!answer || typeof answer.url !== 'string') return { state: 'failed', message: answer && answer.errors ? String(answer.errors).slice(0, 200) : 'HTTP ' + res.status };
+
+    const download = await get(answer.url);
+    const form = formOf(download);
+    if (!form) return { state: 'download' };
+    if (download.querySelector('.user_panel_widget a[href$="/login"]')) return { state: 'login' };
+    const target = new URL(form.getAttribute('action'), answer.url);
+    if (target.origin !== location.origin) return { state: 'failed', message: target.host };
+    const fields = {};
+    for (const input of form.querySelectorAll('input[name]')) fields[input.getAttribute('name')] = input.getAttribute('value') || '';
+    await post(target.href, fields, 'manual');
+
+    // Counts only once the site says so itself: on the page of the game, or by
+    // not asking for it any more on the download page.
+    if (owned(await get(page))) return { state: 'claimed' };
+    const again = await get(answer.url);
+    return { state: again.querySelector('.game_download_page') && !formOf(again) ? 'claimed' : 'failed' };
+  } catch (e) {
+    return { state: 'failed', message: String((e && e.message) || e).slice(0, 200) };
+  }
+}
+
+// Humble Bundle's store page: the data it is built from, with the prices.
+export async function humblePageInfo(waitMs) {
+  const limit = Date.now() + (waitMs || 15000);
+  // self.__next_f.push([1,"a piece of the data"])
+  const read = () =>
+    Array.from(document.scripts, (s) => {
+      const m = s.src ? null : /__next_f\.push\((\[1,"[\s\S]*"\])\)/.exec(s.textContent);
+      try {
+        return m ? JSON.parse(m[1])[1] : '';
+      } catch (e) {
+        return '';
+      }
+    }).join('');
+  let data = read();
+  while (Date.now() < limit && !(document.readyState === 'complete' && data.includes('"displayPrice":{'))) {
+    await new Promise((r) => setTimeout(r, 400));
+    data = read();
+  }
+  return { loaded: data.includes('"displayPrice":{'), data, title: document.title.slice(0, 80) };
 }

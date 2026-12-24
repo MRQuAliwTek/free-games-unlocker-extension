@@ -3,9 +3,9 @@
 // freebies.indiegala.com. IndieGala has no other permanently free games, so
 // both modes do the same here.
 
-import { INDIEGALA, PLATFORM_NAMES } from './constants.js';
-import { addLog, write, clearAttention } from './storage.js';
-import { execInTab } from './browser.js';
+import { INDIEGALA } from './constants.js';
+import { write, clearAttention } from './storage.js';
+import { execInTab, storePageInfo } from './browser.js';
 import { requireLogin, requireCheck } from './attention.js';
 import { openLedger, newSummary } from './ledger.js';
 import { pageFetch, indiegalaPageInfo } from './page-functions.js';
@@ -32,14 +32,12 @@ export async function runIndiegala(ctx) {
   const tabId = await ctx.openTab(INDIEGALA.HOME);
   try {
     const api = (url, opts) => execInTab(tabId, pageFetch, [url, opts || {}]);
-    const info = await execInTab(tabId, indiegalaPageInfo, [15000]).catch(() => null);
-    if (info && info.challenge) return await stopFor('challenge', requireCheck);
-    if (!info || !info.loaded) {
-      const what = info ? `“${info.title || t('common.untitled')}”` : t('common.scriptFailed');
-      await addLog('warn', 'indiegala', t('log.pageNotLoaded', { name: PLATFORM_NAMES.indiegala, what }));
+    const info = await storePageInfo(ctx, tabId, indiegalaPageInfo);
+    if (!info) {
       summary.stopped = 'unreachable';
       return summary;
     }
+    if (info.challenge) return await stopFor('challenge', requireCheck);
     const games = parseFreebies(info.cards);
     await write('indiegala:giveaways', { fetchedAt: Date.now(), items: games });
     if (!info.loggedIn) return await stopFor('login', requireLogin);

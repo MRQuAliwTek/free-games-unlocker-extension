@@ -7,7 +7,7 @@
 
 import { PRIME, PLATFORM_NAMES, ST } from './constants.js';
 import { addLog, read, write, update, clearAttention } from './storage.js';
-import { execInTab } from './browser.js';
+import { execInTab, storePageInfo } from './browser.js';
 import { askUser, requireLogin } from './attention.js';
 import { openLedger, newSummary } from './ledger.js';
 import { pageFetch, primePageInfo } from './page-functions.js';
@@ -24,10 +24,8 @@ export async function runPrime(ctx) {
   ctx.setPhase(t('phase.openingStore'));
   const tabId = await ctx.openTab(PRIME.HOME);
   try {
-    const info = await execInTab(tabId, primePageInfo, [20000]).catch(() => null);
-    if (!info || !info.loaded) {
-      const what = info ? `“${info.title || t('common.untitled')}”` : t('common.scriptFailed');
-      await addLog('warn', 'prime', t('log.pageNotLoaded', { name: PLATFORM_NAMES.prime, what }));
+    const info = await storePageInfo(ctx, tabId, primePageInfo, 20000);
+    if (!info) {
       summary.stopped = 'unreachable';
       return summary;
     }

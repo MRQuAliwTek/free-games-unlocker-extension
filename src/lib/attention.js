@@ -26,7 +26,7 @@ export async function askUser(ctx, { kind, key, params, ...more }) {
   // Told once: after that the mark on the icon and the popup keep saying it.
   if (!ctx.settings.notifyOnAttention || (before && before.kind === kind)) return;
   if (kind === 'login') {
-    // One notification for every store that needs a sign-in, instead of six.
+    // One notification for all stores that need a sign-in.
     const names = (await signedOutStores()).map((store) => PLATFORM_NAMES[store]).join(', ');
     await notify('fgu-login', t('notify.loginTitle', { name: names }), t('notify.loginBody'), { requireInteraction: true });
   } else {

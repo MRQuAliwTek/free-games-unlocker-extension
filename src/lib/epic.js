@@ -528,7 +528,7 @@ export async function runEpic(ctx) {
         consecutiveErrors += 1;
         await addLog('warn', 'epic', t('log.failed', { title: c.title, reason: message }), { url });
         if (consecutiveErrors >= 3) {
-          await addLog('error', 'epic', t('epic.tooManyErrors'));
+          await addLog('error', 'epic', t('log.tooManyErrors', { name: PLATFORM_NAMES.epic }));
           summary.stopped = 'errors';
           break;
         }
