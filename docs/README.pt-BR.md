@@ -47,7 +47,8 @@ Para atualizar, substitua os arquivos da pasta pelos novos e clique no botão de
 ## Como usar
 
 - Depois disso, ela funciona sozinha. Clique no ícone da extensão para ver o que está grátis agora, o que foi adicionado e quando será a próxima verificação.
-- **Iniciar tudo** / **Parar tudo** controla todas as lojas juntas; **Iniciar** / **Parar**, ao lado de uma loja, só aquela. **Pausar** desativa as execuções automáticas.
+- **Iniciar tudo** / **Parar tudo** controla todas as lojas juntas; **Iniciar** / **Parar**, ao lado de uma loja, só aquela. **Pausar** interrompe tudo e desativa as execuções automáticas; **Retomar** continua de onde parou. Ao parar, as abas também são fechadas.
+- **Executar em segundo plano** pode ser ativado a qualquer momento, até durante uma execução: as abas fecham e o trabalho continua sem incomodar.
 - Nas configurações, “O que pegar?” permite escolher entre tudo o que é grátis e só as promoções por tempo limitado. Você também pode desativar lojas, mudar a frequência das verificações e definir limites por execução.
 - A extensão está disponível em 44 idiomas. Ela usa o idioma do navegador; você pode escolher outro nas configurações.
 
@@ -74,7 +75,8 @@ A extensão não resolve captchas nem digita senhas. Ela para, mostra **!** no �
 | O que pegar? | Pegar todos os jogos grátis | A escolha faz diferença na Epic, na Fab, no Steam e na GOG. As outras lojas só envolvem promoções, então nelas as duas opções fazem o mesmo. |
 | Executar ao abrir o navegador | Ativado | Inicia todas as plataformas juntas alguns segundos depois que o navegador (ou a primeira janela dele) abre. |
 | Intervalo de verificação (horas) | 4 | Também executa sozinha quando começa uma nova promoção. Todas as plataformas executam ao mesmo tempo. |
-| Abas de trabalho | Em um único grupo de abas | Normalmente uma aba só abre quando há algo para adicionar e fecha logo depois. Epic Games, Humble Bundle e o que é grátis por tempo limitado na Fab sempre precisam de uma. Há outras duas opções: “Sem grupo” e “Sem abas quando possível”. |
+| Executar em segundo plano | Desativado | Funciona sem abas quando possível. Uma aba que mesmo assim seja necessária fica no grupo de abas recolhido e não vem para a frente. |
+| Abas de trabalho | Em um único grupo de abas | Normalmente uma aba só abre quando há algo para adicionar e fecha logo depois. Epic Games, Humble Bundle e o que é grátis por tempo limitado na Fab sempre precisam de uma. A outra opção é “Sem grupo”. |
 | Trazer as abas de trabalho para a frente | Desativado | Por padrão elas abrem em segundo plano. Ative para ver o que acontece. |
 | Epic: DLCs e complementos gratuitos | Ativado | Os que requerem um jogo base que você não tem são ignorados e tentados de novo depois. |
 | Epic: Máximo de itens do catálogo por execução | 15 | O acúmulo de jogos e DLCs gratuitos para sempre é processado neste ritmo. Valores altos podem fazer a Epic pedir captchas. |

@@ -47,7 +47,8 @@ Güncellemek için klasördeki dosyaları yenileriyle değiştir ve uzantılar s
 ## Kullanım
 
 - Bundan sonrası kendiliğinden yürür. Eklentinin simgesine tıkladığında şu an nelerin ücretsiz olduğunu, nelerin eklendiğini ve bir sonraki kontrolün ne zaman olduğunu görürsün.
-- **Hepsini başlat** / **Hepsini durdur** tüm mağazaları birlikte yönetir, bir mağazanın yanındaki **Çalıştır** / **Durdur** yalnızca onu. **Duraklat** otomatik çalışmayı kapatır.
+- **Hepsini başlat** / **Hepsini durdur** tüm mağazaları birlikte yönetir, bir mağazanın yanındaki **Çalıştır** / **Durdur** yalnızca onu. **Duraklat** her şeyi durdurur ve otomatik çalışmayı kapatır, **Devam et** kaldığı yerden sürdürür. Duran mağazanın sekmesi de kapanır.
+- **Arka planda çalıştır** her an, çalışma sürerken bile açılabilir: sekmeler kapanır ve iş sessizce devam eder.
 - Ayarlardaki “Neler alınsın?” bölümünde ücretsiz olan her şeyi ya da yalnızca sınırlı süreli kampanyaları seçersin. Mağazaları tek tek kapatabilir, kontrol sıklığını ve çalışma başına sınırları değiştirebilirsin.
 - Eklenti 44 dilde kullanılabilir. Tarayıcının dilini kullanır; ayarlardan başka bir dil seçebilirsin.
 
@@ -74,7 +75,8 @@ Eklenti captcha çözmez ve parola girmez. Durur, simgesinde **!** gösterir ve 
 | Neler alınsın? | Bütün ücretsiz oyunları al | Seçim Epic, Fab, Steam ve GOG için önemlidir. Diğer mağazalarda yalnızca kampanyalar söz konusu olduğundan orada iki seçim de aynı işi yapar. |
 | Tarayıcı açılınca çalıştır | Açık | Tarayıcı (ya da ilk penceresi) açıldıktan birkaç saniye sonra tüm platformları birlikte başlatır. |
 | Kontrol sıklığı (saat) | 4 | Ayrıca yeni kampanya başladığında kendiliğinden çalışır. Bütün platformlar aynı anda çalışır. |
-| Çalışma sekmeleri | Tek sekme grubunda | Normalde sekme yalnızca eklenecek bir şey varken açılır ve hemen ardından kapanır. Epic Games, Humble Bundle ve Fab’daki sınırlı süreli ücretsizler için her zaman sekme gerekir. Diğer seçenekler: “Grupsuz” ve “Mümkün olan yerlerde sekmesiz”. |
+| Arka planda çalıştır | Kapalı | Mümkün olan yerlerde sekmesiz çalışır. Yine de gereken sekme kapalı sekme grubunda kalır, öne gelmez. |
+| Çalışma sekmeleri | Tek sekme grubunda | Normalde sekme yalnızca eklenecek bir şey varken açılır ve hemen ardından kapanır. Epic Games, Humble Bundle ve Fab’daki sınırlı süreli ücretsizler için her zaman sekme gerekir. Diğer seçenek: “Grupsuz”. |
 | Çalışma sekmelerini öne getir | Kapalı | Varsayılan olarak arka planda açılırlar. Ne olduğunu izlemek istersen aç. |
 | Epic: Ücretsiz DLC ve eklentiler | Açık | Ana oyun gerektirenler sahip olmadığında atlanır ve daha sonra yeniden denenir. |
 | Epic: Çalışma başına en fazla katalog öğesi | 15 | Kalıcı ücretsiz oyun/DLC birikimi bu hızda eritilir. Yüksek değerler Epic’in captcha istemesine yol açabilir. |

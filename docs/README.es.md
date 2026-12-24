@@ -47,7 +47,8 @@ Para actualizar, sustituye los archivos de la carpeta por los nuevos y pulsa el 
 ## Uso
 
 - A partir de ahí funciona sola. Haz clic en el icono de la extensión para ver qué es gratis ahora, qué se ha añadido y cuándo será la próxima comprobación.
-- **Iniciar todo** / **Detener todo** controla todas las tiendas a la vez; **Iniciar** / **Detener**, junto a una tienda, solo esa. **Pausar** desactiva las ejecuciones automáticas.
+- **Iniciar todo** / **Detener todo** controla todas las tiendas a la vez; **Iniciar** / **Detener**, junto a una tienda, solo esa. **Pausar** detiene todo y desactiva las ejecuciones automáticas; **Reanudar** continúa donde se quedó. Al detenerse, también se cierran las pestañas.
+- **Ejecutar en segundo plano** se puede activar en cualquier momento, incluso durante una ejecución: las pestañas se cierran y el trabajo continúa sin molestar.
 - En la configuración, «¿Qué conseguir?» te deja elegir entre todo lo que es gratis o solo las promociones por tiempo limitado. También puedes desactivar tiendas, cambiar cada cuánto se comprueba y poner límites por ejecución.
 - La extensión está disponible en 44 idiomas. Usa el idioma del navegador; puedes elegir otro en la configuración.
 
@@ -74,7 +75,8 @@ La extensión no resuelve captchas ni introduce contraseñas. Se detiene, muestr
 | ¿Qué conseguir? | Conseguir todos los juegos gratis | La elección importa en Epic, Fab, Steam y GOG. En las otras tiendas solo se trata de promociones, así que allí las dos opciones hacen lo mismo. |
 | Ejecutar al abrir el navegador | Activado | Inicia todas las plataformas a la vez unos segundos después de que se abra el navegador (o su primera ventana). |
 | Intervalo de comprobación (horas) | 4 | También se ejecuta sola cuando empieza una nueva promoción. Todas las plataformas se ejecutan a la vez. |
-| Pestañas de trabajo | En un solo grupo de pestañas | Normalmente solo se abre una pestaña cuando hay algo que añadir, y se cierra justo después. Epic Games, Humble Bundle y lo que es gratis por tiempo limitado en Fab siempre necesitan una. Hay otras dos opciones: «Sin grupo» y «Sin pestañas cuando sea posible». |
+| Ejecutar en segundo plano | Desactivado | Trabaja sin pestañas cuando es posible. Si aun así hace falta una, se queda en el grupo de pestañas contraído y no pasa al frente. |
+| Pestañas de trabajo | En un solo grupo de pestañas | Normalmente solo se abre una pestaña cuando hay algo que añadir, y se cierra justo después. Epic Games, Humble Bundle y lo que es gratis por tiempo limitado en Fab siempre necesitan una. La otra opción es «Sin grupo». |
 | Traer las pestañas de trabajo al frente | Desactivado | Por defecto se abren en segundo plano. Actívalo para ver lo que ocurre. |
 | Epic: DLC y complementos gratuitos | Activado | Los que requieren un juego base que no tienes se omiten y se reintentan más tarde. |
 | Epic: Máximo de elementos del catálogo por ejecución | 15 | El montón de juegos y DLC gratuitos para siempre se va procesando a este ritmo. Los valores altos pueden hacer que Epic pida captchas. |

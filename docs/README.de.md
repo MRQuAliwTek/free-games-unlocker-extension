@@ -47,7 +47,8 @@ Zum Aktualisieren ersetzt du die Dateien im Ordner durch die neuen und klickst a
 ## Bedienung
 
 - Danach läuft alles von selbst. Ein Klick auf das Symbol der Erweiterung zeigt, was gerade gratis ist, was hinzugefügt wurde und wann die nächste Prüfung ansteht.
-- **Alle starten** / **Alle stoppen** steuert alle Stores zusammen, **Starten** / **Stoppen** neben einem Store nur diesen. **Pausieren** schaltet die automatischen Läufe ab.
+- **Alle starten** / **Alle stoppen** steuert alle Stores zusammen, **Starten** / **Stoppen** neben einem Store nur diesen. **Pausieren** hält alles an und schaltet die automatischen Läufe ab, **Fortsetzen** macht dort weiter. Beim Anhalten schließen sich auch die Tabs.
+- **Im Hintergrund ausführen** lässt sich jederzeit einschalten, auch während eines Laufs: Die Tabs schließen sich, und es geht still weiter.
 - In den Einstellungen legst du unter „Was soll geholt werden?“ fest, ob alles Kostenlose oder nur die zeitlich begrenzten Aktionen geholt werden. Dort kannst du auch einzelne Stores abschalten, das Prüfintervall ändern und Grenzen pro Lauf setzen.
 - Die Erweiterung gibt es in 44 Sprachen. Sie richtet sich nach der Sprache des Browsers; in den Einstellungen kannst du eine andere wählen.
 
@@ -74,7 +75,8 @@ Die Erweiterung löst keine Captchas und gibt keine Passwörter ein. Sie hält a
 | Was soll geholt werden? | Jedes Gratisspiel holen | Die Auswahl zählt für Epic, Fab, Steam und GOG. Bei den anderen Stores geht es nur um Gratisaktionen, daher bewirken dort beide Optionen dasselbe. |
 | Beim Öffnen des Browsers starten | An | Startet alle Plattformen gemeinsam einige Sekunden, nachdem der Browser (oder sein erstes Fenster) geöffnet wurde. |
 | Prüfintervall (Stunden) | 4 | Läuft außerdem von selbst, wenn eine neue Gratisaktion beginnt. Alle Plattformen laufen gleichzeitig. |
-| Arbeits-Tabs | In einer Tabgruppe | Normalerweise öffnet sich ein Tab nur, wenn es etwas hinzuzufügen gibt, und schließt sich gleich danach wieder. Epic Games, Humble Bundle und die zeitlich begrenzten Gratisinhalte auf Fab brauchen immer einen. Außerdem gibt es „Ohne Gruppe“ und „Möglichst ohne Tabs“. |
+| Im Hintergrund ausführen | Aus | Arbeitet möglichst ohne Tabs. Ein Tab, der trotzdem nötig ist, bleibt in der geschlossenen Tabgruppe und kommt nicht nach vorn. |
+| Arbeits-Tabs | In einer Tabgruppe | Normalerweise öffnet sich ein Tab nur, wenn es etwas hinzuzufügen gibt, und schließt sich gleich danach wieder. Epic Games, Humble Bundle und die zeitlich begrenzten Gratisinhalte auf Fab brauchen immer einen. Die andere Möglichkeit ist „Ohne Gruppe“. |
 | Arbeits-Tabs in den Vordergrund holen | Aus | Sie öffnen sich standardmäßig im Hintergrund. Einschalten, um zuzusehen. |
 | Epic: Gratis-DLC und Add-ons | An | Solche, die ein Hauptspiel brauchen, das du nicht besitzt, werden übersprungen und später erneut versucht. |
 | Epic: Höchstens so viele Katalogeinträge pro Lauf | 15 | Der Rückstand an dauerhaft kostenlosen Spielen und DLC wird in diesem Tempo abgearbeitet. Hohe Werte können Epic zu Captchas veranlassen. |

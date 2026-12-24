@@ -47,7 +47,8 @@ To update, replace the files in the folder with the new ones and press the reloa
 ## Usage
 
 - After that it runs by itself. Click the extension's icon to see what is free right now, what was added and when the next check is.
-- **Start all** / **Stop all** controls all stores together, **Run** / **Stop** next to a store only that one. **Pause** turns the automatic runs off.
+- **Start all** / **Stop all** controls all stores together, **Run** / **Stop** next to a store only that one. **Pause** stops everything and turns the automatic runs off, **Resume** goes on where it stopped. Stopping also closes the tabs.
+- **Run in the background** can be turned on at any time, even during a run: the tabs close and the work goes on quietly.
 - In the settings, “What to claim?” lets you choose between everything that is free and only the limited-time giveaways. You can also turn stores off, change how often it checks and set limits per run.
 - The extension speaks 44 languages. It follows the language of the browser; you can pick another one in the settings.
 
@@ -74,7 +75,8 @@ The extension does not solve captchas and does not enter passwords. It stops, sh
 | What to claim? | Claim every free game | The choice matters for Epic, Fab, Steam and GOG. The other stores are only about giveaways, so both choices do the same there. |
 | Run when the browser opens | On | Starts all platforms together a few seconds after the browser (or its first window) opens. |
 | Check interval (hours) | 4 | It also runs by itself when a new giveaway starts. All platforms run at the same time. |
-| Work tabs | In one tab group | Normally a tab opens only when there is something to add, and closes right after that. Epic Games, Humble Bundle and the limited-time items on Fab always need one. There are two other choices: “Without a group” and “No tabs where possible”. |
+| Run in the background | Off | Works without tabs where possible. A tab that is needed anyway stays in the closed tab group and does not come to the front. |
+| Work tabs | In one tab group | Normally a tab opens only when there is something to add, and closes right after that. Epic Games, Humble Bundle and the limited-time items on Fab always need one. The other choice is “Without a group”. |
 | Bring work tabs to the front | Off | They open in the background by default. Turn on to watch what happens. |
 | Epic: Free DLC and add-ons | On | Those that need a base game you don't own are skipped and retried later. |
 | Epic: Most catalog items per run | 15 | The backlog of permanently free games and DLC is worked off at this pace. High values can make Epic ask for captchas. |
@@ -133,7 +135,7 @@ docs/              translations of this page and of the privacy policy
 
 ### How the stores are handled
 
-Looking needs no tab: the service worker sends the same requests as the store's own pages, with the session you have there. When there is something to claim, the extension opens a tab of the store, claims it from there and closes the tab again. With the setting “No tabs where possible” the claims go without a tab, too. What a store refuses that way is tried once more in a tab, and “signed out” only counts when a tab says the same. All of this is in `src/lib/site.js`; the module of a store only knows what to ask for and how to claim it.
+Looking needs no tab: the service worker sends the same requests as the store's own pages, with the session you have there. When there is something to claim, the extension opens a tab of the store, claims it from there and closes the tab again. When it runs in the background, the claims go without a tab, too. What a store refuses that way is tried once more in a tab, and “signed out” only counts when a tab says the same. All of this is in `src/lib/site.js`; the module of a store only knows what to ask for and how to claim it.
 
 **Epic Games Store.** The candidates come from the promotion feed, the Free Games page and, if everything free is wanted, the catalog search. Each offer must cost 0 right now, and Epic is asked in one request which of them are already owned. For the rest the normal checkout page is opened. The content script reads the total and presses the order button only when it is 0. If the checkout page does not work, the “Get” button on the product page is tried once. Epic often gives no reason when an add-on fails, so the extension then looks whether the account has the game it belongs to.
 

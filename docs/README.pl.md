@@ -47,7 +47,8 @@ Aby zaktualizować, zastąp pliki w folderze nowymi i kliknij przycisk ponownego
 ## Obsługa
 
 - Dalej wszystko dzieje się samo. Kliknij ikonę rozszerzenia, aby zobaczyć, co jest teraz za darmo, co zostało dodane i kiedy będzie następne sprawdzenie.
-- **Uruchom wszystko** / **Zatrzymaj wszystko** steruje wszystkimi sklepami naraz, a **Uruchom** / **Zatrzymaj** obok sklepu tylko nim. **Wstrzymaj** wyłącza automatyczne uruchomienia.
+- **Uruchom wszystko** / **Zatrzymaj wszystko** steruje wszystkimi sklepami naraz, a **Uruchom** / **Zatrzymaj** obok sklepu tylko nim. **Wstrzymaj** zatrzymuje wszystko i wyłącza automatyczne uruchomienia, a **Wznów** kontynuuje od miejsca zatrzymania. Po zatrzymaniu karty też się zamykają.
+- **Działaj w tle** można włączyć w każdej chwili, także w trakcie pracy: karty się zamykają, a praca cicho trwa dalej.
 - W ustawieniach, w części „Co pobierać?”, wybierasz wszystko, co darmowe, albo tylko czasowe rozdania. Możesz też wyłączać sklepy, zmienić częstotliwość sprawdzania i ustawić limity na jedno uruchomienie.
 - Rozszerzenie jest dostępne w 44 językach. Używa języka przeglądarki; inny możesz wybrać w ustawieniach.
 
@@ -74,7 +75,8 @@ Rozszerzenie nie rozwiązuje captchy i nie wpisuje haseł. Zatrzymuje się, poka
 | Co pobierać? | Pobieraj wszystkie darmowe gry | Wybór ma znaczenie dla Epic, Fab, Steam i GOG. W pozostałych sklepach chodzi tylko o rozdania, więc tam obie opcje działają tak samo. |
 | Uruchamiaj po otwarciu przeglądarki | Wł. | Uruchamia wszystkie platformy razem kilka sekund po otwarciu przeglądarki (lub jej pierwszego okna). |
 | Odstęp sprawdzania (godziny) | 4 | Uruchamia się też samo, gdy zaczyna się nowe rozdanie. Wszystkie platformy działają jednocześnie. |
-| Karty robocze | W jednej grupie kart | Zwykle karta otwiera się tylko wtedy, gdy jest coś do dodania, i zaraz potem się zamyka. Epic Games, Humble Bundle i rzeczy darmowe przez ograniczony czas na Fab zawsze wymagają karty. Są też dwie inne opcje: „Bez grupy” i „Bez kart, gdzie to możliwe”. |
+| Działaj w tle | Wył. | Tam, gdzie to możliwe, działa bez kart. Karta, która mimo to jest potrzebna, zostaje w zwiniętej grupie kart i nie wychodzi na pierwszy plan. |
+| Karty robocze | W jednej grupie kart | Zwykle karta otwiera się tylko wtedy, gdy jest coś do dodania, i zaraz potem się zamyka. Epic Games, Humble Bundle i rzeczy darmowe przez ograniczony czas na Fab zawsze wymagają karty. Druga opcja to „Bez grupy”. |
 | Pokazuj karty robocze na pierwszym planie | Wył. | Domyślnie otwierają się w tle. Włącz, aby obserwować, co się dzieje. |
 | Epic: Darmowe DLC i dodatki | Wł. | Te, które wymagają gry podstawowej, której nie masz, są pomijane i ponawiane później. |
 | Epic: Maksymalna liczba pozycji katalogu na uruchomienie | 15 | Zaległość stale darmowych gier i DLC jest przerabiana w tym tempie. Wysokie wartości mogą sprawić, że Epic zacznie prosić o captchę. |

@@ -74,7 +74,7 @@ Geliştiriciye hiçbir şey gönderilmez. Hiçbir bilgi satılmaz; reklamcılara
 | `scripting` | Yalnızca eklentinin açtığı sekmelerde mağaza sayfalarını okur, düğmelerine basar ve kütüphanenle ilgili istekleri bu sayfalardan gönderir. |
 | `tabGroups` | Eklentinin açtığı sekmeleri kendilerine ait bir grupta toplar. Yalnızca bu grubu arar. |
 | `declarativeNetRequestWithHostAccess` | Eklentinin sekme açmadan gönderdiği isteklerde kaynak olarak mağazanın kendi adresini gösterir; bazı mağazalar bu istekleri yoksa reddeder. Senin açtığın sayfaların istekleri değiştirilmez. |
-| `cookies` | Fab ve IndieGala’nın çerezde tuttuğu anahtarları okur. Bu izin isteğe bağlıdır: eklenti onu yalnızca ayarlarda sekmesiz çalışmayı seçtiğinde alır, başka bir seçeneğe geçtiğinde geri verir. |
+| `cookies` | Fab ve IndieGala’nın çerezde tuttuğu anahtarları okur. Bu izin isteğe bağlıdır: eklenti onu yalnızca “Arka planda çalıştır” ayarını açtığında alır, kapattığında geri verir. |
 | `store.epicgames.com`, `www.epicgames.com`, `store-site-backend-static.ak.epicgames.com`, `payment-website-pci.ol.epicgames.com` | Epic Games Store: sayfaları, giriş sayfası, ücretsiz oyun listesi ve ödeme sayfası. |
 | `www.fab.com` | Fab: ücretsiz içerikleri bulup kütüphanene ekler. |
 | `store.steampowered.com` | Steam: ücretsiz oyunları bulup kütüphanene ekler. |

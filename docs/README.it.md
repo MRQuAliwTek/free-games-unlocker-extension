@@ -47,7 +47,8 @@ Per aggiornare, sostituisci i file della cartella con quelli nuovi e premi il pu
 ## Utilizzo
 
 - Da quel momento fa tutto da sola. Fai clic sull’icona dell’estensione per vedere che cosa è gratis adesso, che cosa è stato aggiunto e quando ci sarà il prossimo controllo.
-- **Avvia tutto** / **Ferma tutto** comanda tutti gli store insieme; **Avvia** / **Ferma** accanto a uno store riguarda solo quello. **Metti in pausa** disattiva le esecuzioni automatiche.
+- **Avvia tutto** / **Ferma tutto** comanda tutti gli store insieme; **Avvia** / **Ferma** accanto a uno store riguarda solo quello. **Metti in pausa** ferma tutto e disattiva le esecuzioni automatiche; **Riprendi** continua da dove si era fermata. Quando si ferma, si chiudono anche le schede.
+- **Esegui in background** si può attivare in qualsiasi momento, anche durante un’esecuzione: le schede si chiudono e il lavoro continua senza disturbare.
 - Nelle impostazioni, «Cosa ottenere?» ti fa scegliere tra tutto ciò che è gratis e solo le promozioni a tempo limitato. Puoi anche disattivare singoli store, cambiare la frequenza dei controlli e impostare limiti per esecuzione.
 - L’estensione è disponibile in 44 lingue. Usa la lingua del browser; nelle impostazioni puoi sceglierne un’altra.
 
@@ -74,7 +75,8 @@ L’estensione non risolve i captcha e non inserisce password. Si ferma, mostra 
 | Cosa ottenere? | Ottieni tutti i giochi gratuiti | La scelta conta per Epic, Fab, Steam e GOG. Negli altri store si tratta solo di promozioni, quindi lì le due scelte hanno lo stesso effetto. |
 | Esegui all’apertura del browser | Attivato | Avvia tutte le piattaforme insieme pochi secondi dopo l’apertura del browser (o della sua prima finestra). |
 | Intervallo di controllo (ore) | 4 | Viene eseguita anche da sola quando inizia una nuova promozione. Tutte le piattaforme vengono eseguite contemporaneamente. |
-| Schede di lavoro | In un solo gruppo di schede | Di norma una scheda si apre solo quando c’è qualcosa da aggiungere, e si chiude subito dopo. Epic Games, Humble Bundle e ciò che è gratis per un periodo limitato su Fab ne hanno sempre bisogno. Le altre due scelte sono “Senza gruppo” e “Senza schede, se possibile”. |
+| Esegui in background | Disattivato | Lavora senza schede, se possibile. Una scheda comunque necessaria resta nel gruppo di schede chiuso e non passa in primo piano. |
+| Schede di lavoro | In un solo gruppo di schede | Di norma una scheda si apre solo quando c’è qualcosa da aggiungere, e si chiude subito dopo. Epic Games, Humble Bundle e ciò che è gratis per un periodo limitato su Fab ne hanno sempre bisogno. L’altra scelta è “Senza gruppo”. |
 | Porta in primo piano le schede di lavoro | Disattivato | Per impostazione predefinita si aprono in background. Attiva per vedere cosa succede. |
 | Epic: DLC e componenti aggiuntivi gratuiti | Attivato | Quelli che richiedono un gioco base che non possiedi vengono saltati e ritentati più tardi. |
 | Epic: Numero massimo di elementi del catalogo per esecuzione | 15 | L’arretrato di giochi e DLC gratuiti per sempre viene smaltito a questo ritmo. Valori alti possono spingere Epic a chiedere captcha. |

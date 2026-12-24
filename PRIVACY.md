@@ -74,7 +74,7 @@ Nothing is sent to the developer. Nothing is sold or given to advertisers, data 
 | `scripting` | Reads the store pages, presses their buttons and sends the requests for your library from them, only in the tabs that the extension opened. |
 | `tabGroups` | Puts the tabs that the extension opens in a group of their own. It looks only for that group. |
 | `declarativeNetRequestWithHostAccess` | Gives the requests that the extension sends without a tab the store’s own address as their origin, because some stores refuse them otherwise. Requests of the pages you open are not changed. |
-| `cookies` | Reads the tokens that Fab and IndieGala keep in a cookie. This permission is optional: the extension only gets it when you choose to work without tabs in the settings, and gives it back when you choose something else. |
+| `cookies` | Reads the tokens that Fab and IndieGala keep in a cookie. This permission is optional: the extension only gets it when you turn on “Run in the background”, and gives it back when you turn that off. |
 | `store.epicgames.com`, `www.epicgames.com`, `store-site-backend-static.ak.epicgames.com`, `payment-website-pci.ol.epicgames.com` | The Epic Games Store: its pages, its sign-in page, its list of free games and its checkout. |
 | `www.fab.com` | Fab: finding free content and adding it to your library. |
 | `store.steampowered.com` | Steam: finding free games and adding them to your library. |
