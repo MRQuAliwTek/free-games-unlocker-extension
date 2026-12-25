@@ -2,7 +2,7 @@
 
 **English** · [Türkçe](docs/PRIVACY.tr.md)
 
-Last updated: December 24, 2026
+Last updated: December 25, 2026
 
 Free Games Unlocker is a browser extension with one purpose: adding free games and other free content to your own libraries. It does this for the Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming and itch.io; for Humble Bundle, it only tells you when a game is free there. This page explains what information it handles to do that.
 
@@ -41,7 +41,7 @@ The extension saves the following in your browser’s extension storage. It is n
 - open notices: which store needs you, why and for which item
 - an activity log with the last 300 entries
 
-When an item could not be added or a page did not load, the saved reason or a log entry can contain a short excerpt of the store page. It may include your account name or other details shown there. Otherwise the account names are not saved: they stay in memory until you close the browser or the extension sees that you have signed out.
+When an item could not be added or a page did not load, the saved reason or a log entry can contain a short excerpt of the store page or of the store’s answer. It may include your account name or other details found there. Otherwise the account names are not saved: they stay in memory until you close the browser or the extension sees that you have signed out.
 
 All of this stays there until you delete it (see “Your choices”). Old log entries are dropped automatically.
 

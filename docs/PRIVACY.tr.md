@@ -2,7 +2,7 @@
 
 [English](../PRIVACY.md) · **Türkçe**
 
-Son güncelleme: 24 Aralık 2026
+Son güncelleme: 25 Aralık 2026
 
 Free Games Unlocker tek amacı olan bir tarayıcı eklentisidir: ücretsiz oyunları ve diğer ücretsiz içerikleri senin kütüphanelerine ekler. Bunu Epic Games Store, Fab, Steam, GOG, IndieGala, Prime Gaming ve itch.io için yapar; Humble Bundle’da ise yalnızca bir oyun ücretsiz olduğunda sana haber verir. Bu sayfa, bunu yaparken hangi bilgileri işlediğini anlatır.
 
@@ -41,7 +41,7 @@ Eklenti şunları tarayıcının eklentilere ayırdığı depolama alanına kayd
 - açık uyarılar: hangi mağazanın sana neden ve hangi öğe için ihtiyaç duyduğu
 - son 300 kaydı tutan bir etkinlik günlüğü
 
-Bir öğe eklenemediğinde ya da bir sayfa yüklenmediğinde, kaydedilen nedende ya da günlük kaydında mağaza sayfasından kısa bir alıntı bulunabilir. Bunda hesap adın ya da sayfada görünen başka bilgiler geçebilir. Bunun dışında hesap adların kaydedilmez: sen tarayıcıyı kapatana ya da eklenti çıkış yaptığını görene kadar bellekte durur.
+Bir öğe eklenemediğinde ya da bir sayfa yüklenmediğinde, kaydedilen nedende ya da günlük kaydında mağaza sayfasından ya da mağazanın cevabından kısa bir alıntı bulunabilir. Bunda hesap adın ya da orada geçen başka bilgiler olabilir. Bunun dışında hesap adların kaydedilmez: sen tarayıcıyı kapatana ya da eklenti çıkış yaptığını görene kadar bellekte durur.
 
 Bunların hepsi sen silene kadar orada kalır (“Seçeneklerin” bölümüne bak). Günlüğün eski kayıtları kendiliğinden silinir.
 
