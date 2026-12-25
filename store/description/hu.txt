@@ -14,7 +14,7 @@ Alapból mindent hozzáad, ami nem kerül semmibe, és ez idővel több ezer cí
 Hogyan működik
 • Azokat a fiókokat használja, amelyekbe ebben a böngészőben már be vagy jelentkezve. Soha nem kéri és nem olvassa a jelszavadat.
 • A böngésző megnyitásakor fut, utána néhány óránként, és amikor új ajándékakció indul. Telepítés után egy oldal elmagyarázza, mit használ a bővítmény; az első futás akkor kezdődik, amikor elfogadod.
-• Az áruházakat egyszerre, a háttérben kezeli. Lapok csak szükség esetén nyílnak, mind egy csoportban. Egyetlen gomb indít vagy állít le mindent.
+• Az áruházakat egyszerre, a háttérben kezeli. Lapok csak szükség esetén nyílnak, mind egy csoportban. Egyetlen gomb indít vagy állít le mindent. Ha bekapcsolod a „Futás a háttérben” lehetőséget, a bővítmény lehetőleg lapok nélkül dolgozik.
 • Ha bejelentkezés, captcha vagy licencszerződés miatt szükség van rád, megáll és értesít. Captchát nem old meg.
 • A Humble Bundle kínálatából semmit sem ad hozzá, csak szól, ha ott ajándékba adnak egy játékot; beváltani neked kell. Ez kezdetben ki van kapcsolva.
 

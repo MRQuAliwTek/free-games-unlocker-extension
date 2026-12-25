@@ -14,7 +14,7 @@ Oletuksena se lisää kaiken, mikä ei maksa mitään, ja ajan mittaan nimikkeit
 Näin se toimii
 • Se käyttää tilejä, joille olet jo kirjautunut tässä selaimessa. Se ei koskaan kysy salasanaasi eikä lue sitä.
 • Se käynnistyy, kun selain avautuu, sen jälkeen muutaman tunnin välein ja kun uusi lahjakampanja alkaa. Asennuksen jälkeen sivu kertoo, mitä laajennus käyttää; ensimmäinen kierros alkaa, kun hyväksyt.
-• Kaupat käsitellään samaan aikaan taustalla. Välilehdet avautuvat vain tarvittaessa, kaikki samassa ryhmässä. Yksi painike käynnistää tai pysäyttää kaiken.
+• Kaupat käsitellään samaan aikaan taustalla. Välilehdet avautuvat vain tarvittaessa, kaikki samassa ryhmässä. Yksi painike käynnistää tai pysäyttää kaiken. Jos otat käyttöön valinnan ”Toimi taustalla”, laajennus toimii ilman välilehtiä, kun mahdollista.
 • Kun se tarvitsee sinua kirjautumiseen, captcha-tarkistukseen tai käyttöoikeussopimukseen, se pysähtyy ja ilmoittaa sinulle. Se ei ratkaise captcha-tehtäviä.
 • Humble Bundlesta se ei lisää mitään, vaan kertoo vain, kun siellä lahjoitetaan peli; lunastat sen itse. Tämä on aluksi pois päältä.
 

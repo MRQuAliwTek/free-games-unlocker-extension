@@ -14,7 +14,7 @@ Standardmäßig wird alles hinzugefügt, was nichts kostet. Mit der Zeit können
 So funktioniert es
 • Die Erweiterung nutzt die Konten, bei denen du in diesem Browser schon angemeldet bist. Sie fragt nie nach deinem Passwort und liest es auch nicht.
 • Sie läuft, wenn der Browser geöffnet wird, danach alle paar Stunden und wenn eine neue Aktion beginnt. Nach der Installation erklärt eine Seite, was die Erweiterung verwendet; der erste Lauf startet, wenn du zustimmst.
-• Die Stores werden gleichzeitig im Hintergrund abgearbeitet. Tabs öffnen sich nur bei Bedarf, alle in einer Tabgruppe. Eine Schaltfläche startet oder stoppt alles.
+• Die Stores werden gleichzeitig im Hintergrund abgearbeitet. Tabs öffnen sich nur bei Bedarf, alle in einer Tabgruppe. Eine Schaltfläche startet oder stoppt alles. Wenn du „Im Hintergrund ausführen“ einschaltest, arbeitet die Erweiterung möglichst ohne Tabs.
 • Wenn die Erweiterung dich für eine Anmeldung, ein Captcha oder eine Lizenzvereinbarung braucht, hält sie an und benachrichtigt dich. Captchas löst sie nicht.
 • Bei Humble Bundle holt sie nichts, sondern sagt dir nur, wenn dort ein Spiel verschenkt wird; holen musst du es selbst. Das ist anfangs ausgeschaltet.
 

@@ -14,7 +14,7 @@ Pagal numatytuosius nustatymus pridedama viskas, kas nieko nekainuoja, o laikui 
 Kaip jis veikia
 • Naudoja paskyras, prie kurių šioje naršyklėje jau esate prisijungę. Niekada neprašo jūsų slaptažodžio ir jo neskaito.
 • Veikia atsidarius naršyklei, vėliau kas kelias valandas ir prasidėjus naujam dalijimui. Įdiegus atsiveriantis puslapis paaiškina, ką plėtinys naudoja; pirmas vykdymas prasideda jums sutikus.
-• Parduotuvės apdorojamos vienu metu fone. Kortelės atsidaro tik prireikus, visos vienoje grupėje. Vienas mygtukas viską paleidžia arba sustabdo.
+• Parduotuvės apdorojamos vienu metu fone. Kortelės atsidaro tik prireikus, visos vienoje grupėje. Vienas mygtukas viską paleidžia arba sustabdo. Įjungus „Veikti fone“, plėtinys, kai įmanoma, veikia be kortelių.
 • Kai jūsų reikia prisijungimui, captcha ar licencijos sutarčiai, jis sustoja ir praneša. Captcha užduočių jis nesprendžia.
 • Iš Humble Bundle nieko neprideda, tik praneša, kai ten dovanojamas žaidimas; jį atsiimate patys. Iš pradžių tai išjungta.
 

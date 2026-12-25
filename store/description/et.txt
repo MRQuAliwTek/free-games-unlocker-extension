@@ -14,7 +14,7 @@ Vaikimisi lisab see kõik, mis ei maksa midagi, ja aja jooksul võib neid kogune
 Kuidas see töötab
 • Ta kasutab kontosid, kuhu oled selles brauseris juba sisse logitud. Ta ei küsi kunagi sinu parooli ega loe seda.
 • Ta käivitub brauseri avamisel, seejärel iga paari tunni järel ja siis, kui algab uus jagamine. Pärast paigaldamist selgitab leht, mida laiendus kasutab; esimene kontroll algab, kui nõustud.
-• Poed käiakse läbi samal ajal taustal. Kaardid avanevad ainult vajaduse korral, kõik ühes rühmas. Üks nupp käivitab või peatab kõik.
+• Poed käiakse läbi samal ajal taustal. Kaardid avanevad ainult vajaduse korral, kõik ühes rühmas. Üks nupp käivitab või peatab kõik. Kui lülitad sisse valiku „Tööta taustal“, töötab laiendus võimaluse korral ilma kaartideta.
 • Kui sind on vaja sisselogimiseks, captcha või litsentsilepingu jaoks, ta peatub ja annab märku. Captchasid ta ei lahenda.
 • Humble Bundle'ist ta midagi ei lisa, vaid annab ainult teada, kui seal mõni mäng ära antakse; vastu võtad selle ise. Alguses on see väljas.
 

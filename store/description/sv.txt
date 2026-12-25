@@ -14,7 +14,7 @@ Som standard läggs allt till som inte kostar något, vilket med tiden kan bli t
 Så fungerar det
 • Tillägget använder de konton du redan är inloggad på i den här webbläsaren. Det ber aldrig om ditt lösenord och läser det aldrig.
 • Det körs när webbläsaren öppnas, därefter med några timmars mellanrum och när en ny giveaway börjar. Efter installationen förklarar en sida vad tillägget använder; den första körningen börjar när du godkänner.
-• Butikerna hanteras samtidigt i bakgrunden. Flikar öppnas bara när de behövs, alla i en enda grupp. En knapp startar eller stoppar allt.
+• Butikerna hanteras samtidigt i bakgrunden. Flikar öppnas bara när de behövs, alla i en enda grupp. En knapp startar eller stoppar allt. Slår du på ”Kör i bakgrunden” arbetar tillägget utan flikar där det går.
 • När du behövs för en inloggning, en captcha eller ett licensavtal stannar det och meddelar dig. Det löser inte captchor.
 • Från Humble Bundle lägger det inte till något; det säger bara till när ett spel skänks bort där, och du hämtar det själv. Detta är av från början.
 

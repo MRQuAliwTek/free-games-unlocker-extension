@@ -14,7 +14,7 @@ Per impostazione predefinita aggiunge tutto ciò che non costa nulla: con il tem
 Come funziona
 • L’estensione usa gli account con cui hai già effettuato l’accesso in questo browser. Non chiede mai la tua password e non la legge.
 • Viene eseguita all’apertura del browser, poi ogni poche ore e quando inizia una nuova promozione. Dopo l’installazione, una pagina spiega che cosa usa l’estensione; la prima esecuzione parte quando accetti.
-• Gli store vengono gestiti contemporaneamente in background. Le schede si aprono solo quando servono, tutte in un unico gruppo. Un solo pulsante avvia o ferma tutto.
+• Gli store vengono gestiti contemporaneamente in background. Le schede si aprono solo quando servono, tutte in un unico gruppo. Un solo pulsante avvia o ferma tutto. Se attivi «Esegui in background», l’estensione lavora senza schede quando è possibile.
 • Quando ha bisogno di te per un accesso, un captcha o un contratto di licenza, si ferma e ti avvisa. Non risolve i captcha.
 • Da Humble Bundle non aggiunge nulla: ti avvisa soltanto quando lì viene regalato un gioco, e lo riscatti tu. All’inizio è disattivato.
 

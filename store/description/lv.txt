@@ -14,7 +14,7 @@ Pēc noklusējuma tiek pievienots viss, kas neko nemaksā, un laika gaitā tie v
 Kā tas darbojas
 • Tas izmanto kontus, kuros šajā pārlūkā jau esat pierakstījies. Tas nekad neprasa jūsu paroli un to nelasa.
 • Tas darbojas, kad atveras pārlūks, pēc tam ik pēc dažām stundām un kad sākas jauna dāvināšana. Pēc instalēšanas lapa paskaidro, ko paplašinājums izmanto; pirmā pārbaude sākas, kad piekrītat.
-• Veikali tiek apstrādāti vienlaikus fonā. Cilnes atveras tikai tad, kad tās vajadzīgas, visas vienā grupā. Viena poga visu palaiž vai aptur.
+• Veikali tiek apstrādāti vienlaikus fonā. Cilnes atveras tikai tad, kad tās vajadzīgas, visas vienā grupā. Viena poga visu palaiž vai aptur. Ja ieslēdzat “Darboties fonā”, paplašinājums, kur iespējams, darbojas bez cilnēm.
 • Kad jūs vajag pierakstīšanai, captcha vai licences līgumam, tas apstājas un paziņo. Captcha uzdevumus tas nerisina.
 • No Humble Bundle tas neko nepievieno, tikai paziņo, kad tur dāvina kādu spēli; saņemšana paliek jūsu ziņā. Sākumā tas ir izslēgts.
 

@@ -14,7 +14,7 @@ Por padrão, adiciona tudo o que não custa nada, o que com o tempo pode somar m
 Como funciona
 • A extensão usa as contas em que você já entrou neste navegador. Ela nunca pede sua senha nem a lê.
 • É executada quando o navegador abre, depois a cada poucas horas e quando começa uma nova promoção. Depois da instalação, uma página explica o que a extensão usa; a primeira execução começa quando você aceita.
-• As lojas são verificadas ao mesmo tempo em segundo plano. As abas só abrem quando necessário, todas em um único grupo. Um único botão inicia ou interrompe tudo.
+• As lojas são verificadas ao mesmo tempo em segundo plano. As abas só abrem quando necessário, todas em um único grupo. Um único botão inicia ou interrompe tudo. Se você ativar “Executar em segundo plano”, a extensão funciona sem abas quando possível.
 • Quando precisa de você para um login, um captcha ou um contrato de licença, ela para e avisa. Ela não resolve captchas.
 • Ela não adiciona nada do Humble Bundle: só avisa quando um jogo é distribuído lá, e quem pega o jogo é você. No início, isso fica desativado.
 

@@ -14,7 +14,7 @@ Par défaut, tout ce qui ne coûte rien est ajouté, ce qui peut représenter de
 Fonctionnement
 • L’extension utilise les comptes auxquels vous êtes déjà connecté dans ce navigateur. Elle ne demande jamais votre mot de passe et ne le lit pas.
 • Elle s’exécute à l’ouverture du navigateur, puis à intervalles de quelques heures, et quand une nouvelle offre commence. Après l’installation, une page explique ce que l’extension utilise ; la première exécution démarre quand vous donnez votre accord.
-• Les boutiques sont traitées en même temps, en arrière-plan. Les onglets ne s’ouvrent que si nécessaire, tous dans un même groupe. Un seul bouton lance ou arrête tout.
+• Les boutiques sont traitées en même temps, en arrière-plan. Les onglets ne s’ouvrent que si nécessaire, tous dans un même groupe. Un seul bouton lance ou arrête tout. Si vous activez « Exécuter en arrière-plan », l’extension se passe d’onglets quand c’est possible.
 • Lorsqu’elle a besoin de vous pour une connexion, un captcha ou un contrat de licence, elle s’arrête et vous prévient. Elle ne résout pas les captchas.
 • Elle n’ajoute rien depuis Humble Bundle : elle vous prévient seulement quand un jeu y est offert, et vous le récupérez vous-même. C’est désactivé au départ.
 

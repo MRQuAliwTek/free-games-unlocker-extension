@@ -14,7 +14,7 @@ Ve výchozím nastavení přidává vše, co nic nestojí, a to může časem na
 Jak funguje
 • Používá účty, ke kterým už jste v tomto prohlížeči přihlášeni. Nikdy se neptá na heslo a nikdy ho nečte.
 • Spouští se po otevření prohlížeče, pak každých několik hodin a když začne nové rozdávání. Po instalaci stránka vysvětlí, co rozšíření používá; první kontrola začne, až dáte souhlas.
-• Obchody se zpracovávají současně na pozadí. Karty se otevírají, jen když jsou potřeba, všechny v jedné skupině. Jedno tlačítko vše spustí nebo zastaví.
+• Obchody se zpracovávají současně na pozadí. Karty se otevírají, jen když jsou potřeba, všechny v jedné skupině. Jedno tlačítko vše spustí nebo zastaví. Když zapnete volbu „Pracovat na pozadí“, pracuje rozšíření bez karet, kde to jde.
 • Když vás potřebuje kvůli přihlášení, captcha nebo licenční smlouvě, zastaví se a upozorní vás. Captcha neřeší.
 • Z Humble Bundle nic nepřidává, jen vám řekne, když se tam rozdává hra; získáte si ji sami. Zpočátku je to vypnuté.
 

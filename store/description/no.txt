@@ -14,7 +14,7 @@ Som standard legges alt som ikke koster noe til, og det kan med tiden bli tusenv
 Slik virker det
 • Utvidelsen bruker kontoene du allerede er logget inn på i denne nettleseren. Den ber aldri om passordet ditt og leser det aldri.
 • Den kjører når nettleseren åpnes, deretter med noen timers mellomrom og når en ny giveaway starter. Etter installasjonen forklarer en side hva utvidelsen bruker; den første kjøringen begynner når du godtar.
-• Butikkene håndteres samtidig i bakgrunnen. Faner åpnes bare når de trengs, alle i én gruppe. Én knapp starter eller stopper alt.
+• Butikkene håndteres samtidig i bakgrunnen. Faner åpnes bare når de trengs, alle i én gruppe. Én knapp starter eller stopper alt. Slår du på «Kjør i bakgrunnen», arbeider utvidelsen uten faner der det er mulig.
 • Når den trenger deg til en innlogging, en captcha eller en lisensavtale, stopper den og varsler deg. Den løser ikke captchaer.
 • Fra Humble Bundle legger den ikke til noe; den sier bare fra når et spill gis bort der, og du henter det selv. Dette er av til å begynne med.
 

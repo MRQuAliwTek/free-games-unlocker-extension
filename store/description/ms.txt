@@ -14,7 +14,7 @@ Secara lalai, semua yang tanpa kos akan ditambah, dan lama-kelamaan jumlahnya bo
 Cara ia berfungsi
 • Ia menggunakan akaun yang anda sudah log masuk dalam pelayar ini. Kata laluan anda tidak pernah diminta dan tidak pernah dibaca.
 • Ia berjalan apabila pelayar dibuka, setiap beberapa jam selepas itu, dan apabila giveaway baharu bermula. Selepas pemasangan, satu halaman menerangkan apa yang digunakan oleh sambungan; larian pertama bermula apabila anda bersetuju.
-• Semua kedai diuruskan serentak di latar belakang. Tab hanya dibuka apabila perlu, semuanya dalam satu kumpulan. Satu butang memulakan atau menghentikan semuanya.
+• Semua kedai diuruskan serentak di latar belakang. Tab hanya dibuka apabila perlu, semuanya dalam satu kumpulan. Satu butang memulakan atau menghentikan semuanya. Jika “Jalankan di latar belakang” dihidupkan, sambungan berfungsi tanpa tab jika boleh.
 • Apabila anda diperlukan untuk log masuk, captcha atau perjanjian lesen, ia berhenti dan memberitahu anda. Ia tidak menyelesaikan captcha.
 • Ia tidak menambah apa-apa daripada Humble Bundle; ia hanya memberitahu anda apabila ada permainan diberikan di sana, dan anda menuntutnya sendiri. Pada mulanya ini dimatikan.
 
